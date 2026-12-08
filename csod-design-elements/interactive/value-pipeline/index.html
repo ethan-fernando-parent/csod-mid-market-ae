@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Value pipeline · CSOD design elements</title>
+<link rel="stylesheet" href="../../design/brand-tokens.css">
+<link rel="stylesheet" href="../../design/typography.css">
+<link rel="stylesheet" href="../../backgrounds/logomark-field/logomark-field.css">
+<link rel="stylesheet" href="../../liquid_glass/reference/liquid-glass.css">
+<link rel="stylesheet" href="value-pipeline.css">
+<style>
+/* demo page only: let the page scroll and frame the element */
+body{overflow:auto;min-height:100%}
+.demo{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,48px) max(3vw,16px)}
+.demo>header{margin-bottom:24px}
+.demo>header p{color:#4A5568;margin-top:8px}
+.demo>header a{color:#DF3600}
+#s2{--or:#FA4616;--or2:#DF3600}.sl-pipe{display:flex;align-items:stretch;height:clamp(520px,70vh,640px);perspective:1400px}@media(max-width:980px){.sl-pipe{flex-direction:column;height:auto}}
+</style>
+</head>
+<body>
+<div id="bgf" aria-hidden="true"></div>
+<div class="demo">
+<header><span class="kick">CSOD design elements · Interactive</span><h1>Value pipeline</h1><p>Click a phase. The open stage grows, its neighbours tilt toward it, and the flow links light up to it. <a href="../../">All elements</a></p></header>
+<section id="s2"><div class="sl-pipe" id="slPipe"></div></section>
+</div>
+<script src="../../backgrounds/logomark-field/logomark-field.js"></script>
+<script src="../../liquid_glass/reference/liquid-glass.js"></script>
+<script src="value-pipeline.js"></script>
+<script>
+csod.mountLogomarkField(document.getElementById('bgf'));
+csod.liquidGlass(document.body);
+csod.mountValuePipeline(document.getElementById('slPipe'),[
+ {n:'01',ph:'Protect',tag:'Immediate Win: Retail Compliance Audit',hl:'Audit-Ready in One Click',m:'1,300',ml:'staff in one compliance record',vs:'Every licence, certification and compliance course for 1,300 people in one record, assigned by role and site, renewals automated, and evidence ready for the retailer on request.',ex:['Load all 1,300 staff from the HRIS with role, site and licence needs','Migrate legacy spreadsheets and free LMS records','Automate assignments, renewals and <b>60-day expiry alerts</b>','Build and rehearse the <b>retailer audit report</b>'],ba:[['No single view of licences','Role &amp; site assignments, 60-day expiry alerts, evidence on demand'],['Spreadsheets &amp; a free LMS','One system of record, historical records migrated']]},
+ {n:'02',ph:'Stabilise',tag:'M&amp;A Harmonisation &amp; Retention',hl:'One Platform, One Bramble',m:'3 &#8594; 1',ml:'acquisitions on one onboarding path',vs:'One onboarding path for every site, common role definitions across the acquired businesses, and a frontline leader program with regular check-ins instead of annual forms.',ex:['Establish first-week and <b>first-90-day onboarding milestones</b>','Harmonise role definitions across all <b>three acquisitions</b>','Launch a <b>frontline leader program</b> for current and new supervisors','Run <b>quarterly check-ins</b> tied directly to safety and retention goals'],ba:[['Three acquisitions, different roles','Common role definitions &amp; one onboarding path'],['Untrained supervisors','Frontline leader program with goals tied to shift outcomes'],['38% annual turnover','Faster onboarding &amp; visible internal career pathways']]},
+ {n:'03',ph:'Transform',tag:'18-Month Robotics Readiness',hl:'Robotic Sites Staffed from Within',m:'400',ml:'changing roles staffed from within',vs:'Map the skills of changing roles, build pathways from picker to operator and technician, post new roles internally first, and track readiness site by site before go-live.',ex:['Map current and future skills directly with the <b>Operations Director</b>','Choose <b>build, buy, borrow or automate</b> for each skill gap','Launch operator &amp; technician pathways <b>3 months before each site</b> goes live','Name successors for <b>site manager roles</b>'],ba:[['Around 400 roles changing','Gap analysis by role &amp; live readiness per site'],['Site manager bench','Named successors &amp; transparent readiness gaps']]}]);
+</script>
+</body>
+</html>

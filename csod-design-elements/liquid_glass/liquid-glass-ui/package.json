@@ -1,0 +1,48 @@
+{
+  "name": "liquid-glass-ui",
+  "version": "2.0.0",
+  "description": "Liquid Glass for React: SDF-accurate refraction for any shape (squircle, superellipse, pill, circle, custom SVG path), concentric radii, spring physics and semantic archetypes.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "./dist/liquid-glass-ui.js",
+  "module": "./dist/liquid-glass-ui.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/liquid-glass-ui.js"
+    },
+    "./source": "./src/index.ts",
+    "./styles.css": "./src/styles/liquid-glass.css"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/",
+    "build:lib": "vite build --mode lib && tsc -p tsconfig.build.json",
+    "build:demo": "vite build",
+    "build": "npm run build:lib && npm run build:demo"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

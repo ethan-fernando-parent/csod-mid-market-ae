@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Glass toggle · CSOD design elements</title>
+<link rel="stylesheet" href="../../design/brand-tokens.css">
+<link rel="stylesheet" href="../../design/typography.css">
+<link rel="stylesheet" href="../../backgrounds/logomark-field/logomark-field.css">
+<link rel="stylesheet" href="../../liquid_glass/reference/liquid-glass.css">
+<link rel="stylesheet" href="glass-toggle.css">
+<style>
+/* demo page only: let the page scroll and frame the element */
+body{overflow:auto;min-height:100%}
+.demo{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,48px) max(3vw,16px)}
+.demo>header{margin-bottom:24px}
+.demo>header p{color:#4A5568;margin-top:8px}
+.demo>header a{color:#DF3600}
+.row{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:center;padding:40px 0}
+</style>
+</head>
+<body>
+<div id="bgf" aria-hidden="true"></div>
+<div class="demo">
+<header><span class="kick">CSOD design elements · Interactive</span><h1>Glass toggle</h1><p>A native checkbox with role="switch", styled as a glass pill. The track lights orange when it is on. Shown in two sizes: default and compact (.rz-tg). <a href="../../">All elements</a></p></header>
+<div class="row"><label class="pb-tg" for="t1"><span class="pb-tg-tx">Simulate Unannounced Compliance Audit</span><input type="checkbox" id="t1" role="switch" aria-checked="false"><span class="pb-sw" aria-hidden="true"><i></i></span></label><span class="rz-tg"><label class="pb-tg" for="t2"><span class="pb-tg-tx">Include robotics hiring savings</span><input type="checkbox" id="t2" role="switch" aria-checked="true" checked><span class="pb-sw" aria-hidden="true"><i></i></span></label></span></div>
+</div>
+<script src="../../backgrounds/logomark-field/logomark-field.js"></script>
+<script src="../../liquid_glass/reference/liquid-glass.js"></script>
+
+<script>
+csod.mountLogomarkField(document.getElementById('bgf'));
+csod.liquidGlass(document.body);
+/* keep aria-checked in sync and play the source's squash on the knob (420 ms) */
+document.querySelectorAll('.pb-tg input').forEach(t=>t.addEventListener('change',e=>{const on=e.target.checked;e.target.setAttribute('aria-checked',on);
+ const k=e.target.nextElementSibling.firstChild;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)k.animate([{transform:getComputedStyle(k).transform},{transform:'translateX(10px) scale(1.25,.85)'},{transform:getComputedStyle(k).transform}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)'})}));
+</script>
+</body>
+</html>

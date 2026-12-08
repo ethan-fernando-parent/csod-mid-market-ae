@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Glass segmented control · CSOD design elements</title>
+<link rel="stylesheet" href="../../design/brand-tokens.css">
+<link rel="stylesheet" href="../../design/typography.css">
+<link rel="stylesheet" href="../../backgrounds/logomark-field/logomark-field.css">
+<link rel="stylesheet" href="../../liquid_glass/reference/liquid-glass.css">
+<link rel="stylesheet" href="segmented-control.css">
+<style>
+/* demo page only: let the page scroll and frame the element */
+body{overflow:auto;min-height:100%}
+.demo{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,48px) max(3vw,16px)}
+.demo>header{margin-bottom:24px}
+.demo>header p{color:#4A5568;margin-top:8px}
+.demo>header a{color:#DF3600}
+.row{display:flex;justify-content:center;padding:40px 0}.out{text-align:center;color:#4A5568}
+</style>
+</head>
+<body>
+<div id="bgf" aria-hidden="true"></div>
+<div class="demo">
+<header><span class="kick">CSOD design elements · Interactive</span><h1>Glass segmented control</h1><p>Click a chapter or use the arrow keys. The thumb slides on a spring curve and squashes as it lands. Refraction (#lgr) shows in Chromium browsers. <a href="../../">All elements</a></p></header>
+<div class="row"><nav class="glass seg" role="tablist" id="tabs" aria-label="Chapters"><span class="thumb"></span></nav></div><p class="out" id="out" aria-live="polite"></p>
+</div>
+<script src="../../backgrounds/logomark-field/logomark-field.js"></script>
+<script src="../../liquid_glass/reference/liquid-glass.js"></script>
+<script src="segmented-control.js"></script>
+<script>
+csod.mountLogomarkField(document.getElementById('bgf'));
+csod.liquidGlass(document.body);
+csod.mountSegmented(document.getElementById('tabs'),['Current state','Problem','Solution','ROI'],i=>document.getElementById('out').textContent='Selected chapter '+(i+1));
+</script>
+</body>
+</html>

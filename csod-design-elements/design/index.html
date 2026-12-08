@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Brand and type · CSOD design elements</title>
+<link rel="stylesheet" href="brand-tokens.css">
+<link rel="stylesheet" href="typography.css">
+<style>
+body{overflow:auto}
+.demo{max-width:1100px;margin:0 auto;padding:clamp(20px,4vw,48px) max(3vw,16px)}
+.demo>header p{color:#4A5568;margin-top:8px}.demo>header a{color:#DF3600}
+section{margin-top:36px}
+.sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+.sw{background:#fff;border-radius:14px;padding:10px;box-shadow:0 1px 2px rgba(26,32,44,.06),0 8px 20px -14px rgba(26,32,44,.3)}
+.sw i{display:block;height:64px;border-radius:9px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.sw b{display:block;margin-top:8px;font-size:14px}.sw span{font-size:13px;color:#4A5568}
+.type>*{margin-top:14px}
+.logos{display:flex;flex-wrap:wrap;gap:28px;align-items:center;margin-top:12px}
+.logos img{height:40px}
+.icons{display:flex;gap:16px;margin-top:12px}
+.icons i{width:56px;height:56px;border-radius:16px;background:rgba(250,70,22,.10);position:relative}
+.icons i::before{content:"";position:absolute;inset:11px;background:#FA4616;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+</style>
+</head>
+<body>
+<div class="demo">
+<header><span class="kick">CSOD design elements · Design</span><h1>Brand tokens, type, logo and icons</h1>
+<p>From <code>brand-tokens.css</code> and <code>typography.css</code>. Headings use Salesforce Sans when it is installed and fall back to Arial here. <a href="../">All elements</a></p></header>
+<section><h2>Colour tokens</h2><div class="sws"><div class="sw"><i style="background:#FA4616"></i><b>--o</b><span>#FA4616</span></div><div class="sw"><i style="background:#ff8a63"></i><b>--o2</b><span>#ff8a63</span></div><div class="sw"><i style="background:#fff1ec"></i><b>--ot</b><span>#fff1ec</span></div><div class="sw"><i style="background:#141414"></i><b>--k</b><span>#141414</span></div><div class="sw"><i style="background:#5f5b57"></i><b>--g</b><span>#5f5b57</span></div><div class="sw"><i style="background:#e9e4de"></i><b>--l</b><span>#e9e4de</span></div><div class="sw"><i style="background:#F9F6F4"></i><b>--p</b><span>#F9F6F4</span></div><div class="sw"><i style="background:#fff"></i><b>--w</b><span>#fff</span></div><div class="sw"><i style="background:#0F172A"></i><b>--ink</b><span>#0F172A</span></div><div class="sw"><i style="background:#475569"></i><b>--ink2</b><span>#475569</span></div></div><ul style="margin-top:12px"><li><code>--sp: cubic-bezier(.22,1,.36,1)</code></li></ul></section>
+<section class="type"><h2>Type scale</h2>
+<p class="kick">.kick: chapter label</p>
+<h1 style="font-size:clamp(44px,6.4vw,84px)">Hero name (.hname)</h1>
+<h1>h1: clamp(28px, 3.6vw, 46px)</h1>
+<h2 class="sh" style="margin-top:0">.sh: section heading</h2>
+<h2>h2: clamp(20px, 2vw, 26px)</h2>
+<h3>h3: 18px bold</h3>
+<p>Body: 16px/1.55, max 68ch. A growth-driven, family-owned logistics business operating across Victoria and South-East Queensland.</p>
+<p class="hint">.hint: 13px helper text</p>
+<span class="pill">.pill</span></section>
+<section><h2>Logo</h2><div class="logos"><img src="logo/cornerstone-logo.svg" alt="Cornerstone wordmark"><img src="logo/cornerstone-logomark.svg" alt="Cornerstone logomark"></div></section>
+<section><h2>Icons (CSS masks)</h2><div class="icons"><i style="--ic:url(icons/people.png)" title="people"></i><i style="--ic:url(icons/warehouse.png)" title="warehouse"></i><i style="--ic:url(icons/acquisitions.png)" title="acquisitions"></i></div></section>
+</div>
+</body>
+</html>

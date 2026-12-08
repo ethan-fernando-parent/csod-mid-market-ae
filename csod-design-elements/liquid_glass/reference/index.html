@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Liquid Glass (v8 reference) · CSOD design elements</title>
+<link rel="stylesheet" href="../../design/brand-tokens.css">
+<link rel="stylesheet" href="../../design/typography.css">
+<link rel="stylesheet" href="../../backgrounds/logomark-field/logomark-field.css">
+<link rel="stylesheet" href="liquid-glass.css">
+<link rel="stylesheet" href="../../interactive/segmented-control/segmented-control.css">
+<style>
+/* demo page only */
+body{overflow:auto}
+.demo{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:clamp(20px,4vw,48px) max(3vw,16px)}
+.demo>header p{color:#4A5568;margin-top:8px}.demo>header a{color:#DF3600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:28px}
+.tile{padding:24px;min-height:180px}
+.tile h3{margin-bottom:6px}.tile p{color:#4A5568;font-size:14.5px}
+code{font-size:13px;background:rgba(250,70,22,.08);padding:1px 6px;border-radius:6px}
+.navrow{display:flex;justify-content:center;margin-top:28px}
+.stripe{position:fixed;left:0;right:0;top:46%;height:90px;z-index:0;background:repeating-linear-gradient(90deg,#141414 0 18px,transparent 18px 36px);opacity:.12}
+</style>
+</head>
+<body>
+<div id="bgf" aria-hidden="true"></div>
+<div class="stripe" aria-hidden="true"></div>
+<div class="demo">
+<header><span class="kick">CSOD design elements · Liquid Glass</span><h1>Liquid Glass: v8 reference material</h1>
+<p>The glass used in the v8 panel document, extracted unchanged. Move the pointer over a tile and the highlight follows it. The striped band behind the page shows the refraction under the nav pill (Chromium only). For the upgraded component library, see <a href="../liquid-glass-ui/demo/">liquid-glass-ui</a>. <a href="../../">All elements</a></p></header>
+
+<div class="navrow"><nav class="glass seg" role="tablist" id="tabs" aria-label="Demo"><span class="thumb"></span></nav></div>
+
+<div class="grid">
+  <div class="glass tile"><h3>.glass</h3><p>Frosted fill: <code>blur(22px) saturate(170%)</code>, a 150° white gradient, a white inner rim and a soft slate drop shadow.</p></div>
+  <div class="glass tile"><h3>::before: specular</h3><p>A 420 px radial highlight at <code>--mx/--my</code>, set by <code>liquid-glass.js</code> as the pointer moves.</p></div>
+  <div class="glass tile"><h3>::after: rim</h3><p>A 1 px masked border gradient: white at top left, fading to an orange tint at bottom right.</p></div>
+</div>
+<section id="s1"><div class="grid">
+  <div class="glass tile"><h3>#s1 .glass</h3><p>The Problem-chapter variant: <code>blur(28px) saturate(180%)</code>, a lighter shadow and a 28 px radius.</p></div>
+</div></section>
+</div>
+<script src="../../backgrounds/logomark-field/logomark-field.js"></script>
+<script src="liquid-glass.js"></script>
+<script src="../../interactive/segmented-control/segmented-control.js"></script>
+<script>
+csod.mountLogomarkField(document.getElementById('bgf'));
+csod.liquidGlass(document.body);
+csod.mountSegmented(document.getElementById('tabs'),['Refraction','#lgr','nav pill']);
+</script>
+</body>
+</html>

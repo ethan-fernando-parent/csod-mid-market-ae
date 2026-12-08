@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Expanding glass cards · CSOD design elements</title>
+<link rel="stylesheet" href="../../design/brand-tokens.css">
+<link rel="stylesheet" href="../../design/typography.css">
+<link rel="stylesheet" href="../../backgrounds/logomark-field/logomark-field.css">
+<link rel="stylesheet" href="../../liquid_glass/reference/liquid-glass.css">
+<link rel="stylesheet" href="expanding-cards.css">
+<style>
+/* demo page only: let the page scroll and frame the element */
+body{overflow:auto;min-height:100%}
+.demo{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,48px) max(3vw,16px)}
+.demo>header{margin-bottom:24px}
+.demo>header p{color:#4A5568;margin-top:8px}
+.demo>header a{color:#DF3600}
+
+</style>
+</head>
+<body>
+<div id="bgf" aria-hidden="true"></div>
+<div class="demo">
+<header><span class="kick">CSOD design elements · Interactive</span><h1>Expanding glass cards</h1><p>Hover a card to expand it across the row (a View Transition). On touch or keyboard, tap or focus it. <a href="../../">All elements</a></p></header>
+<div class="glass opr"><h2 class="sh">Operational Reality</h2><p class="hint">Hover over a card to expand it.</p><div class="reality" id="reality"></div></div>
+</div>
+<script src="../../backgrounds/logomark-field/logomark-field.js"></script>
+<script src="../../liquid_glass/reference/liquid-glass.js"></script>
+<script src="expanding-cards.js"></script>
+<script>
+csod.mountLogomarkField(document.getElementById('bgf'));
+csod.liquidGlass(document.body);
+csod.mountExpandingCards(document.getElementById('reality'),[
+ {n:'3',unit:'Acquired Businesses',title:'Acquired businesses operate with separate role structures, training programs and pay frameworks.',detail:'<p>Bramble has completed three acquisitions in four years.</p><p>Each acquired business continues to operate its own role definitions, training programs and pay frameworks alongside Bramble\'s.</p>'},
+ {n:'9',unit:'Warehouse sites',title:'There is no single, consolidated view of employee licences and certifications.',detail:'<p>Licence and certification records are maintained in spreadsheets and a free LMS.</p><p>Records are held separately across 9 warehouses in Victoria and South-East Queensland.</p>'},
+ {n:'0',unit:'Formal leadership training',title:'Supervisors are promoted from the warehouse floor without formal leadership training.',detail:'<p>Team members are promoted from operational roles into supervisor positions.</p><p>No formal leadership development program is currently in place. Annual warehouse staff turnover is 38%.</p>'},
+ {n:'400',unit:'Roles in scope',title:'Robotic picking will reshape around 400 roles over the next 18 months.',detail:'<p>Robotic picking is being introduced at 3 sites over the next 18 months.</p><p>The rollout will change the scope of approximately 400 roles.</p>'}]);
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+# csod-design-elements
+
+The design elements from the **v8 panel document** (`../csod-panel-document/cornerstone-bramble-role-play.html`), separated into reusable pieces, plus **liquid-glass-ui v2**, an upgraded Liquid Glass component library for React.
+
+**Gallery:** https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/
+
+The source document is unchanged. Every stylesheet here was extracted from it rule by rule, in source order, by `tools/extract_elements.py`. The document was built in revision passes where later rules override earlier ones, so nothing was rewritten by hand.
+
+## Folders
+
+| Folder | Contents |
+|---|---|
+| [`design/`](design/) | Brand tokens, type scale, Cornerstone logo and logomark (SVG), stat icons |
+| [`backgrounds/`](backgrounds/) | `logomark-field`: drifting blobs with rising logomark bubbles |
+| [`home-screen-animations/`](home-screen-animations/) | `logo-preloader` (mark, wordmark, orange wipe), `hero-reveal` (staggered rise and count-up) |
+| [`interactive/`](interactive/) | `segmented-control`, `expanding-cards`, `value-pipeline`, `glass-toggle`, `glass-range-slider` |
+| [`liquid_glass/`](liquid_glass/) | `reference/` (the v8 glass, unchanged) and `liquid-glass-ui/` (the v2 React library and its Shape Matrix Studio playground) |
+| [`tools/`](tools/) | `extract_elements.py`, which regenerates every extracted `.css` file, logo and icon from the panel document |
+
+Each element folder has a live `index.html` demo, so every element above has a GitHub Pages link.
+
+## Reusing an element
+
+```bash
+git clone https://github.com/ethan-fernando-parent/csod-mid-market-ae.git   # or: git pull
+```
+
+Plain HTML pages: link `design/brand-tokens.css`, then the element's `.css` and (if it has one) its `.js`, and copy the markup from its `index.html`. The JS files are classic scripts that add functions to `window.csod`, so they work from `file://` too. React: see [`liquid_glass/liquid-glass-ui`](liquid_glass/liquid-glass-ui/).
+
+## Regenerating after a new document version
+
+```bash
+python3 csod-design-elements/tools/extract_elements.py csod-panel-document/<new-version>.html
+```
+
+This rewrites only the generated `.css` files, `design/logo/` and `design/icons/`. Each `.css` header records the source file's SHA-1. The demos, JS adapters and READMEs are maintained by hand. The selector patterns for each element are listed in `SPECS` at the top of the tool.
+
+## Not extracted yet
+
+These are still only inside the panel document: the audit-simulation map and accordion (Problem chapter), the ROI simulator dashboard, and the 12-week roadmap Gantt. Their CSS is heavily tied to the document's chapter ids; they can be added to `SPECS` the same way.
+
+## Notes
+
+- **Font:** Salesforce Sans is embedded in the document but not copied here; see `design/README.md`.
+- **Brand:** colours and logos are Cornerstone's, taken from the role-play document. The document's footer says it is a role-play proposal for a fictional company, not an official Cornerstone OnDemand document.

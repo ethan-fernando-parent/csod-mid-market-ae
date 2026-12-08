@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Glass range slider · CSOD design elements</title>
+<link rel="stylesheet" href="../../design/brand-tokens.css">
+<link rel="stylesheet" href="../../design/typography.css">
+<link rel="stylesheet" href="../../backgrounds/logomark-field/logomark-field.css">
+<link rel="stylesheet" href="../../liquid_glass/reference/liquid-glass.css">
+<link rel="stylesheet" href="glass-range-slider.css">
+<style>
+/* demo page only: let the page scroll and frame the element */
+body{overflow:auto;min-height:100%}
+.demo{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,48px) max(3vw,16px)}
+.demo>header{margin-bottom:24px}
+.demo>header p{color:#4A5568;margin-top:8px}
+.demo>header a{color:#DF3600}
+#rzSl{max-width:640px;margin:0 auto}.rr{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.rr output{font-weight:700;color:#DF3600}.hb{display:block;font-size:12.5px;color:#475569}
+</style>
+</head>
+<body>
+<div id="bgf" aria-hidden="true"></div>
+<div class="demo">
+<header><span class="kick">CSOD design elements · Interactive</span><h1>Glass range slider</h1><p>Native range inputs with a gradient fill driven by --fill, and a thumb that squashes while you drag it. <a href="../../">All elements</a></p></header>
+<div id="rzSl"><div class="rs"><div class="rr"><label for="a">Warehouse Turnover Rate <small>(%)</small></label><output id="ao"></output></div><input type="range" id="a" min="15" max="45" step="1" value="28"><span class="hb">Defaulted conservatively at 28% vs. the 38% warehousing benchmark</span></div><div class="rs"><div class="rr"><label for="b">Target Churn Reduction <small>(%)</small></label><output id="bo"></output></div><input type="range" id="b" min="5" max="25" step="1" value="10"><span class="hb">Warehouse workers retained per year</span></div><div class="rs"><div class="rr"><label for="c">Cost to Replace One Worker <small>($ AUD)</small></label><output id="co"></output></div><input type="range" id="c" min="2500" max="10000" step="250" value="5000"><span class="hb">Recruiting, onboarding and lost productivity per leaver</span></div></div>
+</div>
+<script src="../../backgrounds/logomark-field/logomark-field.js"></script>
+<script src="../../liquid_glass/reference/liquid-glass.js"></script>
+
+<script>
+csod.mountLogomarkField(document.getElementById('bgf'));
+csod.liquidGlass(document.body);
+/* the fill is a CSS variable set from the value, as in the source calc() */
+const fmt={a:v=>v+'%',b:v=>v+'%',c:v=>'$'+(+v).toLocaleString('en-AU')};
+const paint=i=>{i.style.setProperty('--fill',((i.value-i.min)/(i.max-i.min)*100)+'%');document.getElementById(i.id+'o').textContent=fmt[i.id](i.value)};
+document.querySelectorAll('#rzSl input').forEach(i=>{paint(i);i.addEventListener('input',()=>paint(i))});
+</script>
+</body>
+</html>

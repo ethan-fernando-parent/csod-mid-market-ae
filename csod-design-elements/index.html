@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>CSOD design elements</title>
+<link rel="stylesheet" href="design/brand-tokens.css">
+<link rel="stylesheet" href="design/typography.css">
+<link rel="stylesheet" href="backgrounds/logomark-field/logomark-field.css">
+<link rel="stylesheet" href="liquid_glass/reference/liquid-glass.css">
+<style>
+body{overflow:auto}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:clamp(24px,5vw,64px) max(3vw,16px)}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.top img{height:28px}
+.lede{color:#4A5568;max-width:70ch;margin-top:10px;font-size:17px}
+.lede a{color:#DF3600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:32px}
+.card{display:flex;flex-direction:column;gap:6px;padding:22px;text-decoration:none;color:inherit;border-radius:24px;min-height:190px;transition:transform .35s var(--sp),box-shadow .35s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:inset 0 1.5px 0 #fff,0 0 0 1px rgba(250,70,22,.22),0 18px 44px -10px rgba(250,70,22,.45)}
+.card h2{font-size:20px}
+.card p{color:#4A5568;font-size:14.5px;margin:0}
+.card .go{margin-top:auto;font-weight:700;color:#DF3600;font-size:14px}
+.card.wide{grid-column:1/-1;min-height:150px;background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,233,224,.7))}
+footer{margin-top:36px;font-size:13px;color:#4A5568}
+footer a{color:#DF3600}
+</style>
+</head>
+<body>
+<div id="bgf" aria-hidden="true"></div>
+<main class="wrap">
+<div class="top"><img src="design/logo/cornerstone-logo.svg" alt="Cornerstone"><span class="pill">Design elements</span></div>
+<h1 style="margin-top:18px">CSOD design elements</h1>
+<p class="lede">Reusable pieces taken from the v8 <a href="../csod-panel-document/cornerstone-bramble-role-play.html">panel document</a>, extracted unchanged and each with a live demo, plus <b>liquid-glass-ui v2</b>, a React library that upgrades its Liquid Glass. The source is on <a href="https://github.com/ethan-fernando-parent/csod-mid-market-ae/tree/main/csod-design-elements">GitHub</a>.</p>
+<div class="grid">
+<a class="glass card" href="design/"><span class="kick">Design</span><h2>Brand tokens and type</h2><p>Cornerstone orange, ink and paper; type scale; logo, logomark and icons.</p><span class="go">Open &#8599;</span></a>
+<a class="glass card" href="backgrounds/logomark-field/"><span class="kick">Backgrounds</span><h2>Logomark field</h2><p>Drifting blobs with rising, swaying logomarks. Seeded, so it loads the same every time.</p><span class="go">Open &#8599;</span></a>
+<a class="glass card" href="home-screen-animations/logo-preloader/"><span class="kick">Home-screen animations</span><h2>Logo preloader</h2><p>The mark pops in, the wordmark slides out and back, then an orange circular wipe.</p><span class="go">Open &#8599;</span></a>
+<a class="glass card" href="home-screen-animations/hero-reveal/"><span class="kick">Home-screen animations</span><h2>Hero reveal and count-up</h2><p>Staggered rise-in of glass blocks, with figures that count up.</p><span class="go">Open &#8599;</span></a>
+<a class="glass card" href="interactive/segmented-control/"><span class="kick">Interactive</span><h2>Glass segmented control</h2><p>A springy thumb that squashes as it lands.</p><span class="go">Open &#8599;</span></a>
+<a class="glass card" href="interactive/expanding-cards/"><span class="kick">Interactive</span><h2>Expanding glass cards</h2><p>Hover to expand, animated with View Transitions.</p><span class="go">Open &#8599;</span></a>
+<a class="glass card" href="interactive/value-pipeline/"><span class="kick">Interactive</span><h2>Value pipeline</h2><p>3D-tilting stages joined by glowing flow links.</p><span class="go">Open &#8599;</span></a>
+<a class="glass card" href="interactive/glass-toggle/"><span class="kick">Interactive</span><h2>Glass toggle</h2><p>A switch with an orange lit track, in two sizes.</p><span class="go">Open &#8599;</span></a>
+<a class="glass card" href="interactive/glass-range-slider/"><span class="kick">Interactive</span><h2>Glass range slider</h2><p>A gradient fill and a thumb that squashes while dragged.</p><span class="go">Open &#8599;</span></a>
+<a class="glass card" href="liquid_glass/reference/"><span class="kick">Liquid Glass</span><h2>v8 glass reference</h2><p>The panel document's glass material, unchanged.</p><span class="go">Open &#8599;</span></a>
+<a class="glass card wide" href="liquid_glass/liquid-glass-ui/demo/"><span class="kick">Liquid Glass · v2</span><h2>liquid-glass-ui: Shape Matrix Studio</h2><p>SDF refraction for any shape: squircle, superellipse, custom SVG paths. Five archetypes, springs and export.</p><span class="go">Open &#8599;</span></a>
+</div>
+<footer>Role-play material for a fictional company (Bramble Freight &amp; Warehousing). Not an official Cornerstone OnDemand document.</footer>
+</main>
+<script src="backgrounds/logomark-field/logomark-field.js"></script>
+<script src="liquid_glass/reference/liquid-glass.js"></script>
+<script>csod.mountLogomarkField(document.getElementById('bgf'));csod.liquidGlass(document.body);</script>
+</body>
+</html>
