@@ -1,0 +1,86 @@
+/* csod-click-to-expand: a liquid-glass orb holding the Cornerstone logomark. Clicking it
+   spins the orb through one full 3D rotation while it stretches into a capsule and the
+   wordmark slides out from behind the mark; then an orange wipe reveals the home page.
+
+   Glass recipe follows the v8 Liquid Glass material (dynamic-ui-displays/liquid-glass/reference):
+   frosted white gradient, backdrop blur + saturate, inset top highlight, pointer specular
+   (::before reading --mx/--my) and the white-to-orange gradient rim (::after).
+   Needs design/brand-tokens.css for var(--o), var(--k), var(--p), var(--w), var(--sp). */
+
+#cte{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--p);overflow:hidden;-webkit-tap-highlight-color:transparent}
+
+/* living background: four Cornerstone-orange blobs orbit the logomark at a gradual pace
+   (48-80 s a lap, out of step, two each way) and breathe in size and strength. They only
+   move AROUND the mark, never through it: each orbit radius keeps the blob clear of the orb,
+   and a radial mask keeps a clear zone around the orb's circumference as a guarantee. */
+#cte .cte-bg{position:absolute;inset:0;pointer-events:none;
+  -webkit-mask:radial-gradient(circle at 50% 50%,transparent 0,transparent calc(var(--cte-h) * .85),#000 calc(var(--cte-h) * 2.1));
+  mask:radial-gradient(circle at 50% 50%,transparent 0,transparent calc(var(--cte-h) * .85),#000 calc(var(--cte-h) * 2.1))}
+#cte .cte-bg i{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;filter:blur(70px);opacity:var(--a);will-change:transform,opacity;
+  animation:cte-orbit var(--t) linear var(--d) infinite var(--dir),cte-breathe var(--b) ease-in-out var(--d) infinite alternate}
+#cte .cte-bg i:nth-child(1){--s:46vmax;--r:38vmax;--a:.6;--t:62s;--d:-4s;--dir:normal;--b:11s;background:radial-gradient(circle,#ff8a63,rgba(255,138,99,0) 70%)}
+#cte .cte-bg i:nth-child(2){--s:40vmax;--r:36vmax;--a:.42;--t:80s;--d:-46s;--dir:normal;--b:14s;background:radial-gradient(circle,#FA4616,rgba(250,70,22,0) 70%)}
+#cte .cte-bg i:nth-child(3){--s:30vmax;--r:28vmax;--a:.9;--t:48s;--d:-20s;--dir:reverse;--b:9s;background:radial-gradient(circle,#fff1ec,rgba(255,241,236,0) 70%)}
+#cte .cte-bg i:nth-child(4){--s:34vmax;--r:32vmax;--a:.32;--t:70s;--d:-58s;--dir:reverse;--b:12s;background:radial-gradient(circle,#FA4616,rgba(250,70,22,0) 70%)}
+@keyframes cte-orbit{from{transform:rotate(0deg) translateX(var(--r)) rotate(0deg)}to{transform:rotate(360deg) translateX(var(--r)) rotate(-360deg)}}
+@keyframes cte-breathe{from{scale:.92;opacity:var(--a)}to{scale:1.12;opacity:calc(var(--a) * .7)}}
+
+#cte .cte-stage{position:relative;display:grid;place-items:center;perspective:1400px}
+#cte .cte-tilt,#cte .cte-float,#cte .cte-lift,#cte .cte-orb{transform-style:preserve-3d}
+#cte .cte-tilt{transition:transform .6s var(--sp)}
+#cte .cte-float{animation:cte-float 4.2s ease-in-out infinite alternate}
+#cte.is-spinning .cte-float{animation-play-state:paused}
+
+#cte .cte-orb{position:relative;display:block;width:var(--cte-d);height:var(--cte-h);padding:0;border:0;border-radius:999px;background:none;cursor:pointer;color:inherit;font:inherit}
+#cte .cte-orb:focus-visible{outline:3px solid var(--o);outline-offset:8px}
+#cte.is-spinning .cte-orb{cursor:default}
+
+/* glass faces: front and back, so the logo reads correctly at every angle */
+#cte .cte-face{position:absolute;inset:0;border-radius:inherit;overflow:hidden;isolation:isolate;-webkit-backface-visibility:hidden;backface-visibility:hidden;
+  background:linear-gradient(150deg,rgba(255,255,255,.80) 0%,rgba(255,255,255,.46) 45%,rgba(255,255,255,.28) 100%);
+  -webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
+  box-shadow:inset 0 1.5px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.5),inset 0 0 24px rgba(255,255,255,.45),inset 0 -14px 26px -16px rgba(250,70,22,.38)}
+#cte .cte-front{transform:translateZ(5px)}
+#cte .cte-back{transform:rotateY(180deg) translateZ(5px)}
+#cte .cte-face::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;opacity:.75;
+  background:radial-gradient(260px circle at var(--mx,30%) var(--my,0%),rgba(255,255,255,.9),rgba(255,255,255,0) 60%),linear-gradient(180deg,rgba(255,255,255,.7) 0%,rgba(255,255,255,.18) 38%,rgba(255,255,255,0) 52%)}
+#cte .cte-face::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:linear-gradient(135deg,#fff 0%,rgba(255,255,255,.35) 22%,rgba(255,255,255,0) 45%,rgba(255,255,255,0) 70%,rgba(255,255,255,.55) 88%,rgba(250,70,22,.45) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+
+/* light band that sweeps across the glass as it turns */
+#cte .cte-sheen{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:soft-light;opacity:0;
+  background:linear-gradient(105deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.95) 50%,rgba(255,255,255,0) 65%) 150% 0/300% 100% no-repeat}
+#cte.is-spinning .cte-sheen{opacity:1}
+
+/* glass thickness: thin rims stacked between the faces, visible when the orb is edge-on */
+#cte .cte-edge{position:absolute;inset:0;border-radius:inherit;border:1px solid rgba(255,255,255,.75);background:rgba(250,70,22,.05);opacity:0;pointer-events:none}
+
+/* the logo: exact paths from design/logo, the wordmark clipped so it hides behind the mark */
+#cte .cte-logo{position:absolute;left:50%;top:50%;z-index:1}
+#cte .cte-logo svg{display:block;width:100%;height:100%;overflow:visible}
+/* layered drop shadow lifts the logomark off the glass */
+#cte .cte-mark{filter:drop-shadow(0 1px 1px rgba(20,20,20,.22)) drop-shadow(0 4px 6px rgba(160,38,0,.32)) drop-shadow(0 10px 18px rgba(160,38,0,.28))}
+
+#cte .cte-shadow{position:absolute;left:50%;top:calc(50% + var(--cte-h) / 2 + 26px);width:calc(var(--cte-d) * .8);height:22px;margin-left:calc(var(--cte-d) * -.4);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(20,20,20,.34),rgba(120,30,0,.12) 60%,rgba(20,20,20,0));filter:blur(5px);pointer-events:none}
+/* heartbeat: two rings drawn exactly on the orb's circumference (same box, same centre, and
+   inside the tilt/float stack so they move with it), scaling out evenly on a steady 2.4 s beat */
+#cte .cte-halo{position:absolute;left:50%;top:50%;width:var(--cte-h);height:var(--cte-h);margin:calc(var(--cte-h) / -2) 0 0 calc(var(--cte-h) / -2);border-radius:50%;pointer-events:none;
+  border:2px solid rgba(250,70,22,.55);box-sizing:border-box;transform:translateZ(-2px) scale(1);opacity:0;
+  animation:cte-beat 2.4s cubic-bezier(.25,.6,.3,1) infinite;transition:opacity .3s}
+#cte .cte-halo + .cte-halo{animation-delay:1.2s}
+#cte.is-spinning .cte-halo{animation:none;opacity:0}
+#cte .cte-hint{position:absolute;left:50%;top:calc(50% + var(--cte-h) / 2 + 64px);transform:translateX(-50%);white-space:nowrap;
+  font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--g);transition:opacity .35s,transform .35s var(--sp)}
+#cte.is-spinning .cte-hint{opacity:0;transform:translate(-50%,8px)}
+
+#cte-wipe{position:fixed;border-radius:50%;background:var(--o);z-index:51;pointer-events:none;opacity:0}
+#cte-skip{position:fixed;right:16px;bottom:16px;z-index:52;background:var(--k);color:var(--w);border:0;border-radius:999px;padding:10px 18px;min-height:44px;font:inherit;cursor:pointer}
+
+@keyframes cte-float{from{transform:translateY(-5px)}to{transform:translateY(5px)}}
+@keyframes cte-beat{0%{transform:translateZ(-2px) scale(1);opacity:.9}100%{transform:translateZ(-2px) scale(1.42);opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  #cte .cte-float,#cte .cte-halo,#cte .cte-bg i{animation:none}
+}
+#cte .cte-lift{position:relative}

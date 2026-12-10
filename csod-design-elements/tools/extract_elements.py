@@ -126,28 +126,28 @@ SPECS = [
     ("design/typography.css",
      r"^(\*|html|body|h1|h2|h3|p|button|button:focus-visible|input:focus-visible|\.kick|\.hint|\.sh|\.pill|\.sr)$",
      None, "Base type scale and focus rings (font: Salesforce Sans, see design/README.md)."),
-    ("liquid_glass/reference/liquid-glass.css",
+    ("dynamic-ui-displays/liquid-glass/reference/liquid-glass.css",
      r"^\.glass|^#s[0-3R] \.glass|^\.seg$", None,
      "v8 Liquid Glass material: frosted fill, pointer specular (::before), rim (::after), "
      "per-chapter variants (#s1/#s2/#s3/#sR) and the refractive nav pass (#lgr)."),
-    ("backgrounds/logomark-field/logomark-field.css", r"^#bgf", None,
+    ("dynamic-background/logomark-field/logomark-field.css", r"^#bgf", None,
      "Warm blob field with rising, swaying logomark bubbles (+ dormant cool layer)."),
-    ("home-screen-animations/logo-preloader/logo-preloader.css", r"^#(intro|wipe|skip)\b", None,
+    ("logo-INT/csod-parent-home/logo-preloader.css", r"^#(intro|wipe|skip)\b", None,
      "Logo preloader overlay, orange circular wipe and skip button."),
     ("home-screen-animations/hero-reveal/hero-reveal.css",
      r"^\.scene|\[data-a\]|^\.(hero|hero-top|hname|hbody|stats|stat|ic)\b", r"^\.scene\.play \.bar|^\.stat,",
      "Chapter scene fade, staggered rise-in, hero card and count-up stat tiles."),
-    ("interactive/segmented-control/segmented-control.css", r"^\.seg\b|^\.tab\b|^\.tab\[|^\.tab:", r"^\.tabs",
+    ("interactive-elements/interactive/segmented-control/segmented-control.css", r"^\.seg\b|^\.tab\b|^\.tab\[|^\.tab:", r"^\.tabs",
      "Glass chapter switcher with a sliding, squashing thumb."),
-    ("interactive/expanding-cards/expanding-cards.css",
+    ("interactive-elements/interactive/expanding-cards/expanding-cards.css",
      r"^\.reality|^\.rc\b|^::view-transition|^\.opr\b", None,
      "Hover-to-expand glass cards using the View Transitions API."),
-    ("interactive/value-pipeline/value-pipeline.css",
+    ("interactive-elements/interactive/value-pipeline/value-pipeline.css",
      r"^(#s2 )?\.(sl-pipe|sl-link|stg|badge|exs|bas|ba|bf|af|ar|cols|rail|fh|am2|vs)\b|^#s2 \.glass", r"^#s3|\.rz-",
      "3-phase pipeline: 3D-tilting glass stages that expand, joined by animated flow links."),
-    ("interactive/glass-toggle/glass-toggle.css", r"^\.pb-tg|^\.pb-sw|^\.rz-tg", None,
+    ("interactive-elements/interactive/glass-toggle/glass-toggle.css", r"^\.pb-tg|^\.pb-sw|^\.rz-tg", None,
      "Glass switch with an orange lit track (and compact .rz-tg size)."),
-    ("interactive/glass-range-slider/glass-range-slider.css",
+    ("interactive-elements/interactive/glass-range-slider/glass-range-slider.css",
      r"^input\[type=range\]$|^\.rs\b|^\.rr\b|^\.hb\b|^#rzSl", None,
      "Glass range slider with gradient fill (--fill) and squash-on-drag thumb."),
 ]
@@ -195,7 +195,7 @@ def main(src):
     # logos: wordmark letters (#letters) + logomark (#mark) from the preloader SVG
     letters = re.findall(r'<path class="lt" d="([^"]+)"', html)
     mark = re.search(r'<path id="mark"[^>]* d="([^"]+)"', html).group(1)
-    logo_dir = os.path.join(ROOT, "design", "logo")
+    logo_dir = os.path.join(ROOT, "branded-assets", "logo")
     os.makedirs(logo_dir, exist_ok=True)
     with open(os.path.join(logo_dir, "cornerstone-logomark.svg"), "w") as f:
         f.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 145.6 146.4" role="img" aria-label="Cornerstone">'
@@ -204,7 +204,7 @@ def main(src):
         f.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 938.7 146.4" role="img" aria-label="Cornerstone">'
                 '<g fill="#141414">' + "".join(f'<path d="{d}"/>' for d in letters) + "</g>"
                 f'<path fill="#FA4616" d="{mark}"/></svg>\n')
-    print(f"  design/logo/: wordmark ({len(letters)} letter paths) + logomark")
+    print(f"  branded-assets/logo/: wordmark ({len(letters)} letter paths) + logomark")
 
 
 if __name__ == "__main__":

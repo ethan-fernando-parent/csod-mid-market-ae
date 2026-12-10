@@ -10,11 +10,13 @@ The source document is unchanged. Every stylesheet here was extracted from it ru
 
 | Folder | Contents |
 |---|---|
-| [`design/`](design/) | Brand tokens, type scale, Cornerstone logo and logomark (SVG), stat icons |
-| [`backgrounds/`](backgrounds/) | `logomark-field`: drifting blobs with rising logomark bubbles |
-| [`home-screen-animations/`](home-screen-animations/) | `logo-preloader` (mark, wordmark, orange wipe), `hero-reveal` (staggered rise and count-up) |
-| [`interactive/`](interactive/) | `segmented-control`, `expanding-cards`, `value-pipeline`, `glass-toggle`, `glass-range-slider` |
-| [`liquid_glass/`](liquid_glass/) | `reference/` (the v8 glass, unchanged) and `liquid-glass-ui/` (the v2 React library and its Shape Matrix Studio playground) |
+| [`branded-assets/logo/`](branded-assets/logo/) | Cornerstone logo and logomark (SVG), the exact paths every logo element uses |
+| [`design/`](design/) | Brand tokens, type scale, stat icons |
+| [`dynamic-background/`](dynamic-background/) | `logomark-field`: drifting blobs with rising logomark bubbles |
+| [`logo-INT/`](logo-INT/) | Logo preloaders: `csod-parent-home` (mark, wordmark, orange wipe) and `csod-click-to-expand` (liquid-glass orb that spins open into the full logo) |
+| [`home-screen-animations/`](home-screen-animations/) | `hero-reveal` (staggered rise and count-up) |
+| [`interactive-elements/interactive/`](interactive-elements/interactive/) | `segmented-control`, `expanding-cards`, `value-pipeline`, `glass-toggle`, `glass-range-slider` |
+| [`dynamic-ui-displays/liquid-glass/`](dynamic-ui-displays/liquid-glass/) | `reference/` (the v8 glass, unchanged) and `liquid-glass-ui/` (the v2 React library and its Shape Matrix Studio playground) |
 | [`tools/`](tools/) | `extract_elements.py`, which regenerates every extracted `.css` file, logo and icon from the panel document |
 
 Each element folder has a live `index.html` demo, so every element above has a GitHub Pages link.
@@ -25,7 +27,7 @@ Each element folder has a live `index.html` demo, so every element above has a G
 git clone https://github.com/ethan-fernando-parent/csod-mid-market-ae.git   # or: git pull
 ```
 
-Plain HTML pages: link `design/brand-tokens.css`, then the element's `.css` and (if it has one) its `.js`, and copy the markup from its `index.html`. The JS files are classic scripts that add functions to `window.csod`, so they work from `file://` too. React: see [`liquid_glass/liquid-glass-ui`](liquid_glass/liquid-glass-ui/).
+Plain HTML pages: link `design/brand-tokens.css`, then the element's `.css` and (if it has one) its `.js`, and copy the markup from its `index.html`. The JS files are classic scripts that add functions to `window.csod`, so they work from `file://` too. React: see [`dynamic-ui-displays/liquid-glass/liquid-glass-ui`](dynamic-ui-displays/liquid-glass/liquid-glass-ui/).
 
 ## Regenerating after a new document version
 
@@ -33,7 +35,7 @@ Plain HTML pages: link `design/brand-tokens.css`, then the element's `.css` and 
 python3 csod-design-elements/tools/extract_elements.py csod-panel-document/<new-version>.html
 ```
 
-This rewrites only the generated `.css` files, `design/logo/` and `design/icons/`. Each `.css` header records the source file's SHA-1. The demos, JS adapters and READMEs are maintained by hand. The selector patterns for each element are listed in `SPECS` at the top of the tool.
+This rewrites only the generated `.css` files, `branded-assets/logo/` and `design/icons/`. Each `.css` header records the source file's SHA-1. The demos, JS adapters and READMEs are maintained by hand. The selector patterns for each element are listed in `SPECS` at the top of the tool.
 
 ## Not extracted yet
 
