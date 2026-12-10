@@ -2,7 +2,7 @@
 
 Liquid Glass for React with refraction that follows the **true outline of any shape**: continuous-corner squircles, Lamé superellipses, pills, circles, rectangles and custom SVG paths. It also includes concentric radii, spring physics and five semantic UI archetypes. Every material value stays customisable: `tintColor`, `opacity`, `refraction`, `blur`, `reflection`, `glowIntensity`, `stiffness`, `damping` and `elasticity`.
 
-**Live playground (Shape Matrix Studio):** https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/liquid_glass/liquid-glass-ui/demo/
+**Live playground (Shape Matrix Studio):** https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/dynamic-ui-displays/liquid-glass/liquid-glass-ui/demo/
 
 The v1 baseline is the glass in the v8 panel document. It is extracted unchanged in [`../reference`](../reference). v1 drew highlights with static radial gradients and refracted with fractal noise (`feTurbulence`), so its distortion had no relation to the element's edge. v2 replaces both with a signed-distance-field bevel engine.
 
@@ -24,7 +24,7 @@ The package isn't on npm. Use it straight from this repository:
 
 ```bash
 git pull                                    # in your clone of csod-mid-market-ae
-cd csod-design-elements/liquid_glass/liquid-glass-ui
+cd csod-design-elements/dynamic-ui-displays/liquid-glass/liquid-glass-ui
 npm install
 npm run build:lib                           # dist/liquid-glass-ui.js + dist/types
 ```

@@ -7,8 +7,8 @@
 <title>CSOD design elements</title>
 <link rel="stylesheet" href="design/brand-tokens.css">
 <link rel="stylesheet" href="design/typography.css">
-<link rel="stylesheet" href="backgrounds/logomark-field/logomark-field.css">
-<link rel="stylesheet" href="liquid_glass/reference/liquid-glass.css">
+<link rel="stylesheet" href="dynamic-background/logomark-field/logomark-field.css">
+<link rel="stylesheet" href="dynamic-ui-displays/liquid-glass/reference/liquid-glass.css">
 <style>
 body{overflow:auto}
 .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:clamp(24px,5vw,64px) max(3vw,16px)}
@@ -30,26 +30,27 @@ footer a{color:#DF3600}
 <body>
 <div id="bgf" aria-hidden="true"></div>
 <main class="wrap">
-<div class="top"><img src="design/logo/cornerstone-logo.svg" alt="Cornerstone"><span class="pill">Design elements</span></div>
+<div class="top"><img src="branded-assets/logo/cornerstone-logo.svg" alt="Cornerstone"><span class="pill">Design elements</span></div>
 <h1 style="margin-top:18px">CSOD design elements</h1>
 <p class="lede">Reusable pieces taken from the v8 <a href="../csod-panel-document/cornerstone-bramble-role-play.html">panel document</a>, extracted unchanged and each with a live demo, plus <b>liquid-glass-ui v2</b>, a React library that upgrades its Liquid Glass. The source is on <a href="https://github.com/ethan-fernando-parent/csod-mid-market-ae/tree/main/csod-design-elements">GitHub</a>.</p>
 <div class="grid">
 <a class="glass card" href="design/"><span class="kick">Design</span><h2>Brand tokens and type</h2><p>Cornerstone orange, ink and paper; type scale; logo, logomark and icons.</p><span class="go">Open &#8599;</span></a>
-<a class="glass card" href="backgrounds/logomark-field/"><span class="kick">Backgrounds</span><h2>Logomark field</h2><p>Drifting blobs with rising, swaying logomarks. Seeded, so it loads the same every time.</p><span class="go">Open &#8599;</span></a>
-<a class="glass card" href="home-screen-animations/logo-preloader/"><span class="kick">Home-screen animations</span><h2>Logo preloader</h2><p>The mark pops in, the wordmark slides out and back, then an orange circular wipe.</p><span class="go">Open &#8599;</span></a>
+<a class="glass card" href="dynamic-background/logomark-field/"><span class="kick">Dynamic background</span><h2>Logomark field</h2><p>Drifting blobs with rising, swaying logomarks. Seeded, so it loads the same every time.</p><span class="go">Open &#8599;</span></a>
+<a class="glass card" href="logo-INT/csod-parent-home/"><span class="kick">Logo INT</span><h2>csod-parent-home</h2><p>The mark pops in, the wordmark slides out and back, then an orange circular wipe.</p><span class="go">Open &#8599;</span></a>
+<a class="glass card" href="logo-INT/csod-click-to-expand/"><span class="kick">Logo INT</span><h2>csod-click-to-expand</h2><p>Click the liquid-glass logomark: one full 3D turn opens it into the full logo, then an orange wipe.</p><span class="go">Open &#8599;</span></a>
 <a class="glass card" href="home-screen-animations/hero-reveal/"><span class="kick">Home-screen animations</span><h2>Hero reveal and count-up</h2><p>Staggered rise-in of glass blocks, with figures that count up.</p><span class="go">Open &#8599;</span></a>
-<a class="glass card" href="interactive/segmented-control/"><span class="kick">Interactive</span><h2>Glass segmented control</h2><p>A springy thumb that squashes as it lands.</p><span class="go">Open &#8599;</span></a>
-<a class="glass card" href="interactive/expanding-cards/"><span class="kick">Interactive</span><h2>Expanding glass cards</h2><p>Hover to expand, animated with View Transitions.</p><span class="go">Open &#8599;</span></a>
-<a class="glass card" href="interactive/value-pipeline/"><span class="kick">Interactive</span><h2>Value pipeline</h2><p>3D-tilting stages joined by glowing flow links.</p><span class="go">Open &#8599;</span></a>
-<a class="glass card" href="interactive/glass-toggle/"><span class="kick">Interactive</span><h2>Glass toggle</h2><p>A switch with an orange lit track, in two sizes.</p><span class="go">Open &#8599;</span></a>
-<a class="glass card" href="interactive/glass-range-slider/"><span class="kick">Interactive</span><h2>Glass range slider</h2><p>A gradient fill and a thumb that squashes while dragged.</p><span class="go">Open &#8599;</span></a>
-<a class="glass card" href="liquid_glass/reference/"><span class="kick">Liquid Glass</span><h2>v8 glass reference</h2><p>The panel document's glass material, unchanged.</p><span class="go">Open &#8599;</span></a>
-<a class="glass card wide" href="liquid_glass/liquid-glass-ui/demo/"><span class="kick">Liquid Glass · v2</span><h2>liquid-glass-ui: Shape Matrix Studio</h2><p>SDF refraction for any shape: squircle, superellipse, custom SVG paths. Five archetypes, springs and export.</p><span class="go">Open &#8599;</span></a>
+<a class="glass card" href="interactive-elements/interactive/segmented-control/"><span class="kick">Interactive elements</span><h2>Glass segmented control</h2><p>A springy thumb that squashes as it lands.</p><span class="go">Open &#8599;</span></a>
+<a class="glass card" href="interactive-elements/interactive/expanding-cards/"><span class="kick">Interactive elements</span><h2>Expanding glass cards</h2><p>Hover to expand, animated with View Transitions.</p><span class="go">Open &#8599;</span></a>
+<a class="glass card" href="interactive-elements/interactive/value-pipeline/"><span class="kick">Interactive elements</span><h2>Value pipeline</h2><p>3D-tilting stages joined by glowing flow links.</p><span class="go">Open &#8599;</span></a>
+<a class="glass card" href="interactive-elements/interactive/glass-toggle/"><span class="kick">Interactive elements</span><h2>Glass toggle</h2><p>A switch with an orange lit track, in two sizes.</p><span class="go">Open &#8599;</span></a>
+<a class="glass card" href="interactive-elements/interactive/glass-range-slider/"><span class="kick">Interactive elements</span><h2>Glass range slider</h2><p>A gradient fill and a thumb that squashes while dragged.</p><span class="go">Open &#8599;</span></a>
+<a class="glass card" href="dynamic-ui-displays/liquid-glass/reference/"><span class="kick">Dynamic UI displays</span><h2>v8 glass reference</h2><p>The panel document's glass material, unchanged.</p><span class="go">Open &#8599;</span></a>
+<a class="glass card wide" href="dynamic-ui-displays/liquid-glass/liquid-glass-ui/demo/"><span class="kick">Dynamic UI displays · v2</span><h2>liquid-glass-ui: Shape Matrix Studio</h2><p>SDF refraction for any shape: squircle, superellipse, custom SVG paths. Five archetypes, springs and export.</p><span class="go">Open &#8599;</span></a>
 </div>
 <footer>Role-play material for a fictional company (Bramble Freight &amp; Warehousing). Not an official Cornerstone OnDemand document.</footer>
 </main>
-<script src="backgrounds/logomark-field/logomark-field.js"></script>
-<script src="liquid_glass/reference/liquid-glass.js"></script>
+<script src="dynamic-background/logomark-field/logomark-field.js"></script>
+<script src="dynamic-ui-displays/liquid-glass/reference/liquid-glass.js"></script>
 <script>csod.mountLogomarkField(document.getElementById('bgf'));csod.liquidGlass(document.body);</script>
 </body>
 </html>

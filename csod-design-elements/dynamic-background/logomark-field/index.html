@@ -7,8 +7,8 @@
 <title>Logomark field · CSOD design elements</title>
 <link rel="stylesheet" href="../../design/brand-tokens.css">
 <link rel="stylesheet" href="../../design/typography.css">
-<link rel="stylesheet" href="../../backgrounds/logomark-field/logomark-field.css">
-<link rel="stylesheet" href="../../liquid_glass/reference/liquid-glass.css">
+<link rel="stylesheet" href="../../dynamic-background/logomark-field/logomark-field.css">
+<link rel="stylesheet" href="../../dynamic-ui-displays/liquid-glass/reference/liquid-glass.css">
 
 <style>
 /* demo page only: let the page scroll and frame the element */
@@ -26,8 +26,8 @@ body{overflow:auto;min-height:100%}
 <header><span class="kick">CSOD design elements · Backgrounds</span><h1>Logomark field</h1><p>Drifting warm blobs, with 24 Cornerstone logomarks rising and swaying (seeded, so the layout is the same every time). The toggle fades in the cool diagnostic layer, which v8 ships at opacity 0. <a href="../../">All elements</a></p></header>
 <div class="glass card"><h2>Glass over the field</h2><p style="margin-top:8px">The field is <code>position:fixed</code> behind the page. Glass picks up its colour.</p><button class="pill" id="cool" type="button" aria-pressed="false">Cool layer: off</button></div>
 </div>
-<script src="../../backgrounds/logomark-field/logomark-field.js"></script>
-<script src="../../liquid_glass/reference/liquid-glass.js"></script>
+<script src="../../dynamic-background/logomark-field/logomark-field.js"></script>
+<script src="../../dynamic-ui-displays/liquid-glass/reference/liquid-glass.js"></script>
 
 <script>
 csod.mountLogomarkField(document.getElementById('bgf'));
