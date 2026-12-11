@@ -13,12 +13,15 @@
      body is clear with a light orange tint and refracts what is behind it (backdrop blur +
      saturate), with a bevelled rim, a highlight and a soft shadow. Every logo has the same
      opacity, and there are 10-22 of them, by screen area.
-   - Exact symmetry: at rest every logo is face-on, upright and drawn from the exact SVG
-     path at its own 145.6 x 146.4 proportions, so it matches the .svg. Every 7-15 s a logo
-     makes one full 3D turn (1.8 s) on a vertical axis through its centre, then lands exactly
-     face-on again. There is no tilt, the perspective is long (1400 px) so nothing distorts,
-     and the glass edge layers only show while it is turning (opacity follows |sin angle|),
-     so no doubled outlines appear at rest. Pass { turn: false } to keep logos still.
+   - Rotation (as in v2): every logo turns continuously in 3D on a vertical axis through its
+     centre, at its own pace (10-18 s a turn, half of them each way). Point at one and it
+     eases round to face you, and turns on again when you leave.
+   - Exact symmetry: the turn is a pure rotation about the vertical axis, with no tilt and a
+     long perspective (1400 px), so the logo never skews. Whenever it is face-on (front or
+     back, the back face is not mirrored) it is drawn from the exact SVG path at its own
+     145.6 x 146.4 proportions and matches the .svg. The glass edge layers fade with
+     |sin angle|, so no doubled outline shows face-on. Pass { turn: false } to keep logos
+     still and face-on.
    - Hover: point at a logo and it swells slightly while a band of white shine sweeps
      across it, repeating every 2.6 s while you stay on it. Hover is hit-tested from window
      pointer events, so the background never blocks clicks on the page above it.
@@ -61,8 +64,7 @@
     '</g>' +
     '<path d="' + MARK + '" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width=".9"/></svg>';
   var EDGE = '<svg viewBox="0 0 145.6 146.4" aria-hidden="true" focusable="false"><path d="' + MARK + '" fill="#FFD6C7" fill-opacity=".06" stroke="#FF8A63" stroke-opacity=".3" stroke-width="1.2"/></svg>';
-  var EDGES = 4, TURN = 1.8; /* edge layers; seconds per full turn */
-  var easeIO = function (p) { return p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; };
+  var EDGES = 4; /* glass edge layers between the faces */
   var MASK = 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 145.6 146.4" width="145.6" height="146.4"><path d="' + MARK + '"/></svg>') + '")';
 
   function mountLogoNinja(el, opts) {
@@ -132,7 +134,7 @@
           '</div></div></div>';
         layer.appendChild(node);
         var b = { el: node, spin: node.querySelector('.ln-spin'), edges: Array.prototype.slice.call(node.querySelectorAll('.ln-e')), r: R * .96, m: R * R, vx: 0, vy: 0, ph: rnd() * 6.3, sw: 2 * Math.PI / (9 + rnd() * 8), sa: 5 + rnd() * 9, x: 0, y: 0,
-          ang: 0, t0: -1, dir: rnd() < .5 ? -1 : 1, next: 1 + rnd() * 12, hot: false };
+          ang: opts.turn === false ? 0 : rnd() * 360, spd: (20 + rnd() * 16) * (rnd() < .5 ? -1 : 1), hot: false };
         b.rise = -(9 + 9 * (1 - (R / s - 18) / 34)); /* smaller logos rise a little faster */
         place(b, 0, H);
         b.vy = b.rise;
@@ -144,19 +146,16 @@
     /* in-plane turn only: rotating within the screen keeps the shape and its symmetry exact */
     /* one full turn on the vertical axis, eased, landing exactly face-on (0 deg) */
     var turn = function (b) {
-      b.spin.style.transform = b.ang ? 'rotateY(' + b.ang.toFixed(2) + 'deg)' : 'none';
+      b.spin.style.transform = 'rotateY(' + b.ang.toFixed(2) + 'deg)';
       var o = Math.abs(Math.sin(b.ang * Math.PI / 180)).toFixed(3);
       b.edges.forEach(function (e) { e.style.opacity = o; });
     };
-    var spinStep = function (b) {
+    /* v2 rotation: continuous turn; while hovered, ease to the nearest face-on angle */
+    var spinStep = function (b, dt) {
       if (opts.turn === false) return;
-      if (b.t0 < 0) {
-        if (t >= b.next && !b.hot) b.t0 = t;
-        else return;
-      }
-      var p = (t - b.t0) / TURN;
-      if (p >= 1) { b.ang = 0; b.t0 = -1; b.dir = -b.dir; b.next = t + 7 + rnd() * 8; }
-      else b.ang = b.dir * 360 * easeIO(p);
+      if (b.hot) { var face = Math.round(b.ang / 180) * 180; b.ang += (face - b.ang) * Math.min(1, dt * 5); if (Math.abs(face - b.ang) < .05) b.ang = face; }
+      else b.ang += b.spd * dt;
+      if (b.ang > 360 || b.ang < -360) b.ang %= 360;
       turn(b);
     };
 
@@ -214,7 +213,7 @@
         var q = bubs[i];
         hover(q);
         paint(q);
-        spinStep(q);
+        spinStep(q, dt);
       }
     };
 
