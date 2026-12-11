@@ -1,5 +1,5 @@
-/* csod-logo-ninja: metaball colour field, a slow sweep of light, and liquid-glass
-   logomarks that shine on hover. Built by csod-logo-ninja.js; see its header for usage.
+/* csod-logo-ninja: metaball colour field, a slow sweep of light, and 3D liquid-glass
+   logomarks that turn in 3D and shine on hover. Built by csod-logo-ninja.js; see its header for usage.
    Needs design/brand-tokens.css for var(--p). */
 
 .ln{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:var(--p,#F9F6F4)}
@@ -16,10 +16,14 @@
 .ln-hov{position:absolute;inset:0;transition:transform .5s var(--sp,cubic-bezier(.22,1,.36,1))}
 .ln-bub.is-hot .ln-hov{transform:scale(1.1)}
 
-/* the glass logomark: face-on, exact proportions (the SVG keeps 145.6 x 146.4 inside the
-   square box), turned in-plane by JS */
-.ln-rot{position:absolute;inset:0;filter:drop-shadow(0 6px 10px rgba(160,40,0,.16)) drop-shadow(0 1px 1px rgba(160,40,0,.12))}
-.ln-rot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+/* the 3D glass logomark: back face, four glass edge layers, front face. JS turns it on the
+   vertical axis only; long perspective and no tilt keep the shape exact */
+.ln-m3{position:absolute;inset:0;perspective:1400px}
+.ln-spin{position:absolute;inset:0;transform-style:preserve-3d}
+.ln-face,.ln-e{position:absolute;inset:0}
+.ln-e{opacity:0}
+.ln-face svg,.ln-e svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ln-face{-webkit-backface-visibility:hidden;backface-visibility:hidden;filter:drop-shadow(0 6px 10px rgba(160,40,0,.16)) drop-shadow(0 1px 1px rgba(160,40,0,.12))}
 
 /* refraction: the exact shape cut out of a blurred, saturated, lightly tinted copy of what
    is behind (mask-size contain keeps the SVG's proportions) */
