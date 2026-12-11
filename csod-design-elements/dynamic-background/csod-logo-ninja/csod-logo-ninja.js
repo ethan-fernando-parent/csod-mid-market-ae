@@ -8,15 +8,17 @@
    - Background: the colour blobs are metaballs. They wander across the whole background on
      slow Lissajous paths (50-95 s), and where they meet they merge with a gooey neck. They
      are drawn to a small canvas, scaled up and blurred, so the edges stay soft and transparent.
-   - Logos: each logomark is a 3D piece of liquid glass, with no bubble around it. Its body
-     is clear with a light orange tint, and it refracts what is behind it (backdrop blur +
-     saturate). It has a bevelled rim (white top-left, warm bottom-right), an inner shadow,
-     a specular highlight and a glass edge you see as it turns. Every logo has the same
-     opacity. There are more of them than in v1 (10-22, by screen area).
-   - Hover: point at a logo and it eases round to face you, swells slightly and splits the
-     light. A rainbow dispersion band and a hot specular follow the pointer, and the
-     refraction behind it sharpens. Hover is hit-tested from window pointer events, so the
-     background never blocks clicks on the page above it.
+   - Logos: each logomark is liquid glass, with no bubble around it, drawn face-on from the
+     exact SVG path at its own 145.6 x 146.4 proportions. Nothing skews, tilts or
+     foreshortens it, so its symmetry always matches the .svg. The body is clear with a light
+     orange tint and refracts what is behind it (backdrop blur + saturate). A bevelled rim, a
+     highlight and a soft shadow give it volume. Logos stay upright, oriented exactly like the
+     .svg (opening to the right); pass { turn: true } to let them turn slowly in the plane
+     of the screen instead. Every logo has the same opacity, and there are 10-22 of them,
+     by screen area.
+   - Hover: point at a logo and it swells slightly while a band of white shine sweeps
+     across it, repeating every 2.6 s while you stay on it. Hover is hit-tested from window
+     pointer events, so the background never blocks clicks on the page above it.
    - Motion: logos never overlap. They collide and bounce off each other elastically, drift
      back to a slow upward flow with a gentle sway, and re-enter from the bottom.
    - Light: a soft band of light sweeps the whole page every 24 s.
@@ -31,7 +33,6 @@
 */
 (function (g) {
   var MARK = 'M145.6,84.4c-5.4,35.1-35.7,62.1-72.4,62.1C32.8,146.4,0,113.7,0,73.2S32.8,0,73.2,0c36.6,0,67,26.9,72.4,62.1c-7.5,6-16.9,9.5-27.2,9.5c-24,0-43.6-19.1-43.6-42.9c0-0.4,0-2.3-1.6-2.3s-1.6,2-1.6,2.3c0,23-18.9,42.9-42.9,42.9c-0.3,0-2.2-0.1-2.2,1.6c0,1.7,2,1.6,2.2,1.6c23.1,0,42.9,19.1,42.9,42.9c0,0.4,0.2,2.3,1.6,2.3s1.6-1.7,1.6-2.3c0-23.5,19.4-42.9,43.6-42.9C128.5,74.8,138.1,78.4,145.6,84.4z';
-  var EDGES = 4; /* glass thickness layers between the front and back faces */
   /* metaball palette: v8 blob colours plus two warmer oranges [r, g, b, radius factor] */
   var BALLS = [
     [255, 214, 199, .34], [255, 231, 221, .30], [239, 228, 251, .26],
@@ -46,19 +47,17 @@
     '<linearGradient id="ln-g-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".42" stop-color="#fff" stop-opacity=".12"/><stop offset=".7" stop-color="#FFB59A" stop-opacity=".2"/><stop offset="1" stop-color="#FF8A63" stop-opacity=".75"/></linearGradient>' +
     '<radialGradient id="ln-g-spec"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>' +
     '<clipPath id="ln-clip"><path d="' + MARK + '"/></clipPath></defs></svg>';
-  /* one glass face: tinted body, bevel (stroke clipped inside the shape), warm inner shadow,
+  /* one glass face: tinted body, bevel (a thin stroke clipped inside the shape),
      highlight, and a crisp hairline outline */
   var FACE = '<svg viewBox="0 0 145.6 146.4" aria-hidden="true" focusable="false">' +
     '<path d="' + MARK + '" fill="url(#ln-g-body)"/>' +
     '<g clip-path="url(#ln-clip)">' +
-      '<path d="' + MARK + '" fill="none" stroke="url(#ln-g-rim)" stroke-width="9"/>' +
-      '<path d="' + MARK + '" fill="none" stroke="#FA4616" stroke-opacity=".28" stroke-width="3" transform="translate(2.5,3)"/>' +
+      '<path d="' + MARK + '" fill="none" stroke="url(#ln-g-rim)" stroke-width="4.5"/>' +
       '<ellipse cx="50" cy="36" rx="36" ry="15" fill="url(#ln-g-spec)" transform="rotate(-30 50 36)"/>' +
       '<ellipse cx="108" cy="118" rx="12" ry="5" fill="url(#ln-g-spec)" opacity=".7" transform="rotate(-30 108 118)"/>' +
     '</g>' +
     '<path d="' + MARK + '" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width=".9"/></svg>';
-  var EDGE = '<svg viewBox="0 0 145.6 146.4" aria-hidden="true" focusable="false"><path d="' + MARK + '" fill="#FFD6C7" fill-opacity=".05" stroke="#FF8A63" stroke-opacity=".28" stroke-width="1.4"/></svg>';
-  var MASK = 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 145.6 146.4"><path d="' + MARK + '"/></svg>') + '")';
+  var MASK = 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 145.6 146.4" width="145.6" height="146.4"><path d="' + MARK + '"/></svg>') + '")';
 
   function mountLogoNinja(el, opts) {
     opts = opts || {};
@@ -115,19 +114,14 @@
       var s = Math.max(.7, Math.min(1.2, Math.min(W, H) / 760));
       var count = opts.count || Math.round(Math.max(10, Math.min(22, W * H / 62000)));
       for (var i = 0; i < count; i++) {
-        var R = (18 + rnd() * rnd() * 34) * s, D = 2 * R, z = Math.max(2.5, D * .07);
-        var edges = '';
-        for (var e = 0; e < EDGES; e++) edges += '<span class="ln-e" style="transform:translateZ(' + (z - 2 * z * (e + 1) / (EDGES + 1)).toFixed(2) + 'px)">' + EDGE + '</span>';
+        var R = (18 + rnd() * rnd() * 34) * s, D = 2 * R;
         var node = document.createElement('div');
         node.className = 'ln-bub';
         node.style.cssText = 'width:' + D + 'px;height:' + D + 'px';
-        node.innerHTML = '<div class="ln-hov"><div class="ln-m3"><div class="ln-spin">' +
-          '<span class="ln-face ln-back" style="transform:rotateY(180deg) translateZ(' + z + 'px)">' + FACE + '</span>' + edges +
-          '<span class="ln-face ln-front" style="transform:translateZ(' + z + 'px)"><span class="ln-refr"></span>' + FACE + '<span class="ln-disp"></span></span>' +
-          '</div></div></div>';
+        node.innerHTML = '<div class="ln-hov"><div class="ln-rot"><span class="ln-refr"></span>' + FACE + '<span class="ln-shine"></span></div></div>';
         layer.appendChild(node);
-        var b = { el: node, spin: node.querySelector('.ln-spin'), r: R * .96, m: R * R, vx: 0, vy: 0, ph: rnd() * 6.3, sw: 2 * Math.PI / (9 + rnd() * 8), sa: 5 + rnd() * 9, x: 0, y: 0,
-          ang: rnd() * 360, spd: (20 + rnd() * 16) * (rnd() < .5 ? -1 : 1), tilt: (rnd() - .5) * 28, hot: false };
+        var b = { el: node, rot: node.querySelector('.ln-rot'), r: R * .96, m: R * R, vx: 0, vy: 0, ph: rnd() * 6.3, sw: 2 * Math.PI / (9 + rnd() * 8), sa: 5 + rnd() * 9, x: 0, y: 0,
+          ang: opts.turn ? rnd() * 360 : 0, spd: opts.turn ? (360 / (40 + rnd() * 30)) * (rnd() < .5 ? -1 : 1) : 0, hot: false };
         b.rise = -(9 + 9 * (1 - (R / s - 18) / 34)); /* smaller logos rise a little faster */
         place(b, 0, H);
         b.vy = b.rise;
@@ -136,7 +130,8 @@
       bubs.forEach(paint);
       bubs.forEach(turn);
     };
-    var turn = function (b) { b.spin.style.transform = 'rotateX(' + b.tilt.toFixed(1) + 'deg) rotateY(' + b.ang.toFixed(1) + 'deg)'; };
+    /* in-plane turn only: rotating within the screen keeps the shape and its symmetry exact */
+    var turn = function (b) { b.rot.style.transform = 'rotate(' + b.ang.toFixed(2) + 'deg)'; };
 
     /* hover: hit-test the pointer against each logo's circle */
     var mx = -1e4, my = -1e4;
@@ -145,11 +140,6 @@
     var hover = function (b) {
       var dx = mx - b.x, dy = my - b.y, hot = dx * dx + dy * dy < b.r * b.r * 1.1;
       if (hot !== b.hot) { b.hot = hot; b.el.classList.toggle('is-hot', hot); }
-      if (hot) {
-        b.el.style.setProperty('--mx', (50 + 50 * dx / b.r).toFixed(1) + '%');
-        b.el.style.setProperty('--my', (50 + 50 * dy / b.r).toFixed(1) + '%');
-        b.el.style.setProperty('--ang', (Math.atan2(dy, dx) * 57.3 + 90).toFixed(0) + 'deg');
-      }
     };
     /* drop a logo somewhere in the band [y0, y1] where it touches no other */
     var place = function (b, y0, y1) {
@@ -196,9 +186,8 @@
       for (i = 0; i < n; i++) {
         var q = bubs[i];
         hover(q);
-        if (q.hot) { var face = Math.round(q.ang / 180) * 180; q.ang += (face - q.ang) * Math.min(1, dt * 5); q.tilt += (0 - q.tilt) * Math.min(1, dt * 5); }
-        else q.ang += q.spd * dt;
-        paint(q); turn(q);
+        paint(q);
+        if (q.spd) { q.ang += q.spd * dt * (q.hot ? .25 : 1); turn(q); } /* opt-in turn, slows while hovered */
       }
     };
 
