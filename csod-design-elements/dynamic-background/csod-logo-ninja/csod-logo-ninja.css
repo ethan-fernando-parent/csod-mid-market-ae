@@ -1,5 +1,5 @@
-/* csod-logo-ninja: metaball colour field, a slow sweep of light, and 3D logomarks turning
-   inside liquid-glass bubbles. Built by csod-logo-ninja.js; see its header for usage.
+/* csod-logo-ninja: metaball colour field, a slow sweep of light, and 3D liquid-glass
+   logomarks that refract on hover. Built by csod-logo-ninja.js; see its header for usage.
    Needs design/brand-tokens.css for var(--p). */
 
 .ln{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:var(--p,#F9F6F4)}
@@ -10,37 +10,33 @@
 /* a soft band of light crossing the whole page, then a long rest */
 .ln-sheen{position:absolute;inset:-30%;background:linear-gradient(115deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.42) 50%,rgba(255,255,255,0) 58%) 0 0/260% 260% no-repeat;animation:ln-sheen 24s ease-in-out infinite}
 
+.ln-defs{position:absolute;width:0;height:0}
 .ln-bubs{position:absolute;inset:0}
 .ln-bub{position:absolute;left:0;top:0;will-change:transform}
+.ln-hov{position:absolute;inset:0;transition:transform .5s var(--sp,cubic-bezier(.22,1,.36,1))}
+.ln-bub.is-hot .ln-hov{transform:scale(1.1)}
 
-/* liquid-glass bubble: refracts (blur + saturate) whatever passes behind it, rim light,
-   orange-tinted underside and a soft contact shadow */
-.ln-orb{position:absolute;inset:0;border-radius:50%;overflow:hidden;isolation:isolate;
-  background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.5),rgba(255,255,255,.14) 40%,rgba(255,255,255,.05) 64%,rgba(250,70,22,.10) 100%);
-  -webkit-backdrop-filter:blur(3px) saturate(165%) brightness(1.04);backdrop-filter:blur(3px) saturate(165%) brightness(1.04);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),inset 5px 7px 12px rgba(255,255,255,.55),inset -6px -8px 16px rgba(250,70,22,.16),0 12px 26px -16px rgba(120,30,0,.32)}
+/* the 3D glass logomark: back face, four thin glass edge layers, front face (turned by JS) */
+.ln-m3{position:absolute;inset:0;perspective:340px}
+.ln-spin{position:absolute;inset:0;transform-style:preserve-3d}
+.ln-face,.ln-e{position:absolute;inset:0}
+.ln-face svg,.ln-e svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ln-face{-webkit-backface-visibility:hidden;backface-visibility:hidden;filter:drop-shadow(0 8px 12px rgba(160,40,0,.14))}
 
-/* refraction: a thin iridescent band around the rim, slowly turning */
-.ln-iris{position:absolute;inset:0;border-radius:50%;opacity:.6;animation:ln-turn 16s linear infinite;
-  background:conic-gradient(from 0deg,rgba(255,138,99,0),rgba(255,190,160,.7),rgba(239,228,251,.75),rgba(186,230,253,.55),rgba(255,241,236,.7),rgba(255,138,99,0) 85%);
-  -webkit-mask:radial-gradient(closest-side,transparent 74%,#000 90%,transparent 100%);mask:radial-gradient(closest-side,transparent 74%,#000 90%,transparent 100%)}
+/* refraction: the shape cut out of a blurred, saturated, lightly tinted copy of what is behind */
+.ln-refr,.ln-disp{position:absolute;inset:0;-webkit-mask:var(--ln-mask) center/100% 100% no-repeat;mask:var(--ln-mask) center/100% 100% no-repeat}
+.ln-refr{background:rgba(255,190,165,.12);-webkit-backdrop-filter:blur(5px) saturate(170%) brightness(1.06);backdrop-filter:blur(5px) saturate(170%) brightness(1.06);transition:backdrop-filter .5s,-webkit-backdrop-filter .5s}
+.ln-bub.is-hot .ln-refr{-webkit-backdrop-filter:blur(2px) saturate(240%) brightness(1.12);backdrop-filter:blur(2px) saturate(240%) brightness(1.12)}
 
-/* the 3D logomark: back face, five extruded layers, front face, turning on its own axis */
-.ln-m3{position:absolute;inset:0;display:grid;place-items:center;perspective:300px}
-.ln-spin{position:relative;width:var(--ms);height:var(--ms);transform-style:preserve-3d;animation:ln-spin 14s linear infinite}
-.ln-spin svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.ln-front,.ln-back{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+/* hover: the light splits. A rainbow dispersion band angled toward the pointer, plus a hot
+   specular under it */
+.ln-disp{opacity:0;transition:opacity .45s ease;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.95),rgba(255,255,255,0) 32%),
+    linear-gradient(var(--ang,135deg),rgba(255,255,255,0) 22%,rgba(255,96,64,.5) 34%,rgba(255,196,72,.5) 42%,rgba(110,220,150,.42) 50%,rgba(84,170,255,.46) 58%,rgba(176,116,255,.42) 66%,rgba(255,255,255,0) 78%)}
+.ln-bub.is-hot .ln-disp{opacity:.85}
 
-/* light on the glass: fixed highlight (top left) and a small glint (bottom right) */
-.ln-spec{position:absolute;left:15%;top:10%;width:40%;height:26%;border-radius:50%;transform:rotate(-32deg);z-index:2;
-  background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0))}
-.ln-glint{position:absolute;right:17%;bottom:14%;width:13%;height:8%;border-radius:50%;transform:rotate(-32deg);z-index:2;
-  background:radial-gradient(closest-side,rgba(255,255,255,.8),rgba(255,255,255,0))}
-
-@keyframes ln-spin{from{transform:rotateX(var(--tilt,0deg)) rotateY(0deg)}to{transform:rotateX(var(--tilt,0deg)) rotateY(360deg)}}
-@keyframes ln-turn{to{transform:rotate(360deg)}}
 @keyframes ln-sheen{0%{background-position:110% 110%}55%,100%{background-position:-10% -10%}}
 
 @media(prefers-reduced-motion:reduce){
-  .ln-spin,.ln-iris,.ln-sheen{animation:none}
+  .ln-sheen{animation:none}
 }
