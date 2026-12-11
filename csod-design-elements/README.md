@@ -12,7 +12,7 @@ The source document is unchanged. Every stylesheet here was extracted from it ru
 |---|---|
 | [`branded-assets/logo/`](branded-assets/logo/) | Cornerstone logo and logomark (SVG), the exact paths every logo element uses |
 | [`design/`](design/) | Brand tokens, type scale, stat icons |
-| [`dynamic-background/`](dynamic-background/) | `logomark-field`: drifting blobs with rising logomark bubbles |
+| [`dynamic-background/`](dynamic-background/) | A full-screen switcher plus three backgrounds: `csod-logo-ninja` (metaballs and 3D logomarks in glass bubbles; also holds the v8 `logomark-field` the demos use), `csod-step-&-repeat` (press wall) and `csod-galaxy` (spiral galaxy) |
 | [`logo-INT/`](logo-INT/) | Logo preloaders: `csod-parent-home` (mark, wordmark, orange wipe) and `csod-click-to-expand` (liquid-glass orb that spins open into the full logo) |
 | [`home-screen-animations/`](home-screen-animations/) | `hero-reveal` (staggered rise and count-up) |
 | [`interactive-elements/interactive/`](interactive-elements/interactive/) | `segmented-control`, `expanding-cards`, `value-pipeline`, `glass-toggle`, `glass-range-slider` |

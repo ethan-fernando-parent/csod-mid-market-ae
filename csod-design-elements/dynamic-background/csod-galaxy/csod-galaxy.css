@@ -1,0 +1,16 @@
+/* csod-galaxy: warm near-black sky, drifting nebula clouds and the canvas galaxy.
+   Built by csod-galaxy.js; see its header for usage. Put light text or glass over it. */
+
+.gx{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,#22160F 0%,#140E0B 45%,#0A0807 100%)}
+.gx-c{position:absolute;inset:0;width:100%;height:100%}
+
+/* nebula: soft colour clouds behind the stars, drifting on long loops */
+.gx-neb i{position:absolute;border-radius:50%;filter:blur(90px);mix-blend-mode:screen;animation:gx-drift 48s ease-in-out infinite alternate}
+.gx-neb i:nth-child(1){width:48vmax;height:30vmax;left:8%;top:18%;background:#FA4616;opacity:.16}
+.gx-neb i:nth-child(2){width:40vmax;height:28vmax;right:4%;bottom:12%;background:#ff8a63;opacity:.14;animation-duration:57s;animation-direction:alternate-reverse}
+.gx-neb i:nth-child(3){width:34vmax;height:24vmax;left:44%;top:-6%;background:#EFE4FB;opacity:.07;animation-duration:63s}
+
+@keyframes gx-drift{to{transform:translate(6vmax,-4vmax) scale(1.12)}}
+@media(prefers-reduced-motion:reduce){
+  .gx-neb i{animation:none}
+}

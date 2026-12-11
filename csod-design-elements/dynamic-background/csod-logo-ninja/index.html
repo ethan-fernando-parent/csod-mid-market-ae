@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>csod-logo-ninja · CSOD design elements</title>
+<link rel="stylesheet" href="../../design/brand-tokens.css">
+<link rel="stylesheet" href="../../design/typography.css">
+<link rel="stylesheet" href="../../dynamic-ui-displays/liquid-glass/reference/liquid-glass.css">
+<link rel="stylesheet" href="csod-logo-ninja.css">
+<style>
+/* demo page only */
+#bg{position:fixed;inset:0;z-index:0}
+.demo{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,48px) max(3vw,16px)}
+.card{padding:24px 26px;max-width:520px}
+.card p{color:#4A5568;margin-top:8px}
+.card a{color:#DF3600}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<div class="demo"><div class="glass card"><span class="kick">CSOD design elements · Dynamic background</span><h1>csod-logo-ninja</h1>
+<p>Warm metaballs merge and drift across the whole page. 3D liquid-glass logomarks turn continuously, exact to the logo file whenever face-on, rise slowly, bounce off each other and shine when you point at them.</p>
+<p><a href="../#logo-ninja">Compare all backgrounds</a> · <a href="../../">All elements</a></p></div></div>
+<script src="../../dynamic-ui-displays/liquid-glass/reference/liquid-glass.js"></script>
+<script src="csod-logo-ninja.js"></script>
+<script>csod.liquidGlass(document.body); csod.mountLogoNinja(document.getElementById('bg'));</script>
+</body>
+</html>

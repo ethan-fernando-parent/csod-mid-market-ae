@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Dynamic backgrounds · CSOD design elements</title>
+<link rel="stylesheet" href="../design/brand-tokens.css">
+<link rel="stylesheet" href="../design/typography.css">
+<link rel="stylesheet" href="../dynamic-ui-displays/liquid-glass/reference/liquid-glass.css">
+<link rel="stylesheet" href="../interactive-elements/interactive/segmented-control/segmented-control.css">
+<link rel="stylesheet" href="csod-logo-ninja/csod-logo-ninja.css">
+<link rel="stylesheet" href="csod-step-&amp;-repeat/csod-step-and-repeat.css">
+<link rel="stylesheet" href="csod-galaxy/csod-galaxy.css">
+<style>
+/* switcher page: the chosen background fills the screen; a glass header, info card and
+   segmented slider float over it. Backgrounds cross-fade (900 ms) when you switch. */
+#stage{position:fixed;inset:0;z-index:0}
+#stage .bgl{position:absolute;inset:0;opacity:0;transition:opacity .9s var(--sp)}
+#stage .bgl.on{opacity:1}
+.ui{position:relative;z-index:1;min-height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:20px;padding:clamp(16px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:999px}
+.brand img{height:22px;display:block}
+.brand .pill{background:rgba(255,255,255,.55)}
+.back{padding:10px 16px;border-radius:999px;color:#141414;text-decoration:none;font-size:14px;font-weight:500}
+.foot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+.info{padding:20px 22px;max-width:440px;border-radius:24px}
+.info h1{font-size:clamp(22px,2.4vw,30px)}
+.info p{color:#4A5568;margin:8px 0 12px;font-size:15px}
+.info code{display:inline-block;font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(20,20,20,.06);border-radius:8px;padding:4px 8px;color:#141414}
+.info a{color:#DF3600;font-size:14px;margin-left:10px;white-space:nowrap}
+.info .swap{transition:opacity .3s ease}
+.info.fading .swap{opacity:0}
+.pick{margin-left:auto}
+.pick .tab{padding:10px 18px;min-height:44px;font-weight:500}
+body[data-tone=dark] .glass{background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(255,255,255,.80));border-color:rgba(255,255,255,.9)}
+@media(max-width:720px){.foot{flex-direction:column-reverse;align-items:stretch}.pick{margin:0 auto;max-width:100%}.pick .tab{padding:10px 12px}.info{max-width:none}.brand .pill{display:none}.info a{display:inline-block;margin:8px 0 0}}
+@media(prefers-reduced-motion:reduce){#stage .bgl{transition:none}}
+</style>
+</head>
+<body>
+<div id="stage" aria-hidden="true"></div>
+<div class="ui">
+  <header class="bar">
+    <div class="glass brand"><img src="../branded-assets/logo/cornerstone-logo.svg" alt="Cornerstone"><span class="pill">Dynamic backgrounds</span></div>
+    <a class="glass back" href="../">All elements</a>
+  </header>
+  <div></div>
+  <div class="foot">
+    <section class="glass info" id="info" aria-live="polite">
+      <div class="swap"><span class="kick">Dynamic background</span><h1 id="name"></h1><p id="desc"></p><code id="use"></code><a id="open" href="#">Open on its own &#8599;</a></div>
+    </section>
+    <nav class="glass seg pick" role="tablist" id="pick" aria-label="Background type"><span class="thumb"></span></nav>
+  </div>
+</div>
+<script src="../dynamic-ui-displays/liquid-glass/reference/liquid-glass.js"></script>
+<script src="../interactive-elements/interactive/segmented-control/segmented-control.js"></script>
+<script src="csod-logo-ninja/csod-logo-ninja.js"></script>
+<script src="csod-step-&amp;-repeat/csod-step-and-repeat.js"></script>
+<script src="csod-galaxy/csod-galaxy.js"></script>
+<script>
+var BG = [{"id": "logo-ninja", "label": "Logo ninja", "name": "csod-logo-ninja", "href": "csod-logo-ninja/", "fn": "mountLogoNinja", "tone": "light", "desc": "Warm metaballs merge and drift across the whole page. 3D liquid-glass logomarks turn continuously, exact to the logo file whenever face-on, rise slowly, bounce off each other and shine when you point at them.", "use": "csod.mountLogoNinja(el)"}, {"id": "step-and-repeat", "label": "Step & repeat", "name": "csod-step-&-repeat", "href": "csod-step-&-repeat/", "fn": "mountStepRepeat", "tone": "light", "desc": "A press wall of logos and logomarks pans slowly on a diagonal under drifting warm light and a glass gloss.", "use": "csod.mountStepRepeat(el)"}, {"id": "galaxy", "label": "Galaxy", "name": "csod-galaxy", "href": "csod-galaxy/", "fn": "mountGalaxy", "tone": "dark", "desc": "A slow spiral galaxy in Cornerstone colours turns around a glowing logomark, with nebula clouds behind.", "use": "csod.mountGalaxy(el)"}];
+var stage = document.getElementById('stage'), info = document.getElementById('info'), cur = null, ready = false;
+var $ = function (id) { return document.getElementById(id); };
+function show(i) {
+  var b = BG[i], layer = document.createElement('div');
+  layer.className = 'bgl'; stage.appendChild(layer);
+  var handle = csod[b.fn](layer);
+  requestAnimationFrame(function () { requestAnimationFrame(function () { layer.classList.add('on'); }); });
+  var prev = cur; cur = { layer: layer, h: handle };
+  if (prev) { prev.layer.classList.remove('on'); setTimeout(function () { prev.h.destroy(); prev.layer.remove(); }, 950); }
+  info.classList.add('fading');
+  setTimeout(function () {
+    $('name').textContent = b.name; $('desc').textContent = b.desc; $('use').textContent = b.use; $('open').href = b.href;
+    info.classList.remove('fading');
+  }, ready ? 300 : 0);
+  document.body.dataset.tone = b.tone;
+  history.replaceState(null, '', '#' + b.id);
+}
+csod.liquidGlass(document.body);
+var start = Math.max(0, BG.findIndex(function (b) { return '#' + b.id === location.hash; }));
+var seg = csod.mountSegmented($('pick'), BG.map(function (b) { return b.label; }), function (i) { if (ready) show(i); });
+show(start); seg.select(start); ready = true;
+</script>
+</body>
+</html>
