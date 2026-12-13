@@ -1,16 +1,20 @@
-/* csod-step-&-repeat (v2): halftone field of glass logomarks with a heartbeat ripple.
-   Built by csod-step-and-repeat.js; see its header for usage.
+/* csod-step-&-repeat (v3): halftone field of clear glass logomarks, a gentle heartbeat in the
+   frame and the v2 warm orange hue. Built by csod-step-and-repeat.js; see its header.
    Needs design/brand-tokens.css for var(--p). */
 
 .snr{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:var(--p,#F9F6F4)}
 
-/* warm paper: a faint peach falloff toward the frame, under the halftone */
-.snr-warm{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.7) 0%,rgba(255,255,255,0) 45%),radial-gradient(ellipse at 50% 50%,rgba(255,214,199,0) 40%,rgba(255,214,199,.55) 100%)}
+/* warm paper (v2): a peach falloff toward the frame. --snr-k (bgIntensity, set by the JS)
+   scales it: 0 = plain paper, 1 = v2, above 1 a deeper orange builds at the edges */
+.snr-warm{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.7) 0%,rgba(255,255,255,0) 45%),radial-gradient(ellipse at 50% 50%,rgba(255,214,199,0) 40%,rgba(255,214,199,calc(.55 * var(--snr-k,1))) 100%)}
+.snr-warm::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(250,110,60,0) 30%,rgba(250,110,60,.55) 100%);opacity:calc(var(--snr-k,1) - 1)}
+
 
 .snr-c{position:absolute;inset:0;width:100%;height:100%}
 
-/* glass sheen: a wide, faint band of light crossing the halftone now and then */
-.snr-gloss{position:absolute;inset:-30%;background:linear-gradient(105deg,rgba(255,255,255,0) 44%,rgba(255,255,255,.45) 50%,rgba(255,255,255,0) 56%) 0 0/260% 260% no-repeat;animation:snr-gloss 26s ease-in-out infinite}
+/* glass sheen (v2), now masked to the frame so nothing crosses the middle */
+.snr-gloss{position:absolute;inset:-30%;background:linear-gradient(105deg,rgba(255,255,255,0) 44%,rgba(255,255,255,.45) 50%,rgba(255,255,255,0) 56%) 0 0/260% 260% no-repeat;animation:snr-gloss 26s ease-in-out infinite;
+  -webkit-mask:radial-gradient(ellipse 50% 50% at 50% 50%,transparent 62%,#000 82%);mask:radial-gradient(ellipse 50% 50% at 50% 50%,transparent 62%,#000 82%)}
 
 @keyframes snr-gloss{0%{background-position:110% 110%}50%,100%{background-position:-10% -10%}}
 @media(prefers-reduced-motion:reduce){
