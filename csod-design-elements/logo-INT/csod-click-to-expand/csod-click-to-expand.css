@@ -2,7 +2,7 @@
    spins the orb through one full 3D rotation while it stretches into a capsule and the
    wordmark slides out from behind the mark; then an orange wipe reveals the home page.
 
-   Glass recipe follows the v8 Liquid Glass material (dynamic-ui-displays/liquid-glass/reference):
+   Glass recipe follows the v8 Liquid Glass material (dynamic-ui/liquid-glass/reference):
    frosted white gradient, backdrop blur + saturate, inset top highlight, pointer specular
    (::before reading --mx/--my) and the white-to-orange gradient rim (::after).
    Needs design/brand-tokens.css for var(--o), var(--k), var(--p), var(--w), var(--sp). */
