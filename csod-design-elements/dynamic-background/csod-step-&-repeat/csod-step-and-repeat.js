@@ -1,67 +1,129 @@
-/* csod-step-&-repeat: a press-wall (step-and-repeat) backdrop. The full Cornerstone logo
-   and the logomark alternate in a staggered brick pattern that pans slowly on a diagonal
-   (one tile every 80 s, seamless), under warm light that drifts across it, a liquid-glass
-   gloss that sweeps the wall, and a soft vignette that keeps the centre clear for content.
+/* csod-step-&-repeat (v2): the whole page filled with Cornerstone logomarks in a halftone.
+   Each mark is small or absent at the centre and grows toward the edges: a radial halftone
+   vignette combined with a halftone frame (a rounded-rectangle falloff), so content in the
+   middle stays clear. Every mark is transparent glass with a slight orange hue: a tinted
+   body, a bevelled rim, a highlight and an orange hairline, drawn from the exact path in
+   branded-assets/logo/cornerstone-logomark.svg.
 
-   Paths are verbatim from branded-assets/logo/ (wordmark ink #141414, mark #FA4616), drawn
-   at low, fixed opacity so the wall reads as texture, not as a headline.
+   Heartbeat: every 2.6 s the centre beats twice (lub-dub, 0.28 s apart). Each beat sends a
+   ripple ring out across the page; as it passes, marks swell and warm to orange, even the
+   ones hidden at the centre, so the whole background ripples.
 
    Usage (the host must be a positioned box, e.g. position:fixed; inset:0):
      <div id="bg" style="position:fixed;inset:0;z-index:0" aria-hidden="true"></div>
      <script src="csod-step-and-repeat.js"></script>
-     <script>const bg = csod.mountStepRepeat(document.getElementById('bg'), { ink: .065, mark: .13 });</script>
-   Returns { destroy }. prefers-reduced-motion: the wall stays still.
+     <script>const bg = csod.mountStepRepeat(document.getElementById('bg'), { beat: 2.6 });</script>
+   Options: beat (seconds between heartbeats, default 2.6), spacing (px between marks,
+   default from screen size). Returns { destroy }. prefers-reduced-motion: a still halftone.
 */
 (function (g) {
-  var LETTERS = [
-    'M227.9,94.4c-11.9,0-20.6-9-20.6-20.7c0-11.9,8.6-20.9,20.5-20.9c7.5,0,13.7,3.7,16.5,9.2l13.3-7.5c-5.1-10.2-16.4-16.8-29.8-16.8c-20.5,0-36,15.5-36,36c0,20.5,15.7,35.8,36.1,35.8c14.4,0,26.5-7.5,31.8-18.9l-14-6.4C242.5,90.6,235.9,94.4,227.9,94.4',
-    'M299.7,94.4c-11.4,0-20.2-9-20.2-20.7c0-11.9,8.8-20.9,20.2-20.9c11.4,0,20.3,9,20.3,20.9C320,85.4,311.1,94.4,299.7,94.4M299.7,37.7c-20.2,0-35.7,15.5-35.7,36c0,20.5,15.5,35.8,35.7,35.8c20.2,0,35.8-15.4,35.8-35.8C335.5,53.2,319.9,37.7,299.7,37.7',
-    'M346.5,52.8v55.3h15.7V55.4c0-0.8,0.6-1.4,1.4-1.4H386v-15h-25.8C352.7,39.1,346.5,45.2,346.5,52.8',
-    'M433.2,37.7c-9.2,0-16.5,4.5-20.9,12.3V39.1h-15.7v69h15.7V70.7c0-10.9,6.8-17.9,17.1-17.9c10,0,16.7,7.1,16.7,17.9v37.4h15.8V68.7C461.8,49.6,450.8,37.7,433.2,37.7',
-    'M488.9,65.4c2.4-8.6,9.2-13.4,18.5-13.4c9.5,0,16.2,5.6,17.5,13.4H488.9z M508.2,37.7c-19.9,0-35.6,15.5-35.6,35.6c0,20.6,15.9,36.3,35.8,36.3c14.3,0,25.8-5.6,30.9-15l-12.6-8c-3.2,5.4-10.3,8.8-18.1,8.8c-10.7,0-18.1-6.2-20.2-16.5h52.2c0.4-2,0.6-6.4,0.6-8.2C541.4,52.1,526.9,37.7,508.2,37.7',
-    'M552.4,52.8v55.3h15.7V55.4c0-0.8,0.6-1.4,1.4-1.4h22.5v-15h-25.8C558.5,39.1,552.4,45.2,552.4,52.8',
-    'M612.4,58.2c0-4.5,3.8-7.3,9.6-7.3s15.7,2.5,21.2,7.3l6.2-12.1c-6.2-5.6-16.2-8.3-25.8-8.3c-15.8,0-26.8,8.9-26.8,21.7c0,25.5,38.4,16.7,38.4,29.4c0,4.4-4.5,7.6-11.4,7.6c-7.8,0-17.9-3.5-23.3-8.6l-6.2,11.9c6.8,6.1,18.8,10,29.9,10c15.8,0,27-9,27-21.5C651,62.7,612.4,69.9,612.4,58.2',
-    'M685.1,91.2v-9.6V54.1h18.1v-15h-18.1V20.6h-15.7v18.5h-13.3v15h13.3v38.5v2c0,7.6,6.1,13.7,13.7,13.7h2H706V92.6h-19.6C685.7,92.6,685.1,91.9,685.1,91.2',
-    'M747.1,94.4c-11.4,0-20.2-9-20.2-20.7c0-11.9,8.8-20.9,20.2-20.9c11.4,0,20.3,9,20.3,20.9C767.4,85.4,758.5,94.4,747.1,94.4M747.1,37.7c-20.2,0-35.7,15.5-35.7,36c0,20.5,15.5,35.8,35.7,35.8c20.2,0,35.8-15.4,35.8-35.8C782.9,53.2,767.3,37.7,747.1,37.7',
-    'M830.5,37.7c-9.2,0-16.5,4.5-20.9,12.3V39.1h-15.7v69h15.7V70.7c0-10.9,6.8-17.9,17.1-17.9c10,0,16.7,7.1,16.7,17.9v37.4h15.8V68.7C859.1,49.6,848.1,37.7,830.5,37.7',
-    'M886.2,65.4c2.4-8.6,9.2-13.4,18.5-13.4c9.5,0,16.2,5.6,17.5,13.4H886.2z M938.7,70.6c0-18.5-14.5-32.9-33.2-32.9c-19.9,0-35.6,15.5-35.6,35.6c0,20.6,15.9,36.3,35.8,36.3c14.3,0,25.8-5.6,30.9-15l-12.6-8c-3.2,5.4-10.3,8.8-18.1,8.8c-10.7,0-18.1-6.2-20.2-16.5h52.2C938.6,76.8,938.7,72.4,938.7,70.6'
-  ];
   var MARK = 'M145.6,84.4c-5.4,35.1-35.7,62.1-72.4,62.1C32.8,146.4,0,113.7,0,73.2S32.8,0,73.2,0c36.6,0,67,26.9,72.4,62.1c-7.5,6-16.9,9.5-27.2,9.5c-24,0-43.6-19.1-43.6-42.9c0-0.4,0-2.3-1.6-2.3s-1.6,2-1.6,2.3c0,23-18.9,42.9-42.9,42.9c-0.3,0-2.2-0.1-2.2,1.6c0,1.7,2,1.6,2.2,1.6c23.1,0,42.9,19.1,42.9,42.9c0,0.4,0.2,2.3,1.6,2.3s1.6-1.7,1.6-2.3c0-23.5,19.4-42.9,43.6-42.9C128.5,74.8,138.1,78.4,145.6,84.4z';
+  var smooth = function (a, b, x) { x = (x - a) / (b - a); x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); };
 
-  var TW = 640, TH = 260; /* tile size in px at scale 1 */
-
-  function logo(x, y, w, ink, mk) {
-    var s = w / 938.7;
-    return '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')"><g fill="#141414" fill-opacity="' + ink + '">' +
-      LETTERS.map(function (d) { return '<path d="' + d + '"/>'; }).join('') + '</g><path fill="#FA4616" fill-opacity="' + mk + '" d="' + MARK + '"/></g>';
-  }
-  function mark(x, y, h, mk) {
-    var s = h / 146.4;
-    return '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')"><path fill="#FA4616" fill-opacity="' + mk + '" d="' + MARK + '"/></g>';
-  }
-  function tile(ink, mk) {
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + TW + '" height="' + TH + '" viewBox="0 0 ' + TW + ' ' + TH + '">' +
-      logo(40, 46, 250, ink, mk) + mark(432, 48, 34, mk) +   /* row A: logo, mark */
-      mark(112, 178, 34, mk) + logo(312, 176, 250, ink, mk) + /* row B: mark, logo (brick offset) */
-      '</svg>';
-    return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+  /* one glass logomark, pre-rendered once so each frame is just scaled copies. The mark is
+     drawn at its own 145.6 x 146.4 proportions, centred in a square sprite. */
+  function sprite(px, hot) {
+    var c = document.createElement('canvas'); c.width = c.height = px;
+    var x = c.getContext('2d'), p = new Path2D(MARK), s = px / 146.4;
+    x.translate((px - 145.6 * s) / 2, 0); x.scale(s, s);
+    var body = x.createLinearGradient(0, 0, 145.6, 146.4);
+    body.addColorStop(0, 'rgba(255,255,255,.78)');
+    body.addColorStop(.45, hot ? 'rgba(255,181,154,.62)' : 'rgba(255,214,199,.44)');
+    body.addColorStop(1, hot ? 'rgba(250,70,22,.62)' : 'rgba(250,70,22,.30)');
+    x.fillStyle = body; x.fill(p);
+    x.save(); x.clip(p);
+    var rim = x.createLinearGradient(0, 0, 145.6, 146.4);
+    rim.addColorStop(0, 'rgba(255,255,255,.95)'); rim.addColorStop(.42, 'rgba(255,255,255,.12)'); rim.addColorStop(1, 'rgba(255,138,99,.7)');
+    x.lineWidth = 4.5; x.strokeStyle = rim; x.stroke(p);
+    var hl = x.createRadialGradient(50, 36, 0, 50, 36, 36);
+    hl.addColorStop(0, 'rgba(255,255,255,.9)'); hl.addColorStop(1, 'rgba(255,255,255,0)');
+    x.fillStyle = hl; x.beginPath(); x.ellipse(50, 36, 36, 15, -.52, 0, 6.2832); x.fill();
+    x.restore();
+    x.lineWidth = 1.3; x.strokeStyle = 'rgba(250,70,22,.38)'; x.stroke(p);
+    return c;
   }
 
   function mountStepRepeat(el, opts) {
     opts = opts || {};
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var BEAT = opts.beat || 2.6;
     el.classList.add('snr');
-    el.innerHTML = '<div class="snr-warm"><i></i><i></i></div><div class="snr-wall"></div><div class="snr-light"></div><div class="snr-gloss"></div><div class="snr-vig"></div>';
-    var wall = el.querySelector('.snr-wall');
-    wall.style.backgroundImage = tile(opts.ink == null ? .065 : opts.ink, opts.mark == null ? .13 : opts.mark);
-    var size = function () {
-      var s = Math.max(.6, Math.min(1, Math.min(el.clientWidth, el.clientHeight) / 900));
-      el.style.setProperty('--snr-tw', (TW * s) + 'px');
-      el.style.setProperty('--snr-th', (TH * s) + 'px');
+    el.innerHTML = '<div class="snr-warm"></div><canvas class="snr-c"></canvas><div class="snr-gloss"></div>';
+    var cv = el.querySelector('canvas'), cx = cv.getContext('2d');
+    var W, H, dpr, sp, maxS, maxD, marks = [], glass, glassHot, raf = 0, last = 0, t = 0, next = .6, beats = [], alive = true;
+
+    var layout = function () {
+      dpr = Math.min(2, devicePixelRatio || 1);
+      W = el.clientWidth; H = el.clientHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      sp = opts.spacing || Math.max(26, Math.min(44, Math.min(W, H) / 22));
+      maxS = sp * .9;
+      glass = sprite(Math.ceil(maxS * 1.5 * dpr), false);
+      glassHot = sprite(Math.ceil(maxS * 1.5 * dpr), true);
+      var cxp = W / 2, cyp = H / 2, rowH = sp * .866, r = 0;
+      maxD = Math.hypot(cxp, cyp);
+      marks = [];
+      for (var y = -rowH; y < H + rowH; y += rowH, r++) {
+        for (var x = (r % 2 ? sp / 2 : 0) - sp; x < W + sp; x += sp) {
+          var dx = (x - cxp) / cxp, dy = (y - cyp) / cyp;
+          var frame = Math.pow(Math.pow(Math.abs(dx), 5) + Math.pow(Math.abs(dy), 5), .2);   /* rounded-rect frame, 1 at the edges */
+          var radial = Math.sqrt(dx * dx + dy * dy) / Math.SQRT2;                           /* radial vignette, 1 at the corners */
+          marks.push({ x: x, y: y, base: smooth(.42, 1.02, .6 * frame + .4 * radial), d: Math.hypot(x - cxp, y - cyp) });
+        }
+      }
     };
-    size();
-    addEventListener('resize', size);
+
+    var draw = function () {
+      cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cx.clearRect(0, 0, W, H);
+      var v = maxD / 1.9, w = sp * 2.2, i, j;
+      /* a soft orange glow at the centre on each beat */
+      var glow = 0;
+      for (j = 0; j < beats.length; j++) { var age = t - beats[j].t0; if (age >= 0 && age < .6) glow += beats[j].amp * (1 - age / .6); }
+      if (glow > 0) {
+        var gr = cx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.min(W, H) * .45);
+        gr.addColorStop(0, 'rgba(250,70,22,' + (.08 * glow).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(250,70,22,0)');
+        cx.fillStyle = gr; cx.fillRect(0, 0, W, H);
+      }
+      for (i = 0; i < marks.length; i++) {
+        var m = marks[i], wi = 0;
+        for (j = 0; j < beats.length; j++) {
+          var R = (t - beats[j].t0) * v; if (R < 0) continue;
+          var k = (m.d - R) / w;
+          if (k > -3 && k < 3) wi += beats[j].amp * Math.exp(-k * k) * (1 - .45 * R / maxD);
+        }
+        var s = maxS * (m.base + .42 * wi);
+        if (s < 1.2) continue;
+        cx.globalAlpha = Math.min(1, .45 + .55 * m.base + .4 * wi);
+        cx.drawImage(glass, m.x - s / 2, m.y - s / 2, s, s);
+        if (wi > .04) { cx.globalAlpha = Math.min(1, wi * .85); cx.drawImage(glassHot, m.x - s / 2, m.y - s / 2, s, s); }
+      }
+      cx.globalAlpha = 1;
+    };
+
+    var loop = function (now) {
+      if (!alive) return;
+      var dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now; t += dt;
+      if (t >= next) { beats.push({ t0: t, amp: 1 }, { t0: t + .28, amp: .7 }); next = t + BEAT; }
+      beats = beats.filter(function (b) { return (t - b.t0) * (maxD / 1.9) < maxD + sp * 7; });
+      draw();
+      raf = requestAnimationFrame(loop);
+    };
+    var onResize = function () { layout(); draw(); };
+    var onVis = function () { last = 0; };
+
+    layout(); draw();
+    addEventListener('resize', onResize);
+    document.addEventListener('visibilitychange', onVis);
+    if (!reduce) raf = requestAnimationFrame(loop);
+
     return {
-      destroy: function () { removeEventListener('resize', size); el.innerHTML = ''; el.classList.remove('snr'); }
+      destroy: function () {
+        alive = false; cancelAnimationFrame(raf);
+        removeEventListener('resize', onResize);
+        document.removeEventListener('visibilitychange', onVis);
+        el.innerHTML = ''; el.classList.remove('snr');
+      }
     };
   }
 

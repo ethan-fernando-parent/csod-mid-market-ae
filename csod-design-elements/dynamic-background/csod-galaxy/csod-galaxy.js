@@ -1,113 +1,202 @@
-/* csod-galaxy: a dark, slow-turning spiral galaxy in Cornerstone colours, with the logomark
-   glowing at its core.
+/* csod-galaxy (v2, "rainbow bridge"): a light lilac sky crossed by a bridge of light. A fan
+   of curved streaks sweeps from a vanishing point beyond the top right down to the bottom
+   left, widening as it comes toward you, after the csod-galaxy-rainbow-bridge reference.
 
-   - Two spiral arms of ~1,600 stars turn with differential rotation (inner stars faster,
-     a full outer turn takes about 7 minutes), on a disc tilted toward the viewer.
-   - Star colour runs from warm white at the core through peach to Cornerstone orange at
-     the rim, with a few lilac stars; field stars behind twinkle slowly.
-   - Orange and lilac nebula clouds drift behind it (CSS), and the core breathes softly.
-   - The pointer adds a few pixels of parallax, never more.
+   Colours are sampled from that reference:
+     sky     #FFFFFF  #F9F2FE  #F1E6F7  #EED2E2
+     bridge  #F3B1B6  #F899AA  #ED8D9E  #E4767C  #EA7973  #F07452  #FD9273  #F86232
+     streaks #D00D7D  #EC348F  #D93CA5  #FF7D31  #FFAF4C  #FFBD1F
 
-   The logomark path is verbatim from branded-assets/logo/cornerstone-logomark.svg (#FA4616).
+   Motion, all slow:
+   - flow: light dashes stream along the streaks toward you, and small dots ride them,
+     speeding up as they come near (perspective);
+   - pulse: the bridge breathes (6 s) and a wave of brightness rolls across the streaks;
+   - undulation: the streaks bend gently, so the bridge never sits still;
+   - shooting stars: now and then a comet races down a streak, or a meteor crosses the sky;
+   - the sky above has faint twinkling stars, and stays light, so text over it reads easily.
 
    Usage (the host must be a positioned box, e.g. position:fixed; inset:0):
      <div id="bg" style="position:fixed;inset:0;z-index:0" aria-hidden="true"></div>
      <script src="csod-galaxy.js"></script>
-     <script>const bg = csod.mountGalaxy(document.getElementById('bg'), { stars: 1600 });</script>
-   Returns { destroy }. prefers-reduced-motion: one still frame.
+     <script>const bg = csod.mountGalaxy(document.getElementById('bg'));</script>
+   Options: seed (11). Returns { destroy }. prefers-reduced-motion: one still frame.
 */
 (function (g) {
-  var MARK = 'M145.6,84.4c-5.4,35.1-35.7,62.1-72.4,62.1C32.8,146.4,0,113.7,0,73.2S32.8,0,73.2,0c36.6,0,67,26.9,72.4,62.1c-7.5,6-16.9,9.5-27.2,9.5c-24,0-43.6-19.1-43.6-42.9c0-0.4,0-2.3-1.6-2.3s-1.6,2-1.6,2.3c0,23-18.9,42.9-42.9,42.9c-0.3,0-2.2-0.1-2.2,1.6c0,1.7,2,1.6,2.2,1.6c23.1,0,42.9,19.1,42.9,42.9c0,0.4,0.2,2.3,1.6,2.3s1.6-1.7,1.6-2.3c0-23.5,19.4-42.9,43.6-42.9C128.5,74.8,138.1,78.4,145.6,84.4z';
-  var COL = [[255, 241, 236], [255, 214, 199], [255, 181, 154], [255, 138, 99], [250, 70, 22]];
-  var LILAC = [239, 228, 251];
+  var BAND = ['#F3B1B6', '#F899AA', '#ED8D9E', '#E4767C', '#EA7973', '#F07452', '#FD9273', '#F86232'];
+  var LINES = ['#D00D7D', '#EC348F', '#D93CA5', '#FF7D31', '#FFAF4C', '#FFBD1F', '#FD9273', '#F86270'];
+  var STARS = ['#D9B8E8', '#F3B1B6', '#EED2E2', '#FFFFFF'];
+
+  function hexA(h, a) { var n = parseInt(h.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a.toFixed(3) + ')'; }
 
   function mountGalaxy(el, opts) {
     opts = opts || {};
     var seed = opts.seed || 11;
     var rnd = function () { return (seed = seed * 16807 % 2147483647) / 2147483647; };
+    var pick = function (a) { return a[Math.floor(rnd() * a.length)]; };
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     el.classList.add('gx');
-    el.innerHTML = '<div class="gx-neb"><i></i><i></i><i></i></div><canvas class="gx-c"></canvas>';
+    el.innerHTML = '<canvas class="gx-c"></canvas>';
     var cv = el.querySelector('canvas'), cx = cv.getContext('2d');
-    var mark = new Path2D(MARK);
-    var W, H, dpr, R, raf = 0, last = 0, t = 0, alive = true, px = 0, py = 0, tx = 0, ty = 0;
+    var W, H, dpr, k, raf = 0, last = 0, t = 0, alive = true;
 
-    /* stars on two logarithmic arms; r in 0..1 of the galaxy radius */
-    var N = opts.stars || 1600, arm = [], field = [];
-    for (var i = 0; i < N; i++) {
-      var r = Math.pow(rnd(), .62), a = (i % 2) * Math.PI + r * 5.2 + (rnd() - .5) * (.9 - r * .5);
-      var ci = Math.min(COL.length - 1, Math.floor(r * COL.length + (rnd() - .5) * 1.2));
-      arm.push({ r: r, a: a, s: .8 + rnd() * (1.8 - r * .7), c: rnd() < .06 ? LILAC : COL[Math.max(0, ci)], o: .35 + rnd() * .6, z: (rnd() - .5) * .08 });
+    /* streaks: u = 0 is the top (far, pale) edge of the bridge, u = 1 the bottom (near, deep orange) */
+    var bands = [], lines = [], dots = [], stars = [], comets = [], nextComet = 1.5, nextMeteor = 3;
+    for (var i = 0; i < 26; i++) {
+      var u = i / 25;
+      bands.push({ u: u, c: BAND[Math.min(BAND.length - 1, Math.floor(u * BAND.length + (rnd() - .5) * 1.4))] || BAND[0], w: 10 + rnd() * 26, a: .22 + rnd() * .2 });
     }
-    for (i = 0; i < 260; i++) field.push({ x: rnd(), y: rnd(), s: .4 + rnd() * 1.1, p: rnd() * 6.3, f: .2 + rnd() * .6 });
+    for (i = 0; i < 46; i++) {
+      var lu = Math.pow(rnd(), .8) * 1.02;
+      lines.push({ u: lu, c: lu < .2 ? pick(['#F899AA', '#EC348F', '#F86270']) : pick(LINES), w: .6 + rnd() * 2.2 * (.4 + lu), a: .45 + rnd() * .45, dash: rnd() < .6, ds: 120 + rnd() * 260, dg: 260 + rnd() * 520, sp: 70 + rnd() * 150, ph: rnd() * 6.3 });
+    }
+    for (i = 0; i < 36; i++) dots.push({ l: Math.floor(rnd() * lines.length), p: rnd(), v: .03 + rnd() * .05 });
+    for (i = 0; i < 90; i++) stars.push({ x: rnd(), y: Math.pow(rnd(), 1.4) * .55, s: .6 + rnd() * 1.4, c: pick(STARS), ph: rnd() * 6.3, f: .4 + rnd() * .8 });
 
     var size = function () {
       dpr = Math.min(2, devicePixelRatio || 1);
       W = el.clientWidth; H = el.clientHeight;
       cv.width = W * dpr; cv.height = H * dpr;
-      R = Math.min(W * .62, H * .9);
+      k = Math.max(.6, Math.min(W, H) / 800);
     };
+
+    /* the curve for fan position u: quadratic from the vanishing point V to an end point
+       below the left edge, sagging slightly and undulating over time */
+    var curve = function (u) {
+      var vx = W * 2.25, vy = H * .18;
+      var ex = W * (-.14 + .46 * u), ey = H * (.5 + .72 * u);
+      var mx = (vx + ex) / 2, my = (vy + ey) / 2, dx = ex - vx, dy = ey - vy, len = Math.hypot(dx, dy);
+      var nx = -dy / len, ny = dx / len; if (ny < 0) { nx = -nx; ny = -ny; }
+      var sag = len * (.055 + .03 * u + .01 * Math.sin(t * .35 + u * 4));
+      /* extend the same curve to 1.6x its length (a quadratic restricted to [0, e] has control
+         P0 + e(P1 - P0) and end B(e)), so no streak ever ends on screen */
+      var x1 = mx + nx * sag, y1 = my + ny * sag, e = 1.6, q = 1 - e;
+      return { x0: vx, y0: vy, x1: vx + e * (x1 - vx), y1: vy + e * (y1 - vy),
+        x2: q * q * vx + 2 * q * e * x1 + e * e * ex, y2: q * q * vy + 2 * q * e * y1 + e * e * ey };
+    };
+    var at = function (c, p) {
+      var q = 1 - p;
+      return { x: q * q * c.x0 + 2 * q * p * c.x1 + p * p * c.x2, y: q * q * c.y0 + 2 * q * p * c.y1 + p * p * c.y2 };
+    };
+    var stroke = function (c) { cx.beginPath(); cx.moveTo(c.x0, c.y0); cx.quadraticCurveTo(c.x1, c.y1, c.x2, c.y2); cx.stroke(); };
 
     var draw = function () {
       cx.setTransform(dpr, 0, 0, dpr, 0, 0);
       cx.clearRect(0, 0, W, H);
-      cx.globalCompositeOperation = 'lighter';
-      var i, s;
-      /* field stars, twinkling slowly */
-      for (i = 0; i < field.length; i++) {
-        s = field[i];
-        cx.globalAlpha = s.f * (.55 + .45 * Math.sin(t * .6 + s.p));
-        cx.fillStyle = '#fff';
-        cx.fillRect(s.x * W + px * .3, s.y * H + py * .3, s.s, s.s);
+      cx.lineCap = 'round';
+      var pulse = .5 + .5 * Math.sin(t * 2 * Math.PI / 6), i, c, l;
+
+      /* sky stars, twinkling */
+      for (i = 0; i < stars.length; i++) {
+        var st = stars[i];
+        cx.globalAlpha = .25 + .35 * (.5 + .5 * Math.sin(t * st.f + st.ph));
+        cx.fillStyle = st.c;
+        cx.beginPath(); cx.arc(st.x * W, st.y * H, st.s * k, 0, 6.2832); cx.fill();
       }
-      /* the disc: rotated -18deg and squashed to .5 for the tilt */
-      var ox = W * .5 + px, oy = H * .5 + py, rot = -.31, cr = Math.cos(rot), sr = Math.sin(rot);
-      for (i = 0; i < arm.length; i++) {
-        s = arm[i];
-        var ang = s.a + t * (.016 / (.25 + s.r)), rr = s.r * R;
-        var x = Math.cos(ang) * rr, y = Math.sin(ang) * rr * .5 + s.z * R;
-        cx.globalAlpha = Math.min(1, s.o * 1.15 * (1 - s.r * .3));
-        cx.fillStyle = 'rgb(' + s.c[0] + ',' + s.c[1] + ',' + s.c[2] + ')';
-        cx.fillRect(ox + x * cr - y * sr, oy + x * sr + y * cr, s.s, s.s);
+
+      /* the body of the bridge: fill between the top and bottom curves */
+      var top = curve(0);
+      var gr = cx.createLinearGradient(W * .55, H * .38, W * .3, H * 1.05);
+      gr.addColorStop(0, hexA('#F3B1B6', .55)); gr.addColorStop(.3, hexA('#ED8D9E', .75)); gr.addColorStop(.6, hexA('#F07452', .85)); gr.addColorStop(1, hexA('#F86232', .95));
+      cx.globalAlpha = .88 + .12 * pulse;
+      cx.fillStyle = gr;
+      cx.beginPath(); cx.moveTo(top.x0, top.y0); cx.quadraticCurveTo(top.x1, top.y1, top.x2, top.y2);
+      cx.lineTo(-W, H * 3); cx.lineTo(W * 3, H * 3); cx.lineTo(top.x0, top.y0); cx.closePath(); cx.fill();
+      /* soft glow along the top edge */
+      cx.globalAlpha = .35 + .2 * pulse; cx.strokeStyle = '#F899AA'; cx.lineWidth = 22 * k; cx.filter = 'blur(' + (10 * k).toFixed(1) + 'px)'; stroke(top); cx.filter = 'none';
+
+      /* broad soft bands */
+      for (i = 0; i < bands.length; i++) {
+        var b = bands[i];
+        cx.globalAlpha = b.a * (.85 + .15 * pulse); cx.strokeStyle = b.c; cx.lineWidth = b.w * k * (.5 + b.u);
+        stroke(curve(b.u));
       }
-      /* core glow, breathing */
-      var br = .85 + .15 * Math.sin(t * .5), gr = cx.createRadialGradient(ox, oy, 0, ox, oy, R * .28 * br);
-      gr.addColorStop(0, 'rgba(255,241,236,.55)'); gr.addColorStop(.35, 'rgba(255,138,99,.22)'); gr.addColorStop(1, 'rgba(250,70,22,0)');
-      cx.globalAlpha = 1; cx.fillStyle = gr;
-      cx.beginPath(); cx.arc(ox, oy, R * .28 * br, 0, 6.2832); cx.fill();
-      /* the logomark at the core */
-      cx.globalCompositeOperation = 'source-over';
-      var mh = Math.max(26, Math.min(W, H) * .055), sc = mh / 146.4;
-      cx.save();
-      cx.translate(ox - 72.8 * sc, oy - 73.2 * sc); cx.scale(sc, sc);
-      cx.shadowColor = 'rgba(250,70,22,.9)'; cx.shadowBlur = 28 * br;
-      cx.fillStyle = '#FA4616'; cx.fill(mark);
-      cx.restore();
+
+      /* fine streaks: a wave of brightness rolls across them; dashed ones stream toward you */
+      for (i = 0; i < lines.length; i++) {
+        l = lines[i]; c = curve(l.u); l.c2 = c;
+        var wave = .7 + .3 * Math.sin(t * 1.1 - l.u * 6 + l.ph * .2);
+        cx.globalAlpha = l.a * .6 * wave;
+        cx.strokeStyle = l.c; cx.lineWidth = l.w * k;
+        stroke(c);
+        if (l.dash) { /* a brighter stream of light flowing along the streak toward you */
+          cx.globalAlpha = Math.min(1, l.a * 1.25 * wave); cx.lineWidth = l.w * k * 1.6;
+          cx.setLineDash([l.ds * k, l.dg * k]); cx.lineDashOffset = -t * l.sp * k;
+          stroke(c); cx.setLineDash([]);
+        }
+      }
+
+      /* dots riding the streaks, faster and bigger as they come near */
+      for (i = 0; i < dots.length; i++) {
+        var d = dots[i]; l = lines[d.l];
+        var pt = at(l.c2, d.p), r = (1 + 3.2 * d.p * d.p) * k;
+        cx.globalAlpha = .55 + .4 * d.p; cx.fillStyle = l.c === '#FFBD1F' || l.c === '#FFAF4C' ? '#FF7D31' : l.c;
+        cx.beginPath(); cx.arc(pt.x, pt.y, r, 0, 6.2832); cx.fill();
+      }
+
+      /* shooting stars: comets down a streak, meteors across the sky */
+      for (i = 0; i < comets.length; i++) {
+        var m = comets[i], age = (t - m.t0) / m.life;
+        if (age < 0 || age > 1) continue;
+        var fade = Math.sin(age * Math.PI);
+        if (m.l != null) {
+          var cc = lines[m.l].c2, hp = .15 + .85 * age * age, tp = Math.max(0, hp - .16);
+          var h = at(cc, hp), tl = at(cc, tp);
+          var tg = cx.createLinearGradient(tl.x, tl.y, h.x, h.y);
+          tg.addColorStop(0, 'rgba(255,255,255,0)'); tg.addColorStop(1, 'rgba(255,255,255,.95)');
+          cx.globalAlpha = fade; cx.strokeStyle = tg; cx.lineWidth = (1.5 + 2.5 * hp) * k;
+          cx.beginPath(); cx.moveTo(tl.x, tl.y);
+          for (var s = 1; s <= 8; s++) { var q = at(cc, tp + (hp - tp) * s / 8); cx.lineTo(q.x, q.y); }
+          cx.stroke();
+          cx.fillStyle = '#FFF6D6'; cx.shadowColor = '#FFBD1F'; cx.shadowBlur = 14 * k;
+          cx.beginPath(); cx.arc(h.x, h.y, (1.8 + 2.4 * hp) * k, 0, 6.2832); cx.fill(); cx.shadowBlur = 0;
+        } else {
+          var hx = m.x - m.dx * age, hy = m.y + m.dy * age, len = 170 * k;
+          var mg = cx.createLinearGradient(hx + m.ux * len, hy - m.uy * len, hx, hy);
+          mg.addColorStop(0, 'rgba(236,52,143,0)'); mg.addColorStop(.7, 'rgba(248,153,170,.55)'); mg.addColorStop(1, 'rgba(255,255,255,.95)');
+          cx.globalAlpha = fade; cx.strokeStyle = mg; cx.lineWidth = 1.6 * k;
+          cx.beginPath(); cx.moveTo(hx + m.ux * len, hy - m.uy * len); cx.lineTo(hx, hy); cx.stroke();
+          cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(hx, hy, 1.6 * k, 0, 6.2832); cx.fill();
+        }
+      }
+      cx.globalAlpha = 1;
+    };
+
+    var step = function (dt) {
+      for (var i = 0; i < dots.length; i++) {
+        var d = dots[i];
+        d.p += d.v * (.35 + 2.2 * d.p) * dt;
+        if (d.p > 1.02) { d.p = 0; d.l = Math.floor(rnd() * lines.length); }
+      }
+      if (t >= nextComet) { comets.push({ t0: t, life: 1.3 + rnd() * .6, l: Math.floor(rnd() * lines.length) }); nextComet = t + 2.5 + rnd() * 2.5; }
+      if (t >= nextMeteor) {
+        var ang = .32 + rnd() * .12;
+        comets.push({ t0: t, life: .9 + rnd() * .4, x: W * (.55 + rnd() * .45), y: H * (.04 + rnd() * .2), dx: W * .45, dy: W * .45 * Math.tan(ang), ux: Math.cos(ang), uy: Math.sin(ang) });
+        nextMeteor = t + 5 + rnd() * 4;
+      }
+      comets = comets.filter(function (m) { return t - m.t0 < m.life; });
     };
 
     var loop = function (now) {
       if (!alive) return;
       var dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now; t += dt;
-      px += (tx - px) * .04; py += (ty - py) * .04;
-      draw();
+      step(dt); draw();
       raf = requestAnimationFrame(loop);
     };
-    var onMove = function (e) { tx = (e.clientX / innerWidth - .5) * -14; ty = (e.clientY / innerHeight - .5) * -10; };
     var onResize = function () { size(); draw(); };
     var onVis = function () { last = 0; };
 
     size();
-    t = 30;
+    t = 4;
     draw();
     addEventListener('resize', onResize);
     document.addEventListener('visibilitychange', onVis);
-    if (!reduce) { addEventListener('pointermove', onMove); raf = requestAnimationFrame(loop); }
+    if (!reduce) raf = requestAnimationFrame(loop);
 
     return {
       destroy: function () {
         alive = false; cancelAnimationFrame(raf);
-        removeEventListener('resize', onResize); removeEventListener('pointermove', onMove);
+        removeEventListener('resize', onResize);
         document.removeEventListener('visibilitychange', onVis);
         el.innerHTML = ''; el.classList.remove('gx');
       }
