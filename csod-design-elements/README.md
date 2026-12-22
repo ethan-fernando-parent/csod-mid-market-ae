@@ -18,6 +18,7 @@ The source document is unchanged. Every stylesheet here was extracted from it ru
 | [`interactive-elements/interactive/`](interactive-elements/interactive/) | `segmented-control`, `expanding-cards`, `value-pipeline`, `glass-toggle`, `glass-range-slider` |
 | [`dynamic-ui-displays/liquid-glass-ui/`](dynamic-ui-displays/liquid-glass-ui/) | The v2 React library and its Shape Matrix Studio playground, with `reference/` (the v8 glass, unchanged, used by every demo page) |
 | [`dynamic-ui-displays/navigation-bar-ui/`](dynamic-ui-displays/navigation-bar-ui/) | Liquid-glass navigation bars for the proposal chapters in three formats: `pill-bar`, `rounded-rectangle-bar` and `directory-tree`, with a motion-lag glass lens, shine and an intelligence hover on ROI, Value and Solution |
+| [`dynamic-ui-displays/csod-product-ui/`](dynamic-ui-displays/csod-product-ui/) | The Cornerstone logo pill in liquid glass that opens a panel of Learn+, Elevate+ and Intelligence+, with a page blur, an intelligence hover that trails the pointer and a dynamic background |
 | [`tools/`](tools/) | `extract_elements.py`, which regenerates every extracted `.css` file, logo and icon from the panel document |
 
 Each element folder has a live `index.html` demo, so every element above has a GitHub Pages link.
