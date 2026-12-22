@@ -17,6 +17,7 @@ The source document is unchanged. Every stylesheet here was extracted from it ru
 | [`home-screen-animations/`](home-screen-animations/) | `hero-reveal` (staggered rise and count-up) |
 | [`interactive-elements/interactive/`](interactive-elements/interactive/) | `segmented-control`, `expanding-cards`, `value-pipeline`, `glass-toggle`, `glass-range-slider` |
 | [`dynamic-ui-displays/liquid-glass/`](dynamic-ui-displays/liquid-glass/) | `reference/` (the v8 glass, unchanged) and `liquid-glass-ui/` (the v2 React library and its Shape Matrix Studio playground) |
+| [`dynamic-ui-displays/navigation-bar-ui/`](dynamic-ui-displays/navigation-bar-ui/) | Liquid-glass navigation bars for the proposal chapters in three formats: `pill-bar`, `rounded-rectangle-bar` and `directory-tree`, with a motion-lag glass lens, shine and an intelligence hover on ROI, Value and Solution |
 | [`tools/`](tools/) | `extract_elements.py`, which regenerates every extracted `.css` file, logo and icon from the panel document |
 
 Each element folder has a live `index.html` demo, so every element above has a GitHub Pages link.
