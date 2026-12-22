@@ -9,8 +9,9 @@ Liquid-glass navigation bars for proposal pages, in three industry-standard form
 | [`pill-bar/`](pill-bar/) | https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/dynamic-ui-displays/navigation-bar-ui/pill-bar/ | A floating capsule. The options are text only (no logomark, no icons), split by short vertical dividers. |
 | [`rounded-rectangle-bar/`](rounded-rectangle-bar/) | https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/dynamic-ui-displays/navigation-bar-ui/rounded-rectangle-bar/ | The pill's compact twin with squared-off 16 px corners. |
 | [`directory-tree/`](directory-tree/) | https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/dynamic-ui-displays/navigation-bar-ui/directory-tree/ | A vertical panel: a "Proposal" root with each chapter as a folder. The arrows sit left of the labels, there are no tree lines, the type is smaller (12.5 px) and the motion is calmer. |
+| [`csod-product-ui/`](csod-product-ui/) | https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/dynamic-ui-displays/navigation-bar-ui/csod-product-ui/ | The Cornerstone logo pill (middle top) in liquid glass. Click it to open Learn+, Elevate+ and Intelligence+ with the page blurred behind. It has its own component, `csod-product-ui.js` and `.css`, in its folder; see its README. |
 
-All three run on one shared component, `navigation-bar-ui.js` and `navigation-bar-ui.css`, in this folder. The approved values are its defaults, so each format needs only its `layout`.
+The three bar formats run on one shared component, `navigation-bar-ui.js` and `navigation-bar-ui.css`, in this folder. The approved values are its defaults, so each format needs only its `layout`.
 
 ## What it does
 
