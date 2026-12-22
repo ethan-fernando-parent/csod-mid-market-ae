@@ -2,7 +2,7 @@
    directory-tree), all made of liquid glass.
 
    user-display     The glass is a vanilla port of liquid-glass-ui v2
-                    (dynamic-ui-displays/liquid-glass/liquid-glass-ui): the refraction map comes from the bar's
+                    (dynamic-ui-displays/liquid-glass-ui): the refraction map comes from the bar's
                     signed distance field (rounded rectangle, exact), so light bends perpendicular to
                     the outline and the flat centre is perfectly clear. Snell's law across a squircle
                     bevel, an area-scaled bevel and shadow, a specular rim lit from lightAngle,

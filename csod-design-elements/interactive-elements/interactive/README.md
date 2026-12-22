@@ -10,6 +10,6 @@ Each folder has `index.html` (a live demo), `<name>.css` (extracted unchanged, i
 | `glass-toggle/` | https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/interactive-elements/interactive/glass-toggle/ | Native checkbox with `role="switch"` in a glass pill; the track lights orange when on. Compact size via `.rz-tg`. CSS only, plus an optional knob squash. |
 | `glass-range-slider/` | https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/interactive-elements/interactive/glass-range-slider/ | Native range input with a gradient fill set from `--fill` and a thumb that squashes while dragged. The demo shows the one-line JS that sets `--fill`. |
 
-All of them expect `design/brand-tokens.css` and look their best with `dynamic-ui-displays/liquid-glass/reference/liquid-glass.css` and the logomark field behind them.
+All of them expect `design/brand-tokens.css` and look their best with `dynamic-ui-displays/liquid-glass-ui/reference/liquid-glass.css` and the logomark field behind them.
 
 Some `.css` files contain id-scoped rules (`#s2 .stg`, `#rzSl`), because the document styled these elements per chapter. The demos reproduce those ids, so the cascade matches the document exactly.

@@ -16,7 +16,7 @@ The source document is unchanged. Every stylesheet here was extracted from it ru
 | [`logo-INT/`](logo-INT/) | Logo preloaders: `csod-parent-home` (mark, wordmark, orange wipe) and `csod-click-to-expand` (liquid-glass orb that spins open into the full logo) |
 | [`home-screen-animations/`](home-screen-animations/) | `hero-reveal` (staggered rise and count-up) |
 | [`interactive-elements/interactive/`](interactive-elements/interactive/) | `segmented-control`, `expanding-cards`, `value-pipeline`, `glass-toggle`, `glass-range-slider` |
-| [`dynamic-ui-displays/liquid-glass/`](dynamic-ui-displays/liquid-glass/) | `reference/` (the v8 glass, unchanged) and `liquid-glass-ui/` (the v2 React library and its Shape Matrix Studio playground) |
+| [`dynamic-ui-displays/liquid-glass-ui/`](dynamic-ui-displays/liquid-glass-ui/) | The v2 React library and its Shape Matrix Studio playground, with `reference/` (the v8 glass, unchanged, used by every demo page) |
 | [`dynamic-ui-displays/navigation-bar-ui/`](dynamic-ui-displays/navigation-bar-ui/) | Liquid-glass navigation bars for the proposal chapters in three formats: `pill-bar`, `rounded-rectangle-bar` and `directory-tree`, with a motion-lag glass lens, shine and an intelligence hover on ROI, Value and Solution |
 | [`tools/`](tools/) | `extract_elements.py`, which regenerates every extracted `.css` file, logo and icon from the panel document |
 
@@ -28,7 +28,7 @@ Each element folder has a live `index.html` demo, so every element above has a G
 git clone https://github.com/ethan-fernando-parent/csod-mid-market-ae.git   # or: git pull
 ```
 
-Plain HTML pages: link `design/brand-tokens.css`, then the element's `.css` and (if it has one) its `.js`, and copy the markup from its `index.html`. The JS files are classic scripts that add functions to `window.csod`, so they work from `file://` too. React: see [`dynamic-ui-displays/liquid-glass/liquid-glass-ui`](dynamic-ui-displays/liquid-glass/liquid-glass-ui/).
+Plain HTML pages: link `design/brand-tokens.css`, then the element's `.css` and (if it has one) its `.js`, and copy the markup from its `index.html`. The JS files are classic scripts that add functions to `window.csod`, so they work from `file://` too. React: see [`dynamic-ui-displays/liquid-glass-ui`](dynamic-ui-displays/liquid-glass-ui/).
 
 ## Regenerating after a new document version
 
