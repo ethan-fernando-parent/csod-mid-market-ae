@@ -126,7 +126,7 @@ SPECS = [
     ("design/typography.css",
      r"^(\*|html|body|h1|h2|h3|p|button|button:focus-visible|input:focus-visible|\.kick|\.hint|\.sh|\.pill|\.sr)$",
      None, "Base type scale and focus rings (font: Salesforce Sans, see design/README.md)."),
-    ("dynamic-ui-displays/liquid-glass/reference/liquid-glass.css",
+    ("dynamic-ui-displays/liquid-glass-ui/reference/liquid-glass.css",
      r"^\.glass|^#s[0-3R] \.glass|^\.seg$", None,
      "v8 Liquid Glass material: frosted fill, pointer specular (::before), rim (::after), "
      "per-chapter variants (#s1/#s2/#s3/#sR) and the refractive nav pass (#lgr)."),

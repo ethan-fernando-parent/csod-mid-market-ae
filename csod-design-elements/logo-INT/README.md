@@ -23,6 +23,6 @@ Branded logo preloaders that play before a page appears. Each one draws the logo
 <script>csod.playClickToExpand({ onReveal: () => startPage(), onDone: () => {} });</script>
 ```
 
-The `csod-parent-home` CSS is extracted unchanged by `tools/extract_elements.py`; its JS keeps the document's timings, easings and the −865 px wordmark offset. `csod-click-to-expand` is written by hand (the extractor doesn't touch it). It reuses that clip edge and offset, the v8 Liquid Glass recipe from `dynamic-ui-displays/liquid-glass/reference`, and the same orange wipe.
+The `csod-parent-home` CSS is extracted unchanged by `tools/extract_elements.py`; its JS keeps the document's timings, easings and the −865 px wordmark offset. `csod-click-to-expand` is written by hand (the extractor doesn't touch it). It reuses that clip edge and offset, the v8 Liquid Glass recipe from `dynamic-ui-displays/liquid-glass-ui/reference`, and the same orange wipe.
 
 The 3D turn and glass blur look best in Chrome, Edge and Safari; Firefox shows the same motion with lighter glass.
