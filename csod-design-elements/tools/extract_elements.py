@@ -134,7 +134,7 @@ SPECS = [
      "Warm blob field with rising, swaying logomark bubbles (+ dormant cool layer)."),
     ("logo-INT/csod-parent-home/logo-preloader.css", r"^#(intro|wipe|skip)\b", None,
      "Logo preloader overlay, orange circular wipe and skip button."),
-    ("home-screen-animations/hero-reveal/hero-reveal.css",
+    ("display-cards-stack/hero-reveal/hero-reveal.css",
      r"^\.scene|\[data-a\]|^\.(hero|hero-top|hname|hbody|stats|stat|ic)\b", r"^\.scene\.play \.bar|^\.stat,",
      "Chapter scene fade, staggered rise-in, hero card and count-up stat tiles."),
     ("interactive-elements/interactive/segmented-control/segmented-control.css", r"^\.seg\b|^\.tab\b|^\.tab\[|^\.tab:", r"^\.tabs",

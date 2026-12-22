@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>standard-container-card · CSOD design elements</title>
+<link rel="stylesheet" href="../../design/brand-tokens.css">
+<!-- dynamic-background -->
+<link rel="stylesheet" href="../../dynamic-background/csod-logo-ninja/csod-logo-ninja.css">
+<link rel="stylesheet" href="../../dynamic-background/csod-logo-ninja/logomark-field.css">
+<link rel="stylesheet" href="../../dynamic-background/csod-step-&amp;-repeat/csod-step-and-repeat.css">
+<link rel="stylesheet" href="../../dynamic-background/csod-galaxy/csod-galaxy.css">
+<!-- dynamic-ui-displays -->
+<link rel="stylesheet" href="../../dynamic-ui-displays/navigation-bar-ui/navigation-bar-ui.css">
+<link rel="stylesheet" href="../../dynamic-ui-displays/navigation-bar-ui/csod-product-ui/csod-product-ui.css">
+<link rel="stylesheet" href="../../dynamic-ui-displays/navigation-bar-ui/csod-roadmap-ui/csod-roadmap.css">
+<!-- the containers -->
+<link rel="stylesheet" href="standard-container-card.css">
+<style>
+/* preview page only */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:14px/1.45 "Salesforce Sans",Arial,Helvetica,sans-serif;color:#141414;background:#F9F6F4;overflow:hidden}
+:root{--panel:0px;--top:58px}
+
+/* the option bar across the very top */
+.top{position:fixed;top:0;left:0;right:0;height:var(--top);z-index:100;display:flex;align-items:center;gap:14px;padding:0 16px;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid rgba(20,20,20,.08);overflow-x:auto}
+.top .brand{display:flex;flex-direction:column;line-height:1.1;margin-right:6px;white-space:nowrap}
+.top .brand b{font-size:14px}
+.top .brand span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#DF3600;font-weight:700}
+.pick{display:flex;flex-direction:column;gap:2px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#8a817a;white-space:nowrap}
+.pick select{font:500 12.5px/1 "Salesforce Sans",Arial,sans-serif;letter-spacing:0;text-transform:none;color:#141414;padding:6px 26px 6px 10px;border-radius:9px;border:1px solid rgba(20,20,20,.14);
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23FA4616' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 9px center;-webkit-appearance:none;appearance:none;cursor:pointer}
+.pick select:focus-visible{outline:2px solid #FA4616;outline-offset:1px}
+.top .sp{flex:1}
+.top .back{font-size:12px;font-weight:600;color:#DF3600;text-decoration:none;white-space:nowrap}
+.top button{font:600 12px/1 "Salesforce Sans",Arial,sans-serif;padding:9px 12px;border-radius:9px;border:1px solid rgba(20,20,20,.14);background:#fff;cursor:pointer;white-space:nowrap}
+
+#bg,#ui,#stage{position:fixed;top:var(--top);left:0;right:var(--panel);bottom:0}
+#bg{z-index:0;overflow:hidden;background:#F9F6F4}
+#bg>div{position:absolute;inset:0}
+#bg .studio{overflow:hidden}
+/* background: the liquid-glass-ui Shape Matrix Studio stage (studio.css), a column of paper, slate, orange and
+   photo bands with drifting blobs, big type, stripes and grids that scrolls behind the glass */
+#bg .studio .stage-scroll{position:absolute;inset:0;overflow:hidden}
+#bg .studio .band{position:relative;min-height:440px;padding:40px;overflow:hidden}
+#bg .studio .band.paper{background:#F9F6F4}
+#bg .studio .band.slate{background:#141821}
+#bg .studio .band.orange{background:linear-gradient(135deg,#ff7a45,#FA4616 50%,#B83200)}
+#bg .studio .band.photo{background-color:#0E3B66;background-size:cover;background-position:center;min-height:520px}
+#bg .studio .big{position:relative;z-index:1;margin:0;font-size:clamp(40px,6vw,86px);font-weight:700;line-height:1.02;color:#141414;opacity:.9}
+#bg .studio .big.light{color:#fff}
+#bg .studio .blobs i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.75}
+#bg .studio .blobs i:nth-child(1){width:46%;aspect-ratio:1;left:-10%;top:-20%;background:#FFD6C7;animation:drift 18s ease-in-out infinite alternate}
+#bg .studio .blobs i:nth-child(2){width:38%;aspect-ratio:1;right:-8%;top:10%;background:#FFC2AC;animation:drift 22s ease-in-out infinite alternate-reverse}
+#bg .studio .blobs i:nth-child(3){width:30%;aspect-ratio:1;left:35%;bottom:-25%;background:#EFE4FB;animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(40px,-30px) rotate(12deg)}}
+#bg .studio .stripes{position:absolute;left:0;right:0;bottom:40px;height:90px;background:repeating-linear-gradient(90deg,#141414 0 14px,transparent 14px 34px);opacity:.85}
+#bg .studio .stripes.light{background:repeating-linear-gradient(90deg,#fff 0 14px,transparent 14px 34px)}
+#bg .studio .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);background-size:36px 36px}
+#bg .studio .grid.dark{background-image:linear-gradient(rgba(20,20,20,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(20,20,20,.12) 1px,transparent 1px)}
+
+#stage{z-index:2;overflow-y:auto;padding:var(--stage-pt,40px) max(3vw,16px) 60px var(--stage-pl,max(3vw,16px));transition:padding .3s}
+#ui{z-index:50;pointer-events:none}
+#ui>*{pointer-events:auto}
+#ui .nav-host{position:absolute;top:18px;right:22px;max-width:calc(100% - 44px)}
+#ui .nav-host.tree{top:84px;left:22px;right:auto}
+#ui .prod-host{position:absolute;top:18px;left:50%;transform:translateX(-50%)}
+.in{max-width:var(--stage-w,1260px);margin:0 auto;display:grid;gap:clamp(28px,4vw,48px)}
+.lab{justify-self:start;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#5f5b57;margin:0 0 -38px 6px;padding:4px 10px;border-radius:999px;background:rgba(249,246,244,.9);position:relative;z-index:2}
+.lab b{color:#DF3600}
+.in[data-show=hero] .x-body,.in[data-show=hero] .x-footer,.in[data-show=body] .x-hero,.in[data-show=body] .x-footer,.in[data-show=footer] .x-hero,.in[data-show=footer] .x-body{display:none}
+.picked{outline:2px dashed rgba(250,70,22,.45);outline-offset:6px;border-radius:40px}
+
+/* tune panel */
+.tune{position:fixed;top:var(--top);right:0;bottom:0;width:var(--panel);z-index:90;display:flex;flex-direction:column;background:rgba(255,255,255,.92);
+  backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border-left:1px solid rgba(20,20,20,.08);box-shadow:-12px 0 40px rgba(26,32,44,.10)}
+.tune header{padding:12px 18px 10px;border-bottom:1px solid rgba(20,20,20,.07)}
+.seg{display:flex;gap:4px;padding:3px;background:rgba(20,20,20,.06);border-radius:10px}
+.seg button{flex:1;font:600 12px/1 "Salesforce Sans",Arial,sans-serif;padding:8px 6px;border:0;border-radius:8px;background:none;cursor:pointer;color:#334155}
+.seg button[aria-pressed=true]{background:#fff;color:#FA4616;box-shadow:0 1px 3px rgba(26,32,44,.15)}
+.row2{display:flex;gap:8px;margin-top:9px;align-items:center;font-size:11.5px;color:#475569}
+.row2 label{display:flex;gap:6px;align-items:center}
+.row2 input{accent-color:#FA4616}
+.scroll{flex:1;overflow:auto;padding:4px 18px 12px}
+details{border-bottom:1px solid rgba(20,20,20,.07);padding:4px 0}
+summary{cursor:pointer;list-style:none;padding:10px 0 8px;font-weight:700;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary small{font-weight:500;color:#5f5b57;font-size:11px;margin-left:auto}
+summary::after{content:'+';color:#FA4616;font-size:16px;font-weight:500}
+details[open] summary::after{content:'\2212'}
+.ctl{display:grid;grid-template-columns:122px 1fr 46px;align-items:center;gap:8px;padding:3px 0;font-size:12px}
+.ctl>span:first-child{color:#334155}
+.ctl output{font-variant-numeric:tabular-nums;text-align:right;color:#475569;font-size:11.5px}
+.ctl input[type=range]{width:100%;accent-color:#FA4616}
+.ctl input[type=color]{width:100%;height:24px;border:1px solid rgba(20,20,20,.12);border-radius:6px;padding:0 2px;background:#fff}
+.ctl select{width:100%;font:inherit;font-size:12px;padding:4px 6px;border:1px solid rgba(20,20,20,.15);border-radius:6px;background:#fff}
+.ctl input[type=checkbox]{accent-color:#FA4616;justify-self:start;width:16px;height:16px}
+.ctl.changed>span:first-child{color:#DF3600;font-weight:600}
+footer.f{border-top:1px solid rgba(20,20,20,.08);padding:10px 18px 14px;background:rgba(255,255,255,.7)}
+.btns{display:flex;gap:6px;margin-bottom:8px}
+.btns button{flex:1;font:600 12px/1 "Salesforce Sans",Arial,sans-serif;padding:9px 6px;border-radius:9px;border:1px solid rgba(20,20,20,.14);background:#fff;cursor:pointer}
+.btns button.primary{background:#FA4616;color:#fff;border-color:#FA4616}
+pre{margin:0;max-height:170px;overflow:auto;background:#141414;color:#f1f5f9;border-radius:10px;padding:10px 12px;font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre}
+.toast{position:fixed;left:calc((100vw - var(--panel)) / 2);bottom:22px;transform:translateX(-50%);z-index:95;font-size:12px;color:#fff;background:rgba(20,20,20,.7);padding:6px 12px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="top" role="toolbar" aria-label="Preview options">
+  <div class="brand"><span>display-cards-stack</span><b>standard-container-card</b></div>
+  <label class="pick">Background<select id="o-bg">
+    <option value="ninja">csod-logo-ninja</option><option value="step">csod-step-&amp;-repeat</option><option value="galaxy">csod-galaxy</option>
+    <option value="field">v8 logomark field</option><option value="studio">liquid-glass-ui studio stage</option><option value="plain">Plain paper</option></select></label>
+  <label class="pick">Navigation bar<select id="o-nav">
+    <option value="none">None</option><option value="pill" selected>pill-bar-ui</option><option value="rounded-rectangle">rounded-rectangle-bar-ui</option><option value="directory-tree">directory-tree-ui</option></select></label>
+  <label class="pick">Product<select id="o-prod"><option value="none">None</option><option value="on" selected>csod-product-ui</option></select></label>
+  <label class="pick">Roadmap<select id="o-road"><option value="none">None</option><option value="pill" selected>csod-roadmap-ui · pill</option><option value="rounded-rectangle">csod-roadmap-ui · rounded rectangle</option></select></label>
+  <label class="pick">Containers<select id="o-show"><option value="all">All three</option><option value="hero">Hero</option><option value="body">Body</option><option value="footer">Footer</option></select></label>
+  <span class="sp"></span>
+  <a class="back" href="../../">All elements</a>
+  <button type="button" id="replay">Replay entrance</button>
+</div>
+
+<div id="bg" aria-hidden="true"></div>
+<main id="stage">
+  <div class="in" id="in" data-show="all">
+    <p class="lab x-hero"><b>hero</b></p>
+    <div id="dy-hero" class="x-hero"></div>
+    <p class="lab x-body"><b>body</b></p>
+    <div id="dy-body" class="x-body"></div>
+    <p class="lab x-footer"><b>footer</b></p>
+    <div id="dy-footer" class="x-footer"></div>
+  </div>
+</main>
+<div id="ui"></div>
+
+
+
+<script src="../../dynamic-background/csod-logo-ninja/csod-logo-ninja.js"></script>
+<script src="../../dynamic-background/csod-logo-ninja/logomark-field.js"></script>
+<script src="../../dynamic-background/csod-step-&amp;-repeat/csod-step-and-repeat.js"></script>
+<script src="../../dynamic-background/csod-galaxy/csod-galaxy.js"></script>
+<script src="../../dynamic-ui-displays/navigation-bar-ui/navigation-bar-ui.js"></script>
+<script src="../../dynamic-ui-displays/navigation-bar-ui/csod-product-ui/csod-product-ui.js"></script>
+<script src="../../dynamic-ui-displays/navigation-bar-ui/csod-roadmap-ui/csod-roadmap.js"></script>
+<script src="standard-container-card.js"></script>
+<script>
+(function () {
+  var M = csod.mountDyCard, KINDS = ['hero', 'body', 'footer'], cards = {}, $ = function (id) { return document.getElementById(id); };
+  KINDS.forEach(function (k) { cards[k] = M($('dy-' + k), { kind: k }); });
+  window.dyCards = cards;
+
+  /* ---------------------------------------------------------- top bar: backgrounds (dynamic-background) */
+  var bgHost = $('bg'), bgNow = null, bgKind = '';
+  var BG = {
+    ninja: { call: "csod.mountLogoNinja(bg)", fn: function (el) { return csod.mountLogoNinja(el); } },
+    step: { call: "csod.mountStepRepeat(bg)", fn: function (el) { return csod.mountStepRepeat(el); } },
+    galaxy: { call: "csod.mountGalaxy(bg)", fn: function (el) { return csod.mountGalaxy(el); } },
+    field: { call: "csod.mountLogomarkField(bg)", fn: function (el) { return csod.mountLogomarkField(el); } },
+    studio: { call: "/* liquid-glass-ui Shape Matrix Studio stage (preview only) */", fn: function (el) {
+      el.className = 'studio'; el.innerHTML = '<div class="stage-scroll" id="bg-scroll"><div class="band paper"><div class="blobs"><i></i><i></i><i></i></div><p class="big">Cornerstone · Liquid Glass · Refraction follows the true perimeter · Cornerstone · Liquid Glass · Refraction follows the true perimeter · Cornerstone · Liquid Glass · Refraction follows the true perimeter · </p><div class="stripes"></div></div><div class="band slate"><p class="big light">Cornerstone · Liquid Glass · Refraction follows the true perimeter · Cornerstone · Liquid Glass · Refraction follows the true perimeter · Cornerstone · Liquid Glass · Refraction follows the true perimeter · </p><div class="grid"></div></div><div class="band orange"><p class="big light">Cornerstone · Liquid Glass · Refraction follows the true perimeter · Cornerstone · Liquid Glass · Refraction follows the true perimeter · Cornerstone · Liquid Glass · Refraction follows the true perimeter · </p><div class="stripes light"></div></div><div class="band photo" id="bg-photo"><p class="big light">Cornerstone · Liquid Glass · Refraction follows the true perimeter · Cornerstone · Liquid Glass · Refraction follows the true perimeter · </p></div><div class="band paper"><div class="blobs"><i></i><i></i><i></i></div><div class="grid dark"></div><p class="big">Cornerstone · Liquid Glass · Refraction follows the true perimeter · Cornerstone · Liquid Glass · Refraction follows the true perimeter · Cornerstone · Liquid Glass · Refraction follows the true perimeter · </p></div></div>';
+      el.querySelector('#bg-photo').style.backgroundImage = 'url(' + csod.lgMakeScene('ocean', 900, 500) + ')';
+      var sc = el.querySelector('.stage-scroll'), last = performance.now(), dir = 1, raf = 0, live = true;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) (function tick(now) {
+        if (!live) return;
+        sc.scrollTop += dir * (now - last) * 0.045;
+        if (sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 1) dir = -1;
+        if (sc.scrollTop <= 0) dir = 1;
+        last = now; raf = requestAnimationFrame(tick);
+      })(last);
+      return { destroy: function () { live = false; cancelAnimationFrame(raf); } };
+    } },
+    plain: { call: "/* plain paper: #F9F6F4 */", fn: function () { return null; } }
+  };
+  function setBg(k) {
+    if (bgNow && bgNow.destroy) try { bgNow.destroy(); } catch (e) {}
+    bgHost.innerHTML = ''; bgKind = k;
+    var box = document.createElement('div'); bgHost.appendChild(box);
+    try { bgNow = BG[k].fn(box); } catch (e) { bgNow = null; console.warn('background', k, e); }
+    code();
+  }
+
+  /* ---------------------------------------------------------- top bar: UI (dynamic-ui-displays) */
+  var ui = $('ui'), nav = null, prod = null, road = null, navKind = 'none', prodKind = 'none', roadKind = 'none';
+  function host(cls) { var d = document.createElement('div'); d.className = cls; ui.appendChild(d); return d; }
+  function kill(x) { if (x) { try { x.destroy(); } catch (e) {} if (x.el && x.el.parentNode && x.el.parentNode !== ui) x.el.parentNode.remove(); else if (x.el) x.el.remove(); } return null; }
+  function setNav(k) {
+    nav = kill(nav); navKind = k;
+    if (k !== 'none') nav = csod.mountNavBar(host('nav-host' + (k === 'directory-tree' ? ' tree' : '')), { layout: k });
+    pad(); code();
+  }
+  function setProd(k) {
+    prod = kill(prod); prodKind = k;
+    if (k === 'on') prod = csod.mountProductPill(host('prod-host'));
+    pad(); code();
+  }
+  function setRoad(k) {
+    road = kill(road); roadKind = k;
+    if (k !== 'none') road = csod.mountRoadmap(host('road-host'), { layout: k, position: 'absolute', top: 18, left: 22 });
+    pad(); code();
+  }
+  /* keep the containers clear of the overlays */
+  function pad() {
+    var r = document.documentElement.style;
+    r.setProperty('--stage-pt', (navKind !== 'none' && navKind !== 'directory-tree') || prodKind !== 'none' || roadKind !== 'none' ? '96px' : '40px');
+    r.setProperty('--stage-pl', navKind === 'directory-tree' ? '300px' : 'max(3vw,16px)');
+  }
+
+  /* ---------------------------------------------------------- top bar: which containers */
+  $('o-bg').onchange = function (e) { setBg(e.target.value); };
+  $('o-nav').onchange = function (e) { setNav(e.target.value); };
+  $('o-prod').onchange = function (e) { setProd(e.target.value); };
+  $('o-road').onchange = function (e) { setRoad(e.target.value); };
+  $('o-show').onchange = function (e) { var v = e.target.value; $('in').setAttribute('data-show', v); if (v !== 'all') cards[v].replay(); };
+  $('replay').onclick = function () { KINDS.forEach(function (k) { cards[k].replay(); }); };
+  function code() {}
+  /* the approved page setup: logo-ninja, pill navigation, product pill, roadmap pill */
+  setBg('ninja'); setNav('pill'); setProd('on'); setRoad('pill');
+})();
+</script>
+</body>
+</html>
