@@ -6,11 +6,11 @@ Liquid-glass navigation bars for proposal pages, in three industry-standard form
 
 | Folder | Preview | What it is |
 |---|---|---|
-| [`pill-bar/`](pill-bar/) | https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/dynamic-ui-displays/navigation-bar-ui/pill-bar/ | A floating capsule. The options are text only (no logomark, no icons), split by short vertical dividers. |
-| [`rounded-rectangle-bar/`](rounded-rectangle-bar/) | https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/dynamic-ui-displays/navigation-bar-ui/rounded-rectangle-bar/ | The pill's compact twin with squared-off 16 px corners. |
-| [`directory-tree/`](directory-tree/) | https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/dynamic-ui-displays/navigation-bar-ui/directory-tree/ | A vertical panel: a "Proposal" root with each chapter as a folder. The arrows sit left of the labels, there are no tree lines, the type is smaller (12.5 px) and the motion is calmer. |
+| [`pill-bar-ui/`](pill-bar-ui/) | https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/dynamic-ui-displays/navigation-bar-ui/pill-bar-ui/ | A floating capsule. The options are text only (no logomark, no icons), split by short vertical dividers. |
+| [`rounded-rectangle-bar-ui/`](rounded-rectangle-bar-ui/) | https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/dynamic-ui-displays/navigation-bar-ui/rounded-rectangle-bar-ui/ | The pill's compact twin with squared-off 16 px corners. |
+| [`directory-tree-ui/`](directory-tree-ui/) | https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/dynamic-ui-displays/navigation-bar-ui/directory-tree-ui/ | A vertical panel: a "Proposal" root with each chapter as a folder. The arrows sit left of the labels, there are no tree lines, the type is smaller (12.5 px) and the motion is calmer. |
 | [`csod-product-ui/`](csod-product-ui/) | https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/dynamic-ui-displays/navigation-bar-ui/csod-product-ui/ | The Cornerstone logo pill (middle top) in liquid glass. Click it to open Learn+, Elevate+ and Intelligence+ with the page blurred behind. It has its own component, `csod-product-ui.js` and `.css`, in its folder; see its README. |
-| [`csod-roadmap/`](csod-roadmap/) | https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/dynamic-ui-displays/navigation-bar-ui/csod-roadmap/ | The Roadmap button, fixed top left, as a pill or rounded rectangle with an outline calendar. On click the label consolidates into three bouncing Cornerstone logomarks over a shimmer. It has its own component, `csod-roadmap.js` and `.css`, in its folder; see its README. |
+| [`csod-roadmap-ui/`](csod-roadmap-ui/) | https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/dynamic-ui-displays/navigation-bar-ui/csod-roadmap-ui/ | The Roadmap button, fixed top left, as a pill or rounded rectangle with an outline calendar. On click the label consolidates into three bouncing Cornerstone logomarks over a shimmer. It has its own component, `csod-roadmap.js` and `.css`, in its folder; see its README. |
 
 The three bar formats run on one shared component, `navigation-bar-ui.js` and `navigation-bar-ui.css`, in this folder. The approved values are its defaults, so each format needs only its `layout`.
 
@@ -45,7 +45,7 @@ csod.mountNavBar(el, { layout: 'directory-tree', items: [
 ] });
 ```
 
-Sub-sections inherit the intelligence hover from their chapter. The sub-sections in the `directory-tree` demo are sample content.
+Sub-sections inherit the intelligence hover from their chapter. The sub-sections in the `directory-tree-ui` demo are sample content.
 
 ## Options and approved defaults
 

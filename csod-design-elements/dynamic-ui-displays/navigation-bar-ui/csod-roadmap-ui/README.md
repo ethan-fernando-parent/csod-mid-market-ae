@@ -1,8 +1,8 @@
-# csod-roadmap
+# csod-roadmap-ui
 
 The Roadmap button for proposal pages, in liquid glass and always oriented top left. It comes in two formats, a **pill** and a **rounded rectangle**, with an outline calendar beside the label.
 
-**Preview:** https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/dynamic-ui-displays/navigation-bar-ui/csod-roadmap/ (add `?layout=rounded-rectangle` for the other format)
+**Preview:** https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/dynamic-ui-displays/navigation-bar-ui/csod-roadmap-ui/ (add `?layout=rounded-rectangle` for the other format)
 
 ## What it does
 
@@ -18,9 +18,9 @@ The Roadmap button for proposal pages, in liquid glass and always oriented top l
 
 ```html
 <link rel="stylesheet" href="design/brand-tokens.css">
-<link rel="stylesheet" href="dynamic-ui-displays/navigation-bar-ui/csod-roadmap/csod-roadmap.css">
+<link rel="stylesheet" href="dynamic-ui-displays/navigation-bar-ui/csod-roadmap-ui/csod-roadmap.css">
 <div id="roadmap"></div>
-<script src="dynamic-ui-displays/navigation-bar-ui/csod-roadmap/csod-roadmap.js"></script>
+<script src="dynamic-ui-displays/navigation-bar-ui/csod-roadmap-ui/csod-roadmap.js"></script>
 <script>
   const rm = csod.mountRoadmap(document.getElementById('roadmap'), { layout: 'pill' });   // or 'rounded-rectangle'
   rm.el.addEventListener('csod:roadmapselect', () =>
