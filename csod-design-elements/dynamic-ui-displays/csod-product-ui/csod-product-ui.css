@@ -1,0 +1,146 @@
+/* csod-product-ui: styles for csod.mountProductPill (csod-product-ui.js).
+   Bottom to top: panel shadow, panel (glass built at its final size, revealed by a clip-path), pill (its own
+   glass), logo. Opening animates only the clip-path and the panel shadow, so the glass never resizes.
+   The veil blurs the page behind the open panel. */
+.cp{--cp-ease:cubic-bezier(.22,1,.36,1);--cp-spring:cubic-bezier(.34,1.56,.64,1);position:relative;display:block;margin:0 auto;
+  font:var(--cp-fw,600) var(--cp-fs,12.5px)/1.15 "Salesforce Sans",Arial,Helvetica,sans-serif;color:var(--cp-ink,#141414);-webkit-tap-highlight-color:transparent}
+.cp *,.cp *::before,.cp *::after{box-sizing:border-box}
+.cp-defs{position:absolute;width:0;height:0;overflow:hidden}
+.cp-layer{position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.cp-glass{background:linear-gradient(160deg,var(--cp-tint-a,rgba(255,255,255,.37)),var(--cp-tint-b,rgba(255,255,255,.13)));
+  box-shadow:inset 1.5px 1.5px 0 -.5px rgba(255,255,255,1),inset -1px -1px 0 -.5px rgba(255,255,255,.8),inset 0 0 0 1px rgba(255,255,255,.35),inset 0 -10px 18px -12px rgba(250,70,22,.18)}
+.cp-sheen{opacity:var(--cp-sheen-o,.25);transition:opacity .35s;
+  background:radial-gradient(var(--cp-sheen-r,220px) circle at var(--cp-mx,50%) var(--cp-my,0%),rgba(255,255,255,.85),rgba(255,255,255,0) 60%)}
+.cp-rim{overflow:visible;z-index:3}
+
+/* ---- the pill (closed state) ---- */
+.cp-pill,.cp-logo{position:absolute;top:0;left:50%;border-radius:999px;translate:-50% 0;scale:1}
+.cp-pill{z-index:2;pointer-events:none;transition:scale .5s var(--cp-spring),opacity .2s var(--cp-ease) calc(var(--cp-ot,.55s) * .8)}
+.cp-shadow{z-index:-2}
+.cp-glow{z-index:-1;opacity:0;transition:opacity .45s var(--cp-ease);
+  box-shadow:0 0 var(--cp-gs,20px) var(--cp-g1),0 0 calc(var(--cp-gs,20px) * 2.4) var(--cp-g2)}
+.cp-clip{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.cp-shine{position:absolute;inset:0}
+.cp-shine::before{content:'';position:absolute;top:-80%;bottom:-80%;left:-100%;width:var(--cp-shine-w,40%);opacity:var(--cp-shine-o,.9);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);transform:rotate(var(--cp-shine-a,18deg))}
+.cp-shine.go::before{animation:cp-sweep var(--cp-shine-d,1s) cubic-bezier(.3,.6,.3,1) both}
+@keyframes cp-sweep{from{left:calc(var(--cp-shine-w,40%) * -1.4)}to{left:105%}}
+/* hover (closed): swell, glow, brighter sheen */
+.cp.is-hover-logo:not(.is-open) .cp-pill,.cp.is-hover-logo:not(.is-open) .cp-logo{scale:var(--cp-hs,1.05)}
+.cp.is-hover-logo:not(.is-open) .cp-glow{opacity:1}
+.cp.is-hover-logo:not(.is-open) .cp-pill .cp-sheen{opacity:var(--cp-sheen-h,.8)}
+/* open: the pill's glass gives way to the panel's (no glass on glass); it returns once the panel has closed */
+.cp.is-open .cp-pill{opacity:0;transition:scale .5s var(--cp-spring),opacity .15s var(--cp-ease)}
+
+.cp-logo{z-index:6;display:grid;place-items:center;margin:0;padding:0;border:0;background:none;cursor:pointer;font:inherit;color:inherit;
+  transition:scale .5s var(--cp-spring)}
+.cp-logo:focus-visible{outline:2px solid var(--cp-accent,#FA4616);outline-offset:3px}
+.cp-logo svg{display:block;height:var(--cp-lh,26px);width:auto;overflow:visible;transition:filter .35s}
+.cp.is-open.is-hover-logo .cp-logo svg{filter:drop-shadow(0 0 6px var(--cp-g1))}
+.cp-word{fill:#141414}
+.cp-mark{fill:#FA4616}
+
+/* ---- the panel (open state) ---- */
+.cp-nshadow{position:absolute;top:0;left:50%;translate:-50% 0;z-index:0;pointer-events:none;opacity:0;
+  width:var(--cp-w0);height:var(--cp-h0);border-radius:var(--cp-r0);
+  box-shadow:var(--cp-nsh),0 0 var(--cp-gs,20px) var(--cp-og1),0 0 calc(var(--cp-gs,20px) * 2.4) var(--cp-og2);
+  transition:width var(--cp-ot,.55s) var(--cp-ease),height var(--cp-ot,.55s) var(--cp-ease),border-radius var(--cp-ot,.55s) var(--cp-ease),opacity .3s var(--cp-ease) .1s}
+.cp.is-open .cp-nshadow{opacity:1;width:var(--cp-w1);height:var(--cp-h1);border-radius:var(--cp-r1);transition-delay:0s}
+.cp-panel{position:absolute;top:0;left:50%;translate:-50% 0;z-index:1;border-radius:var(--cp-r1);visibility:hidden;pointer-events:none;
+  clip-path:var(--cp-clip0);transition:clip-path var(--cp-ot,.55s) var(--cp-ease),visibility 0s linear var(--cp-ot,.55s)}
+.cp.is-open .cp-panel{visibility:visible;pointer-events:auto;clip-path:var(--cp-clip1);transition:clip-path var(--cp-ot,.55s) var(--cp-ease),visibility 0s}
+.cp-bg{opacity:0;overflow:hidden;transition:opacity .4s var(--cp-ease)}
+.cp.is-open .cp-bg{opacity:var(--cp-bg-o,.3);transition-delay:.08s}
+.cp-bg-host{position:absolute;inset:0;display:block}
+
+/* options */
+.cp-menu{position:absolute;left:50%;translate:-50% 0;z-index:5;display:flex;gap:var(--cp-gap,15px)}
+.cp-opt{flex:1 1 0;min-width:0;display:grid;place-items:center;margin:0;padding:0 10px;border:0;border-radius:var(--cp-tr,20px);
+  font:inherit;color:var(--cp-c,var(--cp-ink,#141414));cursor:pointer;background:var(--cp-tile-bg,rgba(255,255,255,.15));
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.9),inset -1px -1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.3),0 8px 20px -12px rgba(26,32,44,.35);
+  opacity:0;transition:opacity .15s,color .3s}
+.cp.is-open .cp-opt{opacity:1;transition:opacity .35s var(--cp-ease) calc(var(--cp-ot,.55s) * .35),color .3s}
+.cp.is-open .cp-opt:nth-of-type(2){transition-delay:calc(var(--cp-ot,.55s) * .35 + .05s),0s}
+.cp.is-open .cp-opt:nth-of-type(3){transition-delay:calc(var(--cp-ot,.55s) * .35 + .1s),0s}
+.cp.is-open .cp-opt:nth-of-type(n+4){transition-delay:calc(var(--cp-ot,.55s) * .35 + .15s),0s}
+/* the label rises in on its own; the option itself never transforms, so the label always sits above the overlay */
+.cp-opt-label{position:relative;z-index:2;white-space:nowrap;
+  transform:translate(var(--cp-lx,0px),calc(var(--cp-ly,0px) + var(--cp-rise,8px)));transition:transform .2s var(--cp-ease)}
+.cp.is-open .cp-opt-label{--cp-rise:0px;transition:transform var(--cp-lag-t,.5s) var(--cp-spring)}
+.cp-opt:focus-visible{outline:2px solid var(--cp-accent,#FA4616);outline-offset:2px}
+.cp-plus{color:var(--cp-accent,#FA4616);transition:color .3s}
+.cp .cp-opt.is-hover{--cp-c:var(--cp-intel-ink,#fff)}
+.cp .cp-opt.is-hover .cp-plus{color:#FFE3A8}
+
+/* the veil */
+.cp-veil{position:fixed;inset:0;opacity:0;pointer-events:none;background:var(--cp-veil-c,rgba(20,20,20,.28));
+  -webkit-backdrop-filter:blur(var(--cp-veil-b,14px));backdrop-filter:blur(var(--cp-veil-b,14px));transition:opacity .45s cubic-bezier(.22,1,.36,1)}
+.cp-veil.on{opacity:1;pointer-events:auto}
+
+/* ---- hover physics: overlay lag ----
+   .cp-under (the intelligence fill, below the labels) and .cp-over (outline, sparkles and glass lens, above
+   them) share one transform, set every frame from a spring. Their size never changes. */
+.cp-under,.cp-over{position:absolute;left:0;top:0;pointer-events:none;opacity:0;border-radius:var(--cp-tr,20px);transition:opacity .3s var(--cp-ease);will-change:transform}
+.cp-under{z-index:1}
+.cp-over{z-index:3}
+.cp.is-hovering .cp-under,.cp.is-hovering .cp-over{opacity:1}
+.cp-under::before{content:'';position:absolute;inset:0;border-radius:inherit;
+  box-shadow:0 0 var(--cp-intel-gs,20px) var(--cp-intel-g1),0 0 calc(var(--cp-intel-gs,20px) * 2.2) var(--cp-intel-g2);animation:cp-glow 2.6s ease-in-out infinite}
+@keyframes cp-glow{0%,100%{opacity:.6}50%{opacity:1}}
+.cp-lens{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:var(--cp-lens-tint,rgba(255,255,255,.16));
+  -webkit-backdrop-filter:blur(var(--cp-lens-b,.5px)) saturate(130%);backdrop-filter:blur(var(--cp-lens-b,.5px)) saturate(130%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.35),inset 0 0 0 .5px rgba(255,255,255,.7)}
+.cp-lens-shine{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
+.cp-lens-shine::before{content:'';position:absolute;top:-80%;bottom:-80%;left:-100%;width:45%;opacity:var(--cp-lens-shine-o,.85);
+  background:linear-gradient(90deg,transparent,#FFE3A8,transparent);transform:rotate(18deg)}
+.cp-lens-shine.go::before{animation:cp-sweep .9s cubic-bezier(.3,.6,.3,1) both}
+
+/* the csod intelligence background */
+.cp-intel-fill{position:absolute;inset:0;border-radius:inherit;overflow:hidden;opacity:var(--cp-intel-fill,.92);
+  background:linear-gradient(115deg,#F0501A 0%,#FA4616 18%,#FF7A1A 34%,#FFA03A 42%,#FF6A1F 54%,#FA4616 72%,#F25A1E 88%,#F0501A 100%) 0 0/200% 100% repeat-x;
+  animation:cp-drift var(--cp-intel-t,6s) linear infinite}
+.cp-bgfill{opacity:1;animation-duration:calc(var(--cp-bg-t,1) * 9s)}
+@keyframes cp-drift{to{background-position:200% 0}}
+.cp-intel-streak,.cp-intel-fill::after{position:absolute;top:-80%;bottom:-80%;left:-45%;width:34%;transform:rotate(28deg);pointer-events:none}
+.cp-intel-streak{background:linear-gradient(90deg,transparent,rgba(232,30,140,.5) 44%,rgba(255,110,190,.8) 50%,rgba(232,30,140,.5) 56%,transparent);
+  animation:cp-streak calc(var(--cp-intel-t,6s) * .7) ease-in-out infinite}
+.cp-intel-fill::after{content:'';width:46%;background:linear-gradient(90deg,transparent,rgba(255,170,40,.55) 50%,transparent);
+  animation:cp-streak calc(var(--cp-intel-t,6s) * .55) ease-in-out calc(var(--cp-intel-t,6s) * -.3) infinite}
+.cp-bgfill .cp-intel-streak{animation-duration:calc(var(--cp-bg-t,1) * 7s)}
+.cp-bgfill::after{animation-duration:calc(var(--cp-bg-t,1) * 5.5s)}
+@keyframes cp-streak{from{left:-50%}to{left:120%}}
+.cp-intel-sparks,.cp-ring-sparks{position:absolute;inset:0;pointer-events:none;opacity:var(--cp-twinkle,.9)}
+.cp-spark,.cp-dot{position:absolute;left:var(--x);top:var(--y);color:var(--c);opacity:0;animation:cp-twinkle var(--tw,1.8s) ease-in-out var(--d,0s) infinite}
+.cp-spark{width:calc(var(--s,1) * 9px);height:calc(var(--s,1) * 9px);margin:calc(var(--s,1) * -4.5px) 0 0 calc(var(--s,1) * -4.5px);filter:drop-shadow(0 0 3px var(--c))}
+.cp-spark svg{display:block;width:100%;height:100%;fill:currentColor}
+.cp-dot{width:3px;height:3px;margin:-1.5px 0 0 -1.5px;border-radius:50%;background:var(--c);box-shadow:0 0 4px var(--c)}
+@keyframes cp-twinkle{0%,100%{opacity:0;transform:scale(.2) rotate(0)}40%{opacity:1;transform:scale(1) rotate(45deg)}58%{opacity:.55;transform:scale(.7) rotate(70deg)}72%{opacity:.9;transform:scale(.9) rotate(90deg)}}
+/* circling amber outline */
+.cp-ring{position:absolute;left:-2px;top:-2px;width:calc(100% + 4px);height:calc(100% + 4px);overflow:visible;opacity:var(--cp-ring-o,1)}
+.cp-ring rect{x:1px;y:1px;width:calc(100% - 2px);height:calc(100% - 2px);rx:calc(var(--cp-tr,20px) + 1px);fill:none;stroke-width:var(--cp-ring-w,1.6px);stroke-linecap:round}
+.cp-ring .r-base{stroke:rgba(250,70,22,.55)}
+.cp-ring .r-trail,.cp-ring .r-head,.cp-ring .r-core{animation:cp-orbit var(--cp-ring-t,2.4s) linear infinite}
+.cp-ring .r-trail{stroke:#FF8A1F;opacity:.5;stroke-dasharray:40 60}
+.cp-ring .r-head{stroke:#FFA41F;stroke-dasharray:0 18 22 60;filter:drop-shadow(0 0 3px #FFA41F)}
+.cp-ring .r-core{stroke:#FFF3D6;stroke-width:calc(var(--cp-ring-w,1.6px) * 1.4);stroke-dasharray:0 32 8 60;filter:drop-shadow(0 0 4px #FFD27A) drop-shadow(0 0 2px #fff);
+  animation:cp-orbit var(--cp-ring-t,2.4s) linear infinite,cp-flicker 1.3s ease-in-out infinite}
+@keyframes cp-orbit{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes cp-flicker{0%,100%{opacity:.45}12%{opacity:1}22%{opacity:.6}35%{opacity:1}50%{opacity:.7}62%{opacity:1}78%{opacity:.5}90%{opacity:1}}
+
+/* dynamic background: aurora */
+.cp-aurora{position:absolute;inset:-25%;filter:blur(var(--cp-bg-blur,15px))}
+.cp-aurora i{position:absolute;width:55%;height:70%;border-radius:50%;opacity:.85;animation:cp-a1 calc(var(--cp-bg-t,.5) * 14s) ease-in-out infinite alternate}
+.cp-aurora i:nth-child(1){left:2%;top:12%;background:#FA4616}
+.cp-aurora i:nth-child(2){left:42%;top:-8%;background:#FFB01F;animation-name:cp-a2;animation-duration:calc(var(--cp-bg-t,.5) * 17s)}
+.cp-aurora i:nth-child(3){left:48%;top:38%;background:#F3B1B6;animation-name:cp-a3;animation-duration:calc(var(--cp-bg-t,.5) * 19s)}
+.cp-aurora i:nth-child(4){left:12%;top:44%;background:#EDC8FF;animation-name:cp-a4;animation-duration:calc(var(--cp-bg-t,.5) * 23s)}
+@keyframes cp-a1{to{transform:translate(38%,18%) scale(1.15)}}
+@keyframes cp-a2{to{transform:translate(-34%,26%) scale(.9)}}
+@keyframes cp-a3{to{transform:translate(-30%,-28%) scale(1.2)}}
+@keyframes cp-a4{to{transform:translate(36%,-22%) scale(.95)}}
+
+@media (prefers-reduced-motion:reduce){
+  .cp-pill,.cp-logo,.cp-panel,.cp-nshadow,.cp-opt,.cp-opt-label,.cp-bg{transition:none!important}
+  .cp-shine.go::before,.cp-lens-shine.go::before,.cp-under::before,.cp-intel-fill,.cp-intel-streak,.cp-intel-fill::after,.cp-ring rect,.cp-aurora i{animation:none}
+  .cp-spark,.cp-dot{animation:none;opacity:.85}
+}
