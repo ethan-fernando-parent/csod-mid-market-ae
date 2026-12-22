@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>csod-roadmap · CSOD design elements</title>
+<link rel="stylesheet" href="../../../design/brand-tokens.css">
+<link rel="stylesheet" href="../../../design/typography.css">
+<link rel="stylesheet" href="../../../dynamic-ui-displays/liquid-glass-ui/reference/liquid-glass.css">
+<link rel="stylesheet" href="csod-roadmap.css">
+<style>
+/* demo page only */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#F9F6F4}
+.band{min-height:78vh;padding:120px 6vw 64px;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:hidden}
+.band h2{margin:0;font-size:clamp(44px,7vw,92px);line-height:.95;font-weight:700;letter-spacing:-.02em}
+.band p{margin:0;max-width:720px;font-size:17px}
+.b-paper{background:#F9F6F4;color:#141414}
+.b-orange{background:#FA4616;color:#fff}
+.b-ink{background:#141414;color:#fff}.b-ink h2{color:#FF8A63}
+.b-photo{background:radial-gradient(60% 90% at 20% 30%,#FF8A63,transparent 60%),radial-gradient(50% 80% at 80% 60%,#EDC8FF,transparent 60%),radial-gradient(40% 70% at 55% 20%,#FFBD1F,transparent 60%),#F3B1B6;color:#141414}
+.b-stripes{background:repeating-linear-gradient(90deg,#141414 0 6px,#fff 6px 22px)}
+.b-stripes h2,.b-stripes p{background:#fff;align-self:flex-start;padding:4px 14px;border-radius:10px}
+.b-grid{background:#fff linear-gradient(#e9e4de 1px,transparent 1px) 0 0/28px 28px,#fff linear-gradient(90deg,#e9e4de 1px,transparent 1px) 0 0/28px 28px;color:#141414}
+.marks{display:flex;gap:28px;flex-wrap:wrap}.marks svg{width:64px;height:64px}
+.intro{padding:24px 26px;max-width:560px;margin:0 0 8px}
+.intro p{color:#4A5568;margin-top:8px;font-size:15px}
+.intro a{color:#DF3600}
+.intro .fmt{display:inline-block;margin-right:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;font-size:13px;color:#fff;background:rgba(20,20,20,.7);padding:8px 14px;border-radius:999px;opacity:0;transition:opacity .4s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div id="roadmap"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<main>
+<section class="band b-paper" id="current-state"><div class="glass intro"><span class="kick">CSOD design elements · Dynamic UI displays · navigation-bar-ui</span><h1>csod-roadmap</h1><p>The Roadmap button, in liquid glass and always oriented top left, with an outline calendar beside the label. Hover it for a shine, a soft glow and a slight swell.</p><p>Click it: the calendar fades away and the letters of <b>Roadmap</b> consolidate into three small Cornerstone logomarks that bounce in turn while a shimmer runs through the glass. When loading is done the label returns and the page scrolls to the roadmap.</p><p><a class="fmt" href="?layout=pill">Pill</a><a class="fmt" href="?layout=rounded-rectangle">Rounded rectangle</a><a href="../../../">All elements</a></p></div><h2>Current state</h2><p>Onboarding runs across fourteen sites on four systems. Managers rebuild the same plan every quarter, and nobody can see who finished compliance training.</p></section>
+<section class="band b-stripes" id="problem"><h2>Problem</h2><p>Disconnected records hide skill gaps until an audit finds them.</p></section>
+<section class="band b-orange" id="future-state"><h2>Future state</h2><div class="marks"><svg viewBox="0 0 145.6 146.4" aria-hidden="true"><path fill="#fff" d="M145.6,84.4c-5.4,35.1-35.7,62.1-72.4,62.1C32.8,146.4,0,113.7,0,73.2S32.8,0,73.2,0c36.6,0,67,26.9,72.4,62.1c-7.5,6-16.9,9.5-27.2,9.5c-24,0-43.6-19.1-43.6-42.9c0-0.4,0-2.3-1.6-2.3s-1.6,2-1.6,2.3c0,23-18.9,42.9-42.9,42.9c-0.3,0-2.2-0.1-2.2,1.6c0,1.7,2,1.6,2.2,1.6c23.1,0,42.9,19.1,42.9,42.9c0,0.4,0.2,2.3,1.6,2.3s1.6-1.7,1.6-2.3c0-23.5,19.4-42.9,43.6-42.9C128.5,74.8,138.1,78.4,145.6,84.4z"/></svg><svg viewBox="0 0 145.6 146.4" aria-hidden="true"><path fill="#fff" d="M145.6,84.4c-5.4,35.1-35.7,62.1-72.4,62.1C32.8,146.4,0,113.7,0,73.2S32.8,0,73.2,0c36.6,0,67,26.9,72.4,62.1c-7.5,6-16.9,9.5-27.2,9.5c-24,0-43.6-19.1-43.6-42.9c0-0.4,0-2.3-1.6-2.3s-1.6,2-1.6,2.3c0,23-18.9,42.9-42.9,42.9c-0.3,0-2.2-0.1-2.2,1.6c0,1.7,2,1.6,2.2,1.6c23.1,0,42.9,19.1,42.9,42.9c0,0.4,0.2,2.3,1.6,2.3s1.6-1.7,1.6-2.3c0-23.5,19.4-42.9,43.6-42.9C128.5,74.8,138.1,78.4,145.6,84.4z"/></svg><svg viewBox="0 0 145.6 146.4" aria-hidden="true"><path fill="#fff" d="M145.6,84.4c-5.4,35.1-35.7,62.1-72.4,62.1C32.8,146.4,0,113.7,0,73.2S32.8,0,73.2,0c36.6,0,67,26.9,72.4,62.1c-7.5,6-16.9,9.5-27.2,9.5c-24,0-43.6-19.1-43.6-42.9c0-0.4,0-2.3-1.6-2.3s-1.6,2-1.6,2.3c0,23-18.9,42.9-42.9,42.9c-0.3,0-2.2-0.1-2.2,1.6c0,1.7,2,1.6,2.2,1.6c23.1,0,42.9,19.1,42.9,42.9c0,0.4,0.2,2.3,1.6,2.3s1.6-1.7,1.6-2.3c0-23.5,19.4-42.9,43.6-42.9C128.5,74.8,138.1,78.4,145.6,84.4z"/></svg><svg viewBox="0 0 145.6 146.4" aria-hidden="true"><path fill="#fff" d="M145.6,84.4c-5.4,35.1-35.7,62.1-72.4,62.1C32.8,146.4,0,113.7,0,73.2S32.8,0,73.2,0c36.6,0,67,26.9,72.4,62.1c-7.5,6-16.9,9.5-27.2,9.5c-24,0-43.6-19.1-43.6-42.9c0-0.4,0-2.3-1.6-2.3s-1.6,2-1.6,2.3c0,23-18.9,42.9-42.9,42.9c-0.3,0-2.2-0.1-2.2,1.6c0,1.7,2,1.6,2.2,1.6c23.1,0,42.9,19.1,42.9,42.9c0,0.4,0.2,2.3,1.6,2.3s1.6-1.7,1.6-2.3c0-23.5,19.4-42.9,43.6-42.9C128.5,74.8,138.1,78.4,145.6,84.4z"/></svg></div></section>
+<section class="band b-ink" id="roi"><h2>3.2&times; ROI</h2><p>Payback in 9 months from reduced time to productivity and fewer manual compliance audits.</p></section>
+<section class="band b-photo" id="value"><h2>Value</h2><p>One learning record per employee, across every site and system.</p></section>
+<section class="band b-paper" id="roadmap-section"><h2>Roadmap</h2><p>Phase 1, weeks 1–6: unify learning records. Phase 2, weeks 7–12: automate compliance paths. Phase 3: skills insights across every site.</p></section>
+<section class="band b-grid" id="solution"><h2>Solution</h2><div class="marks"><svg viewBox="0 0 145.6 146.4" aria-hidden="true"><path fill="#FA4616" d="M145.6,84.4c-5.4,35.1-35.7,62.1-72.4,62.1C32.8,146.4,0,113.7,0,73.2S32.8,0,73.2,0c36.6,0,67,26.9,72.4,62.1c-7.5,6-16.9,9.5-27.2,9.5c-24,0-43.6-19.1-43.6-42.9c0-0.4,0-2.3-1.6-2.3s-1.6,2-1.6,2.3c0,23-18.9,42.9-42.9,42.9c-0.3,0-2.2-0.1-2.2,1.6c0,1.7,2,1.6,2.2,1.6c23.1,0,42.9,19.1,42.9,42.9c0,0.4,0.2,2.3,1.6,2.3s1.6-1.7,1.6-2.3c0-23.5,19.4-42.9,43.6-42.9C128.5,74.8,138.1,78.4,145.6,84.4z"/></svg><svg viewBox="0 0 145.6 146.4" aria-hidden="true"><path fill="#141414" d="M145.6,84.4c-5.4,35.1-35.7,62.1-72.4,62.1C32.8,146.4,0,113.7,0,73.2S32.8,0,73.2,0c36.6,0,67,26.9,72.4,62.1c-7.5,6-16.9,9.5-27.2,9.5c-24,0-43.6-19.1-43.6-42.9c0-0.4,0-2.3-1.6-2.3s-1.6,2-1.6,2.3c0,23-18.9,42.9-42.9,42.9c-0.3,0-2.2-0.1-2.2,1.6c0,1.7,2,1.6,2.2,1.6c23.1,0,42.9,19.1,42.9,42.9c0,0.4,0.2,2.3,1.6,2.3s1.6-1.7,1.6-2.3c0-23.5,19.4-42.9,43.6-42.9C128.5,74.8,138.1,78.4,145.6,84.4z"/></svg><svg viewBox="0 0 145.6 146.4" aria-hidden="true"><path fill="#FA4616" d="M145.6,84.4c-5.4,35.1-35.7,62.1-72.4,62.1C32.8,146.4,0,113.7,0,73.2S32.8,0,73.2,0c36.6,0,67,26.9,72.4,62.1c-7.5,6-16.9,9.5-27.2,9.5c-24,0-43.6-19.1-43.6-42.9c0-0.4,0-2.3-1.6-2.3s-1.6,2-1.6,2.3c0,23-18.9,42.9-42.9,42.9c-0.3,0-2.2-0.1-2.2,1.6c0,1.7,2,1.6,2.2,1.6c23.1,0,42.9,19.1,42.9,42.9c0,0.4,0.2,2.3,1.6,2.3s1.6-1.7,1.6-2.3c0-23.5,19.4-42.9,43.6-42.9C128.5,74.8,138.1,78.4,145.6,84.4z"/></svg></div></section>
+</main>
+<script src="../../../dynamic-ui-displays/liquid-glass-ui/reference/liquid-glass.js"></script>
+<script src="csod-roadmap.js"></script>
+<script>
+csod.liquidGlass(document.body);
+/* the approved spec is the default; ?layout=rounded-rectangle shows the other format */
+var toast = document.getElementById('toast');
+var layout = /layout=rounded-rectangle/.test(location.search) ? 'rounded-rectangle' : 'pill';
+csod.mountRoadmap(document.getElementById('roadmap'), { layout: layout }).el.addEventListener('csod:roadmapselect', function () {
+  toast.textContent = 'Roadmap loaded'; toast.classList.add('on');
+  clearTimeout(toast.t); toast.t = setTimeout(function () { toast.classList.remove('on'); }, 1600);
+  document.getElementById('roadmap-section').scrollIntoView({ behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
