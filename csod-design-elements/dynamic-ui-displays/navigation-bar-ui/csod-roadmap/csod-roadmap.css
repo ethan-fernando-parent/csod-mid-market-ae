@@ -1,0 +1,105 @@
+/* csod-roadmap: styles for csod.mountRoadmap (csod-roadmap.js).
+   Bottom to top: shadow, glow, glass (built once at its final size), sheen and shine, rim, content (outline
+   calendar and label), and a transparent button on top. Loading fades a background into the glass while the label's
+   letters consolidate into three bouncing Cornerstone logomarks; the calendar never animates and nothing here changes the glass's size. */
+.rm{--rm-ease:cubic-bezier(.22,1,.36,1);--rm-spring:cubic-bezier(.34,1.56,.64,1);
+  display:block;border-radius:var(--rm-r,22px);scale:1;transform-origin:50% 50%;transition:scale .5s var(--rm-spring);
+  font:var(--rm-fw,600) var(--rm-fs,13px)/1 "Salesforce Sans",Arial,Helvetica,sans-serif;color:var(--rm-ink,#141414);-webkit-tap-highlight-color:transparent}
+.rm *,.rm *::before,.rm *::after{box-sizing:border-box}
+.rm-defs{position:absolute;width:0;height:0;overflow:hidden}
+.rm-layer{position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.rm-glass{background:linear-gradient(160deg,var(--rm-tint-a,rgba(255,255,255,.37)),var(--rm-tint-b,rgba(255,255,255,.13)));
+  box-shadow:inset 1.5px 1.5px 0 -.5px rgba(255,255,255,1),inset -1px -1px 0 -.5px rgba(255,255,255,.8),inset 0 0 0 1px rgba(255,255,255,.35),inset 0 -10px 18px -12px rgba(250,70,22,.18)}
+.rm-shadow{z-index:-2}
+.rm-glow{z-index:-1;opacity:0;transition:opacity .45s var(--rm-ease);
+  box-shadow:0 0 var(--rm-gs,20px) var(--rm-g1),0 0 calc(var(--rm-gs,20px) * 2.4) var(--rm-g2)}
+.rm-clip{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.rm-sheen{opacity:var(--rm-sheen-o,.25);transition:opacity .35s;
+  background:radial-gradient(var(--rm-sheen-r,120px) circle at var(--rm-mx,30%) var(--rm-my,0%),rgba(255,255,255,.85),rgba(255,255,255,0) 60%)}
+.rm-shine{position:absolute;inset:0}
+.rm-shine::before{content:'';position:absolute;top:-80%;bottom:-80%;left:-100%;width:var(--rm-shine-w,40%);opacity:var(--rm-shine-o,.9);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);transform:rotate(var(--rm-shine-a,18deg))}
+.rm-shine.go::before{animation:rm-sweep var(--rm-shine-d,1s) cubic-bezier(.3,.6,.3,1) both}
+@keyframes rm-sweep{from{left:calc(var(--rm-shine-w,40%) * -1.4)}to{left:105%}}
+.rm-rim{overflow:visible;z-index:3}
+
+/* content: calendar + label */
+.rm-content{position:absolute;left:var(--rm-padx,14px);top:50%;translate:0 -50%;z-index:2;display:inline-flex;width:max-content;align-items:center;gap:var(--rm-gap,9px);
+  white-space:nowrap;pointer-events:none}
+.rm-cal{display:block;flex:none;width:var(--rm-icon,20px);height:var(--rm-icon,20px);overflow:visible;
+  stroke:var(--rm-icon-c,#141414);stroke-width:var(--rm-stroke,1.6);stroke-linecap:round;stroke-linejoin:round}
+.rm-labels{display:grid;align-items:center;white-space:nowrap}
+.rm-l{grid-area:1/1;transition:opacity var(--rm-swap,.25s) var(--rm-ease),translate var(--rm-swap,.25s) var(--rm-ease)}
+
+/* hover: swell, glow, sheen, shine */
+.rm.is-hover{scale:var(--rm-hs,1.04)}
+.rm.is-hover .rm-glow{opacity:1}
+.rm.is-hover .rm-sheen{opacity:var(--rm-sheen-h,.8)}
+
+/* loading: the label's letters travel to three points, shrink and blur away ... */
+.rm-ch{display:inline-block;white-space:pre;
+  transition:transform var(--rm-con-t,.45s) cubic-bezier(.5,0,.2,1) calc(var(--rm-con-t,.45s) * .35 + var(--ri,0) * var(--rm-con-st,.025s)),
+    opacity calc(var(--rm-con-t,.45s) * .8) ease calc(var(--rm-con-t,.45s) * .35 + var(--ri,0) * var(--rm-con-st,.025s)),
+    filter var(--rm-con-t,.45s) ease calc(var(--rm-con-t,.45s) * .35 + var(--ri,0) * var(--rm-con-st,.025s))}
+.rm.is-loading .rm-ch{transform:translateX(var(--dx,0px)) scale(var(--rm-con-s,.2));opacity:0;filter:blur(var(--rm-con-b,1.5px));
+  transition-delay:calc(var(--i,0) * var(--rm-con-st,.025s))}
+
+/* ... and three small Cornerstone logomarks pop in where they meet, then bounce in turn */
+.rm-marks{position:absolute;top:50%;left:var(--rm-mc,50%);z-index:4;translate:-50% -50%;display:flex;align-items:center;gap:var(--rm-mark-gap,4.5px);pointer-events:none}
+
+/* the calendar fades away on click (calHide) and returns once the label is back */
+.rm-cal{transition:opacity var(--rm-cal-t,.3s) ease calc(var(--rm-con-t,.45s) * .5),scale var(--rm-cal-t,.3s) var(--rm-spring) calc(var(--rm-con-t,.45s) * .5),filter var(--rm-cal-t,.3s) ease calc(var(--rm-con-t,.45s) * .5)}
+.rm.is-loading:not(.keep-cal) .rm-cal{opacity:0;scale:var(--rm-cal-s,.6);filter:blur(1.5px);transition-delay:0s}
+.rm-marks i{display:block;width:var(--rm-mark,8px);height:var(--rm-mark,8px);opacity:0;scale:0;
+  transition:scale calc(var(--rm-pop,.35s) * .6) ease-in,opacity calc(var(--rm-pop,.35s) * .6) ease-in}
+.rm-marks svg{display:block;width:100%;height:100%;overflow:visible;fill:var(--rm-mark-c,#FA4616);filter:var(--rm-mark-sh,none);transform-origin:50% 100%;
+  animation:rm-hop var(--rm-bounce-t,.9s) cubic-bezier(.45,0,.55,1) calc(var(--rm-con-t,.45s) * .8 + var(--k) * var(--rm-mark-st,.16) * var(--rm-bounce-t,.9s)) infinite paused}
+@keyframes rm-hop{
+  0%,62%,100%{transform:translateY(0) scale(1,1) rotate(0)}
+  8%{transform:translateY(0) scale(calc(1 + var(--rm-squash,.12)),calc(1 - var(--rm-squash,.12)))}
+  31%{transform:translateY(var(--rm-bounce,-5px)) scale(calc(1 - var(--rm-squash,.12) * .5),calc(1 + var(--rm-squash,.12) * .5)) rotate(var(--rm-spin,0deg))}
+  56%{transform:translateY(0) scale(calc(1 + var(--rm-squash,.12) * .6),calc(1 - var(--rm-squash,.12) * .6))}}
+.rm.is-loading .rm-marks i{opacity:1;scale:1;
+  transition:scale var(--rm-pop,.35s) var(--rm-spring) calc(var(--rm-con-t,.45s) * .7 + var(--k) * .05s),opacity .15s ease calc(var(--rm-con-t,.45s) * .7 + var(--k) * .05s)}
+.rm.is-loading .rm-marks svg{animation-play-state:running}
+
+/* loading: the background inside the container (bgMode) */
+.rm-bgfx{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity var(--rm-bg-f,.45s) var(--rm-ease)}
+.rm.is-loading .rm-bgfx{opacity:var(--rm-bg-o,.8)}
+.rm-bgfx[data-bg=color]{background:var(--rm-bg-1,#FFE3D4)}
+.rm-bgfx[data-bg=pulse]{background:var(--rm-bg-1,#FFE3D4)}
+.rm.is-loading .rm-bgfx[data-bg=pulse]{animation:rm-bgpulse calc(var(--rm-bg-t,1) * 1.6s) ease-in-out infinite}
+@keyframes rm-bgpulse{0%,100%{background-color:var(--rm-bg-1,#FFE3D4)}50%{background-color:var(--rm-bg-2,#FFB58F)}}
+.rm-bgfx[data-bg=gradient]{background:linear-gradient(105deg,var(--rm-bg-1),var(--rm-bg-2),var(--rm-bg-3),var(--rm-bg-1)) 0 0/calc(300% * var(--rm-bg-sc,1)) 100%;
+  animation:rm-bgflow calc(var(--rm-bg-t,1) * 3s) linear infinite paused}
+.rm.is-loading .rm-bgfx[data-bg=gradient]{animation-play-state:running}
+@keyframes rm-bgflow{to{background-position:calc(-300% * var(--rm-bg-sc,1)) 0}}
+.rm-bgfx[data-bg=shimmer]{background:var(--rm-bg-1,#FFE3D4)}
+.rm-bgfx[data-bg=shimmer] i{position:absolute;top:-50%;bottom:-50%;left:-60%;width:calc(55% * var(--rm-bg-sc,1));transform:rotate(18deg);
+  background:linear-gradient(90deg,transparent,var(--rm-bg-2,#FFB58F),var(--rm-bg-3,#FFD3A1),transparent);filter:blur(var(--rm-bg-blur,10px));
+  animation:rm-bgshim calc(var(--rm-bg-t,1) * 1.4s) ease-in-out infinite paused}
+.rm.is-loading .rm-bgfx[data-bg=shimmer] i{animation-play-state:running}
+@keyframes rm-bgshim{from{left:-60%}to{left:120%}}
+.rm-bgfx[data-bg=aurora]{background:var(--rm-bg-1,#FFE3D4)}
+.rm-bgfx[data-bg=aurora] i{position:absolute;width:calc(60% * var(--rm-bg-sc,1));height:calc(150% * var(--rm-bg-sc,1));border-radius:50%;filter:blur(var(--rm-bg-blur,10px));
+  animation:rm-au1 calc(var(--rm-bg-t,1) * 2.6s) ease-in-out infinite alternate paused}
+.rm-bgfx[data-bg=aurora] i:nth-child(1){left:-12%;top:-30%;background:var(--rm-bg-2,#FFB58F)}
+.rm-bgfx[data-bg=aurora] i:nth-child(2){left:38%;top:-10%;background:var(--rm-bg-3,#FFD3A1);animation-name:rm-au2;animation-duration:calc(var(--rm-bg-t,1) * 3.1s)}
+.rm-bgfx[data-bg=aurora] i:nth-child(3){left:66%;top:-40%;background:var(--rm-bg-2,#FFB58F);opacity:.75;animation-name:rm-au3;animation-duration:calc(var(--rm-bg-t,1) * 3.7s)}
+.rm.is-loading .rm-bgfx[data-bg=aurora] i{animation-play-state:running}
+@keyframes rm-au1{to{transform:translate(70%,10%) scale(1.15)}}
+@keyframes rm-au2{to{transform:translate(-55%,-12%) scale(.9)}}
+@keyframes rm-au3{to{transform:translate(-80%,15%) scale(1.2)}}
+
+/* the button covers everything */
+.rm-btn{position:absolute;inset:0;z-index:7;margin:0;padding:0;border:0;border-radius:inherit;background:none;cursor:pointer;font:inherit;color:inherit}
+.rm.is-loading .rm-btn{cursor:progress}
+.rm-btn:focus-visible{outline:2px solid var(--rm-accent,#FA4616);outline-offset:3px}
+.rm-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){
+  .rm,.rm-l,.rm-cal{transition:none!important}
+  .rm-shine.go::before{animation:none}
+  .rm-ch,.rm-marks i{transition-duration:.01s!important;transition-delay:0s!important}
+  .rm-marks svg,.rm-bgfx,.rm-bgfx i{animation:none!important}
+}
