@@ -76,7 +76,7 @@ body.full .tune,body.full .cat,body.full .top{display:none}
 .tune header{padding:12px 16px;display:grid;gap:9px;border-bottom:1px solid rgba(20,20,20,.08)}
 .tune header p{margin:0;font-size:12px;color:#5f5b57}
 .tune>.bd{flex:1;overflow:auto;padding:4px 16px 16px}
-.tune>.bd[hidden]{display:none}
+.tune>.bd[hidden],#segs[hidden]{display:none}
 details.g{border-bottom:1px solid rgba(20,20,20,.08)}
 details.g summary{cursor:pointer;list-style:none;padding:11px 0;font-weight:600;display:flex;gap:8px}
 details.g summary::-webkit-details-marker{display:none}
@@ -157,10 +157,8 @@ details.g>div{padding-bottom:10px}details.g[hidden]{display:none}
   var $ = function (i) { return document.getElementById(i); }, qa = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var T = csod.containerTypes, NAMES = Object.keys(T), DEF = csod.containerDefaults(), KEY = 'csod-container-library-v2';
   var S = { shared: { design: {}, card: {} }, per: {}, picked: [], view: 'one', type: NAMES[0], scope: 'all', panel: 'design', env: { bg: 'soft', nav: 'none', prod: 'none', road: 'none', w: '0' } };
-  /* picks and content from the first version carry over; its styling belongs to the old look */
-  try { var v1 = JSON.parse(localStorage.getItem('csod-container-library-v1')); if (v1 && !localStorage.getItem(KEY)) { S.picked = v1.picked || []; Object.keys(v1.per || {}).forEach(function (t) { if (v1.per[t].data) S.per[t] = { design: {}, card: {}, data: v1.per[t].data }; }); } } catch (e) {}
-  try { var old = JSON.parse(localStorage.getItem(KEY)); if (old && T[old.type]) { S = Object.assign(S, old); S.picked = S.picked.filter(function (n) { return T[n]; }); } } catch (e) {}
-  if (!S.v3) { S.v3 = 1; S.type = 'pie-chart'; S.view = 'group'; S.panel = 'design'; }
+  try { var old = JSON.parse(localStorage.getItem(KEY)); if (old) { if (!T[old.type]) old.type = NAMES[0]; S = Object.assign(S, old); S.picked = S.picked.filter(function (n) { return T[n]; }); } } catch (e) {}
+  if (!S.v3) { S.v3 = 1; S.type = NAMES[0]; S.view = 'group'; S.panel = 'design'; }
   /* the clean look is a new starting point: picks and content stay, earlier styling is set aside under its own key */
   if (!S.v4) { try { if (localStorage.getItem(KEY)) localStorage.setItem(KEY + '-before-clean', localStorage.getItem(KEY)); } catch (e) {} S.v4 = 1; S.shared = { design: {}, card: {} }; Object.keys(S.per).forEach(function (t) { S.per[t].design = {}; S.per[t].card = {}; }); S.env.bg = 'soft'; }
   var ONLY = /[?&]picked\b/.test(location.search); /* review page: shows the picked set, never writes to the saved state */
@@ -170,20 +168,15 @@ details.g>div{padding-bottom:10px}details.g[hidden]{display:none}
   function eff(t, k) { return Object.assign({}, DEF[k], S.shared[k], per(t)[k]); }
 
   /* ---- controls: [key, label, kind, min|options, max, step] */
-  var ALLC = NAMES.filter(function (n) { return T[n].group === 'Charts'; }), LINES = 'multi-line-chart line-chart small-multiples sparklines', COLS = 'clustered-column-chart stacked-column-chart waterfall-chart column-chart switchable-chart text-and-chart';
+  var ALLC = NAMES.filter(function (n) { return T[n].group === 'Charts'; }), LINES = 'line-chart small-multiples switchable-chart';
   /* a third entry lists the containers a group belongs to; it is hidden while none of them is on the stage */
   var DESIGN = [
-    ['Pie and donut', [['sliceGap', 'Slice separator', 'r', 0, 8, .25], ['sliceLift', 'Hover lift', 'r', 0, 24, 1], ['donutThickness', 'Donut thickness', 'r', 10, 90, 1], ['recessOpacity', 'Centre frost', 'r', 0, 1, .01], ['recessDepth', 'Centre depth', 'r', 0, .7, .01]], 'pie-chart donut-chart'],
-    ['Columns', [['clusterGap', 'Gap in a cluster', 'r', 0, 24, 1], ['stackGap', 'Gap in a stack', 'r', 0, 12, .5]], 'clustered-column-chart stacked-column-chart'],
-    ['Bars and pills', [['railOpacity', 'Rail strength', 'r', 0, .4, .01], ['pillOpacity', 'Pill opacity', 'r', 0, 1, .01], ['pillTint', 'Pill tint', 'r', 0, .6, .01], ['pillRadius', 'Pill radius', 'r', 0, 24, 1]], 'bar-chart text-and-chart'],
+    ['Columns', [['clusterGap', 'Gap in a cluster', 'r', 0, 24, 1], ['stackGap', 'Gap in a stack', 'r', 0, 12, .5]], 'clustered-column-chart'],
+    ['Bars and pills', [['railOpacity', 'Rail strength', 'r', 0, .4, .01], ['pillOpacity', 'Pill opacity', 'r', 0, 1, .01], ['pillTint', 'Pill tint', 'r', 0, .6, .01], ['pillRadius', 'Pill radius', 'r', 0, 24, 1]], 'bar-chart switchable-chart'],
     ['Funnel', [['funnelGap', 'Stage gap', 'r', 0, 30, .5], ['funnelCurve', 'Side curve', 'r', 0, 1, .01], ['funnelTaper', 'End taper', 'r', 0, .8, .01]], 'funnel-chart'],
-    ['Waffle tiles', [['waffleSize', 'Tile size', 'r', 12, 44, 1], ['waffleGap', 'Tile gap', 'r', 0, 16, .5], ['waffleRadius', 'Tile radius', 'r', 0, 22, .5]], 'waffle-chart'],
-    ['Spheres and stems', [['nodeSize', 'Sphere size', 'r', 8, 44, 1], ['nodeRing', 'White ring', 'r', 0, 8, .5], ['nodeGlow', 'Sphere glow', 'r', 0, 1, .01], ['stemWidth', 'Line thickness', 'r', .5, 8, .25], ['beforeColor', 'Before colour', 'c']], 'slope-dumbbell-chart lollipop-chart'],
-    ['Bullet graph', [['bulletHeight', 'Track height', 'r', 14, 60, 1], ['bulletBar', 'Bar share of track', 'r', .15, 1, .01], ['targetWidth', 'Target marker', 'r', 1, 10, .5], ['rangeStrength', 'Range strength', 'r', 0, .7, .01]], 'bullet-graph'],
-    ['Sparklines', [['sparkWidth', 'Width', 'r', 50, 260, 2], ['sparkHeight', 'Height', 'r', 16, 90, 1]], 'sparklines'],
+    ['Spheres and stems', [['nodeSize', 'Sphere size', 'r', 8, 44, 1], ['nodeRing', 'White ring', 'r', 0, 8, .5], ['nodeGlow', 'Sphere glow', 'r', 0, 1, .01], ['stemWidth', 'Line thickness', 'r', .5, 8, .25], ['beforeColor', 'Before colour', 'c']], 'lollipop-chart'],
     ['Small multiples', [['multiplesCols', 'Charts per row', 'r', 1, 5, 1], ['multipleHeight', 'Chart height', 'r', 40, 240, 2]], 'small-multiples'],
-    ['Gains and losses', [['gainColor', 'Gain', 'c'], ['lossColor', 'Loss', 'c'], ['totalColor', 'Total', 'c'], ['bridgeOpacity', 'Bridge line', 'r', 0, 1, .01], ['flyLabel', 'Butterfly labels', 'r', 90, 340, 2]], 'waterfall-chart butterfly-chart'],
-    ['Sankey', [['sankeyHeight', 'Height', 'r', 240, 720, 4], ['ribbonOpacity', 'Ribbon opacity', 'r', .05, 1, .01], ['ribbonHover', 'Followed path', 'r', .1, 1, .01], ['ribbonCurve', 'Ribbon curve', 'r', 0, 1, .01], ['flowNodeWidth', 'Block width', 'r', 4, 48, 1], ['flowNodeGap', 'Block gap', 'r', 4, 60, 1], ['flowColor', 'Later stages', 'c']], 'sankey-chart'],
+    ['Gains and losses', [['gainColor', 'Gain', 'c'], ['lossColor', 'Loss', 'c'], ['totalColor', 'Total', 'c'], ['bridgeOpacity', 'Bridge line', 'r', 0, 1, .01], ], 'waterfall-chart'],
     ['Chart glass', [['markOpacity', 'Glass opacity', 'r', .1, 1, .01], ['markShine', 'Specular shine', 'r', 0, 1, .01], ['markEdge', 'Edge highlight', 'r', 0, 1, .01], ['markGlow', 'Coloured shadow', 'r', 0, 1, .01], ['dimOpacity', 'Quiet on hover', 'r', 0, 1, .01]], ALLC.join(' ')],
     ['Lines', [['lineWidth', 'Line width', 'r', 1, 8, .25], ['lineSmooth', 'Smoothing', 'r', 0, 1, .01], ['areaOpacity', 'Area fill', 'r', 0, 1, .01], ['pointSize', 'Point size', 'r', 4, 20, .5]], LINES],
     ['Container glass', [['shell', 'Container', 's', ['liquid', 'standard']], ['theme', 'Theme', 's', ['light', 'dark']], ['shellOpacity', 'Fill opacity', 'r', 0, 1, .01], ['shellBlur', 'Blur', 'r', 0, 60, .5], ['shellSaturate', 'Saturation', 'r', .5, 3, .05], ['shellBrightness', 'Brightness', 'r', .6, 1.4, .01], ['shellRefraction', 'Refraction', 'r', 1, 10, .5], ['shellBevel', 'Rim bevel', 'r', 1, 4, .1], ['shellRadius', 'Corner radius', 'r', 0, 60, 1], ['shellPadding', 'Padding', 'r', 8, 90, 1], ['shellWidth', 'Max width', 'r', 320, 1600, 4], ['shellTint', 'Tint', 'c'], ['shellTintOpacity', 'Tint strength', 'r', 0, 1, .01], ['shellShadow', 'Shadow', 'r', 0, .5, .01]]],
@@ -194,7 +187,7 @@ details.g>div{padding-bottom:10px}details.g[hidden]{display:none}
     ['Chart basics', [['chartHeight', 'Height', 'r', 120, 560, 2], ['barSize', 'Bar thickness', 'r', 6, 60, 1], ['barRadius', 'Bar radius', 'r', 0, 20, 1], ['barCaps', 'Bar ends', 's', ['round', 'flat']], ['gridStyle', 'Grid lines', 's', ['dashed', 'solid']], ['gridOpacity', 'Grid strength', 'r', 0, .5, .01], ['legendPos', 'Legend place', 's', ['bottom', 'top']], ['outlineOpacity', 'Button outline', 'r', 0, 1, .01], ['valueLabels', 'Value labels', 'b'], ['legend', 'Legend', 'b'], ['tableToggle', 'Table switch', 'b'], ['tableRow', 'Table row space', 'r', 4, 28, 1], ['tableButtonFill', 'Button glass fill', 'r', 0, 1, .01], ['tableButtonLift', 'Button hover rise', 'r', 0, 10, .5], ['tableButtonGrow', 'Button hover expansion', 'r', 1, 1.25, .01]]],
     ['Liquid controls', [['controls', 'Style', 's', ['liquid', 'flat']], ['glassIntensity', 'Refraction', 'r', 1, 10, .5], ['glassThickness', 'Rim bevel', 'r', 1, 4, .1], ['controlOpacity', 'Fill opacity', 'r', 0, 1, .01], ['controlBlur', 'Blur', 'r', 0, 30, .5], ['controlText', 'Text size', 'r', 12, 22, .5], ['controlShadow', 'Shadow', 'r', 0, 2, .05], ['segmentHeight', 'Segment height', 'r', 28, 64, 1], ['tabHeight', 'Tab bar height', 'r', 36, 72, 1], ['buttonVariant', 'Button style', 's', ['filled', 'glass', 'clear', 'tinted', 'tinted-filled']], ['buttonSize', 'Button size', 's', ['sm', 'md', 'lg']], ['blockHeight', 'Block slider', 'r', 40, 120, 1], ['menuWidth', 'Menu width', 'r', 160, 420, 2], ['sheetOpacity', 'Sheet opacity', 'r', 0, 1, .01], ['sheetBlur', 'Sheet blur', 'r', 0, 60, 1], ['trackSize', 'Slider track', 'r', 2, 24, 1], ['thumbSize', 'Thumb (flat only)', 'r', 14, 44, 1], ['glassQuality', 'Quality', 's', ['auto', 'high', 'low']]]],
     ['Motion', [['reveal', 'Reveal on scroll', 'b'], ['revealShift', 'Rise distance', 'r', 0, 60, 1], ['revealTime', 'Reveal time (s)', 'r', .1, 2, .05], ['stagger', 'Stagger (ms)', 'r', 0, 300, 5], ['countUp', 'Count up figures', 'b'], ['countTime', 'Count time (s)', 'r', .2, 4, .1], ['openTime', 'Open time (s)', 'r', .1, 1.5, .05], ['hoverLift', 'Hover lift', 'r', 0, 12, .5]]]
-  ], GLASS = [
+  ].map(function (g) { g[1] = g[1].filter(function (c) { return c[0] in DEF.design; }); return g; }).filter(function (g) { return g[1].length; }), GLASS = [
     ['Size', [['minHeight', 'Min height', 'r', 0, 800, 2], ['maxWidth', 'Max width', 'r', 320, 1600, 10], ['padding', 'Padding', 'r', 0, 90, 1]]],
     ['Shape', [['container', 'Component', 's', ['shape', 'block']], ['shape', 'Shape', 's', ['squircle', 'superellipse', 'rect', 'pill']], ['radius', 'Corner radius', 'r', 0, 80, 1], ['exponent', 'Exponent', 'r', 2, 12, .1]]],
     ['Material', [['tintColor', 'Tint', 'c'], ['opacity', 'Opacity', 'r', 0, 1, .01], ['refraction', 'Refraction', 'r', -1, 2, .01], ['blur', 'Blur', 'r', 0, 24, .5], ['reflection', 'Reflection', 'r', 0, 1, .01], ['glowIntensity', 'Glow', 'r', 0, 1, .01], ['glowColor', 'Glow colour', 'c']]],
@@ -250,7 +243,7 @@ details.g>div{padding-bottom:10px}details.g[hidden]{display:none}
         I.row.classList.toggle('ch', x in base); I.row.firstChild.title = x in base ? 'Changed. Click to undo.' : '';
       });
     });
-    var onStage = Object.keys(live); qa('details.g[data-f]').forEach(function (d) { var f = d.dataset.f.split(' '); d.hidden = !onStage.some(function (t) { return f.indexOf(t) >= 0 || (t === 'split' && f.indexOf('line-chart') >= 0); }); });
+    var onStage = Object.keys(live); qa('details.g[data-f]').forEach(function (d) { var f = d.dataset.f.split(' '); d.hidden = !onStage.some(function (t) { return f.indexOf(t) >= 0 ; }); });
     qa('details.g').forEach(function (d) { var n = d.querySelectorAll('.ch').length; d.querySelector('small').textContent = n ? n + ' changed' : ''; });
     $('cur').textContent = T[S.type].label.toLowerCase();
     qa('[data-s]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.s === S.scope)); });
@@ -307,40 +300,21 @@ details.g>div{padding-bottom:10px}details.g[hidden]{display:none}
   var r = function (x, y, w, h, o, c) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="1.5" fill="' + (c || '#141414') + '" opacity="' + (o || .3) + '"/>'; }, O = '#FA4616', ln = function (d, w) { return '<path d="' + d + '" fill="none" stroke="#FA4616" stroke-width="' + (w || 1.6) + '"/>'; };
   var hd = r(6, 5, 18, 3, .7), B = '#2B6CB0', dot = function (x, y, q) { return '<circle cx="' + x + '" cy="' + y + '" r="' + q + '" fill="#FA4616"/>'; };
   var SK = {
-    'hero-statement': r(6, 5, 24, 5, .75) + r(6, 13, 30, 2) + r(6, 17, 26, 2) + r(6, 24, 9, 4, 1, O) + r(19, 24, 7, 4, 1, O) + r(31, 24, 7, 4, 1, O),
-    'split-thesis': r(6, 11, 14, 4, .75) + r(6, 18, 11, 2) + r(23, 8, 1.4, 16, 1, O) + r(28, 10, 13, 2) + r(28, 15, 13, 2) + r(28, 20, 9, 2),
-    'text-columns': hd + [6, 19, 32].map(function (x) { return r(x, 13, 7, 2.4, .65) + r(x, 18, 9, 1.8) + r(x, 22, 8, 1.8); }).join(''),
-    'numbered-steps': hd + [12, 18, 24].map(function (y) { return r(6, y, 3, 3, 1, O) + r(13, y + .4, 26, 2); }).join(''),
-    'before-after': [8, 15, 22].map(function (y) { return r(6, y, 13, 2.4) + ln('M22 ' + (y + 1.2) + 'h5') + r(30, y, 11, 2.4, .7); }).join(''),
-    'callout': r(6, 7, 9, 2, 1, O) + r(6, 12, 34, 4, .7) + r(6, 19, 26, 4, .7), 'question-prompt': r(6, 12, 20, 2.4, .6) + r(6, 17, 15, 2.4, .6) + r(30, 11, 11, 9, 1, O),
-    'stat-row': [6, 19, 32].map(function (x) { return r(x, 10, 9, 6, 1, O) + r(x, 19, 8, 2); }).join(''), 'value-flow': [5, 19, 33].map(function (x, i) { return r(x, 11, 8, 9, i === 2 ? 1 : .3, i === 2 ? O : 0); }).join('') + ln('M14 15.5h4M28 15.5h4'),
     'bar-chart': [[7, 24], [14, 17], [21, 9]].map(function (q) { return r(6, q[0], q[1], 4.5, 1, O) + r(34, q[0], 7, 4.5, .25); }).join(''),
-    'pie-chart': '<circle cx="23" cy="16" r="11" fill="#2B6CB0"/><path d="M23 16V5a11 11 0 1 1-10.5 14.3Z" fill="#FA4616" stroke="#fff"/>', 'clustered-column-chart': [8, 21, 34].map(function (x, i) { return r(x, 17 - i * 2, 4, 10 + i * 2, 1, B) + r(x + 5, 10 - i * 2, 4, 17 + i * 2, 1, O); }).join(''),
-    'multi-line-chart': ln('M6 24L16 17L27 11L40 7', 2) + '<path d="M6 27L16 24L27 17L40 14" fill="none" stroke="#2B6CB0" stroke-width="2"/><path d="M6 21L16 21L27 22L40 20" fill="none" stroke="#8A5CC2" stroke-width="2"/>', 'stacked-column-chart': [8, 18, 28, 37].map(function (x, i) { return r(x, 20 - i * 2, 5, 7 + i * 2, 1, O) + r(x, 13 - i * 3, 5, 6 + i, 1, B); }).join(''),
-    'funnel-chart': '<path d="M5 5L14 8V24L5 27ZM16 9L25 11V21L16 23ZM27 12L41 14V18L27 20Z" fill="#FA4616"/>', 'waffle-chart': [0, 1, 2, 3, 4, 5].map(function (y) { return [0, 1, 2, 3, 4, 5, 6].map(function (x) { return r(9 + x * 4.2, 4 + y * 4.2, 3.2, 3.2, y * 7 + x < 17 ? 1 : .2, y * 7 + x < 17 ? O : 0); }).join(''); }).join(''),
-    'slope-dumbbell-chart': ln('M11 24L35 8M11 17L35 13M11 10L35 20', 1.2) + [[11, 24], [11, 17], [11, 10], [35, 8], [35, 13], [35, 20]].map(function (p) { return dot(p[0], p[1], 2.4); }).join(''), 'lollipop-chart': [9, 17, 25, 33, 40].map(function (x, i) { var y = [16, 8, 19, 11, 6][i]; return ln('M' + x + ' 28V' + y, 1.2) + dot(x, y, 2.8); }).join(''),
-    'bullet-graph': [6, 14, 22].map(function (y, i) { return r(6, y, 34, 5, .15) + r(6, y, 20, 5, .18) + r(6, y + 1.6, 26 - i * 6, 1.9, 1, O) + r(33 - i * 3, y - 1, 1.6, 7, .9); }).join(''), 'sparklines': [6, 15, 24].map(function (y) { return r(6, y, 10, 2.4, .5) + ln('M20 ' + (y + 4) + 'l5-3l4 1l6-5', 1.4) + r(37, y, 5, 2.4, .5); }).join(''),
+    'clustered-column-chart': [8, 21, 34].map(function (x, i) { return r(x, 17 - i * 2, 4, 10 + i * 2, 1, B) + r(x + 5, 10 - i * 2, 4, 17 + i * 2, 1, O); }).join(''),
+    'funnel-chart': '<path d="M5 5L14 8V24L5 27ZM16 9L25 11V21L16 23ZM27 12L41 14V18L27 20Z" fill="#FA4616"/>', 'lollipop-chart': [9, 17, 25, 33, 40].map(function (x, i) { var y = [16, 8, 19, 11, 6][i]; return ln('M' + x + ' 28V' + y, 1.2) + dot(x, y, 2.8); }).join(''),
     'small-multiples': [4, 13, 22].map(function (y) { return [5, 18, 31].map(function (x) { return r(x, y, 10, 7, .1) + ln('M' + x + ' ' + (y + 6) + 'l4-2l6-3', 1.2); }).join(''); }).join(''), 'waterfall-chart': r(5, 6, 5, 21, .5) + r(12, 6, 5, 6, 1, B) + r(19, 12, 5, 5, 1, B) + r(26, 17, 5, 5, 1, B) + r(33, 19, 5, 3, 1, O) + r(39.5, 19, 4, 8, .5),
-    'butterfly-chart': [5, 11, 17, 23].map(function (y, i) { var a = [15, 11, 8, 5][i], b = [8, 10, 14, 6][i]; return r(22.5 - a, y, a, 4, 1, O) + r(23.5, y, b, 4, 1, B); }).join(''), 'sankey-chart': '<path d="M8 5C22 5 22 7 38 7V17C22 17 22 14 8 14Z" fill="#FA4616" opacity=".55"/><path d="M8 17C22 17 22 20 38 20V27C22 27 22 26 8 26Z" fill="#2B6CB0" opacity=".55"/>' + r(5, 5, 3, 9, 1, O) + r(5, 17, 3, 9, 1, B) + r(38, 7, 3, 10, .5) + r(38, 20, 3, 7, .5), 'column-chart': [6, 11, 15, 18, 21].map(function (h, i) { return r(7 + i * 7, 27 - h, 4.5, h, 1, O); }).join(''),
-    'line-chart': ln('M6 25L16 19L26 15L40 6', 2) + '<path d="M6 19h34" stroke="#141414" opacity=".5" stroke-dasharray="3 2"/>', 'donut-chart': '<circle cx="16" cy="16" r="8.5" fill="none" stroke="#2B6CB0" stroke-width="4"/>' + ln('M16 7.5a8.5 8.5 0 1 1-5 15.4', 4) + r(31, 11, 9, 2.4) + r(31, 18, 9, 2.4),
-    'funding-bar': r(6, 13, 12, 8, 1, O) + r(19, 13, 21, 8, 1, '#2B6CB0') + '<path d="M17 8v17" stroke="#141414" stroke-dasharray="2 1.5"/>',
-    'process-flow': [4, 15, 26, 37].map(function (x) { return r(x, 11, 6, 9, .35); }).join('') + ln('M11 15.5h3M22 15.5h3M33 15.5h3'), 'hub-map': r(15, 5, 16, 6, 1, O) + ln('M23 11C23 17 9 15 9 20M23 11v9M23 11C23 17 37 15 37 20', 1.2) + [5, 19, 33].map(function (x) { return r(x, 21, 8, 5, .4); }).join(''),
-    'plan-timeline': r(6, 7, 10, 4, 1, O) + r(14, 14, 13, 4, .5, O) + r(25, 21, 15, 4, .5, O), 'comparison-table': [7, 13, 19, 25].map(function (y, i) { return r(6, y, 8, 2, .5) + r(18, y, 9, 2) + r(31, y, 10, 2, i ? 1 : .5, i ? O : 0); }).join(''),
-    'accordion': r(6, 6, 34, 9, .25, O) + r(6, 18, 34, 3) + r(6, 24, 34, 3), 'expanding-cards': r(5, 7, 7, 18) + r(14, 7, 18, 18, .8, O) + r(34, 7, 7, 18),
-    'tabs': r(6, 6, 9, 4, 1, O) + r(17, 6, 9, 4) + r(28, 6, 9, 4) + r(6, 15, 24, 3, .6) + r(6, 21, 32, 2), 'phase-pipeline': ln('M9 9h28') + [9, 23, 37].map(function (x, i) { return '<circle cx="' + x + '" cy="9" r="3.4" fill="' + (i ? '#fff' : O) + '" stroke="#FA4616"/>'; }).join('') + r(6, 18, 14, 3, .6) + r(25, 17, 15, 2) + r(25, 22, 15, 2),
-    'roi-calculator': [8, 15, 22].map(function (y, i) { return r(6, y, 16, 2) + '<circle cx="' + (10 + i * 4) + '" cy="' + (y + 1) + '" r="2.4" fill="#FA4616"/>'; }).join('') + r(27, 8, 13, 6, 1, O) + r(27, 19, 13, 5), 'scenario-toggle': r(27, 5, 13, 6, 1, O) + '<circle cx="36.5" cy="8" r="2.2" fill="#fff"/>' + [6, 18, 30].map(function (x) { return r(x, 16, 9, 2) + r(x, 20, 9, 2) + r(x, 24, 9, 2); }).join(''),
+    'column-chart': [6, 11, 15, 18, 21].map(function (h, i) { return r(7 + i * 7, 27 - h, 4.5, h, 1, O); }).join(''),
+    'line-chart': ln('M6 25L16 19L26 15L40 6', 2) + '<path d="M6 19h34" stroke="#141414" opacity=".5" stroke-dasharray="3 2"/>', 'funding-bar': r(6, 13, 12, 8, 1, O) + r(19, 13, 21, 8, 1, '#2B6CB0') + '<path d="M17 8v17" stroke="#141414" stroke-dasharray="2 1.5"/>',
     'switchable-chart': r(6, 4, 22, 6, .2) + r(7, 5, 9, 4, 1, O) + [6, 9, 12, 15].map(function (x, i) { return r(9 + i * 8, 28 - x, 5, x, 1, O); }).join(''),
-    'cost-of-waiting': r(6, 6, 18, 6, 1, O) + r(6, 17, 34, 9, .2) + r(6, 17, 15, 9, 1, O), 'scope-builder': [6, 14, 22].map(function (y, i) { return r(6, y + 1, 18, 2.4) + '<rect x="30" y="' + y + '" width="10" height="5" rx="2.5" fill="' + (i < 2 ? O : '#aaa') + '"/><circle cx="' + (i < 2 ? 37.5 : 32.5) + '" cy="' + (y + 2.5) + '" r="1.8" fill="#fff"/>'; }).join(''),
-    'record-picker': r(6, 6, 14, 3, .7) + '<rect x="24" y="4" width="17" height="24" rx="4" fill="#fff" stroke="#FA4616"/>' + [9, 14, 19, 24].map(function (y) { return r(28, y - 1, 9, 1.8); }).join(''), 'answer-finder': '<rect x="6" y="4" width="34" height="7" rx="3.5" fill="#fff" stroke="#FA4616"/>' + [15, 20, 25].map(function (y) { return r(6, y, 12, 2, .6) + r(22, y, 18, 2); }).join(''),
-    'detail-sheet': r(6, 5, 20, 2.4, .5) + r(6, 10, 26, 2) + '<rect x="8" y="14" width="30" height="16" rx="4" fill="#fff" stroke="#FA4616"/>' + r(19, 17, 8, 1.4) + r(12, 21, 20, 2, .6) + r(12, 25, 15, 2), 'tab-bar-deck': r(6, 5, 12, 5, 1, O) + r(6, 13, 26, 2) + '<rect x="9" y="20" width="28" height="8" rx="4" fill="#141414" opacity=".15"/><rect x="10" y="21" width="9" height="6" rx="3" fill="#FA4616"/>',
-    'glass-tiles': [5, 18, 31].map(function (x) { return '<rect x="' + x + '" y="7" width="11" height="18" rx="3" fill="#fff" stroke="#FA4616"/>' + r(x + 2.5, 11, 6, 3, 1, O) + r(x + 2.5, 17, 6, 1.6); }).join(''), 'decision-prompt': r(6, 5, 22, 3, .7) + [6, 18, 30].map(function (x, i) { return '<rect x="' + x + '" y="12" width="10" height="6" rx="3" fill="' + (i ? '#fff' : O) + '" stroke="#FA4616"/>'; }).join('') + r(6, 23, 28, 2),
-    'split': r(5, 7, 16, 18, .25) + r(24, 7, 17, 18, .8, O), 'text-and-chart': r(6, 8, 13, 3, .7) + r(6, 14, 13, 2) + r(6, 19, 11, 2) + r(24, 8, 16, 4, 1, O) + r(24, 15, 11, 4, 1, O) + r(24, 22, 6, 4, 1, O)
+    
   };
   var groups = {}, SEGS = {}; NAMES.forEach(function (n) { var t = T[n], k = t.group + '/' + t.set; (groups[k] = groups[k] || []).push(n); (SEGS[t.group] = SEGS[t.group] || []).push(n); });
   function keyOf(n) { return T[n].group + '/' + T[n].set; }
   Object.keys(SEGS).forEach(function (g) {
     var b = document.createElement('button'); b.type = 'button'; b.dataset.g = g; b.textContent = g; b.title = SEGS[g].length + ' containers'; b.onclick = function () { choose(SEGS[g][0], true); $('list').scrollTop = 0; }; $('segs').append(b);
   });
+  $('segs').hidden = Object.keys(SEGS).length < 2;
   Object.keys(groups).forEach(function (g) {
     var w = document.createElement('div'); w.dataset.seg = g.split('/')[0]; $('list').append(w);
     var h = document.createElement('h2'); h.textContent = g.split('/')[1]; w.append(h);
