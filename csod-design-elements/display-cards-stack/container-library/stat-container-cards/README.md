@@ -41,15 +41,15 @@ Some choices sit close together:
 - `manifest.json`, `schemas.js`: generated from the schemas. Run `node build.mjs` after editing one.
 - `index.html`: all ten cards on one page.
 
-The charts are drawn by `../container-library/`, which must sit beside this folder.
+The charts are drawn by the `container-library` folder this one sits in.
 
 ```html
 <link rel="stylesheet" href="container-library/liquid-controls.css">
 <link rel="stylesheet" href="container-library/container-library.css">
 <script src="container-library/liquid-controls.js"></script>
 <script src="container-library/container-library.js"></script>
-<script src="stat-container-cards/schemas.js"></script>
-<script src="stat-container-cards/stat-container-cards.js"></script>
-<script src="stat-container-cards/funnel-card/funnel-card.js"></script>
+<script src="container-library/stat-container-cards/schemas.js"></script>
+<script src="container-library/stat-container-cards/stat-container-cards.js"></script>
+<script src="container-library/stat-container-cards/funnel-card/funnel-card.js"></script>
 <script>csod.statCards.mount(el, 'funnel-card', { title: '...', stages: [{ stage_name: 'Onboarding', count: 380 }, ...] });</script>
 ```

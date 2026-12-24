@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,">
 <title>Stat container cards</title>
-<link rel="stylesheet" href="../container-library/liquid-controls.css">
-<link rel="stylesheet" href="../container-library/container-library.css">
+<link rel="stylesheet" href="../liquid-controls.css">
+<link rel="stylesheet" href="../container-library.css">
 <style>
 #bg{position:fixed;inset:0;z-index:-1;background:#e9ecf4}
-[data-look=dark] #bg{background:url(../container-library/vendor/liquid-glass/wallpapers/indigo.svg) center/cover}
+[data-look=dark] #bg{background:url(../vendor/liquid-glass/wallpapers/indigo.svg) center/cover}
 [data-look=light] #bg{background:linear-gradient(118deg,transparent 46%,rgb(255 255 255/.75) 46.3% 47%,transparent 47.3%),linear-gradient(118deg,transparent 63%,rgb(255 255 255/.5) 63.2% 66%,transparent 66.3%),radial-gradient(48% 62% at 8% 14%,#9cc3ff,transparent),radial-gradient(46% 60% at 94% 10%,#ffc9ad,transparent),radial-gradient(56% 62% at 84% 92%,#bdb0ff,transparent),radial-gradient(50% 56% at 12% 96%,#a5e6e3,transparent),#dfe6f5}
 body{margin:0;color:#111318;font:16px/1.5 "Inter Library",-apple-system,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 body>header .sp{flex:1}
@@ -23,8 +23,8 @@ section{scroll-margin-top:84px}.about{max-width:1148px;box-sizing:border-box;mar
 <header><b>Stat container cards</b><span class="sp"></span><select id="go" aria-label="Go to a card"></select><select id="look" aria-label="Glass and background"><option value="dark">Dark liquid glass</option><option value="light">Light liquid glass</option><option value="clean">Clean white</option></select></header>
 <div id="bg" aria-hidden="true"></div>
 <main id="all"></main>
-<script src="../container-library/liquid-controls.js"></script>
-<script src="../container-library/container-library.js"></script>
+<script src="../liquid-controls.js"></script>
+<script src="../container-library.js"></script>
 <script src="schemas.js"></script>
 <script src="stat-container-cards.js"></script>
 <script src="clustered-column-chart-card/clustered-column-chart-card.js"></script>
