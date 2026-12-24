@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "line-chart-card/schema.json",
+  "title": "Line chart card",
+  "description": "Follows one to four measures over time, with an optional reference line to show the moment a target or cost is passed. In a proposal it suits cumulative savings crossing the year-one cost, completion rising after launch, or several businesses converging on one standard.",
+  "use_when": "Tracking continuous trends, trajectories, or rates of change across ordered time intervals (1-4 series).",
+  "avoid_when": "Unordered categories or more than 4-5 overlapping series.",
+  "data_constraints": [
+    "1 to 4 series and 3 to 36 ordered, evenly spaced periods.",
+    "Every series has exactly one value per time label.",
+    "All series share one unit. Values are zero or more.",
+    "reference_line, if used, is in the same unit as the series."
+  ],
+  "required_fields": [
+    "time_labels[]",
+    "series[]"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "time_labels",
+    "series"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Card heading. State the finding, not the chart type."
+    },
+    "subtitle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 110,
+      "description": "One line on what is measured, for whom and over what period."
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "description": "Source or assumption, shown under the chart. Say so if the figures are illustrative."
+    },
+    "time_labels": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 36,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 10,
+        "description": "Period label."
+      },
+      "description": "Periods, oldest first."
+    },
+    "series": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "values"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 28,
+            "description": "Series name, shown in the legend."
+          },
+          "values": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "number"
+            },
+            "description": "One number per label, in the same order."
+          }
+        }
+      },
+      "description": "The measures to follow."
+    },
+    "reference_line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "value"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24,
+          "description": "What the line means."
+        },
+        "value": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Where the line sits."
+        }
+      }
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "number",
+        "percent",
+        "money",
+        "hours"
+      ],
+      "description": "How figures are written: 1,300, 44%, $460,000 or 64 hrs. Percent values are whole numbers, so 44 means 44%. Default: number."
+    }
+  },
+  "examples": [
+    {
+      "title": "Paid back in month 4",
+      "subtitle": "Cumulative savings against year-one cost",
+      "unit": "money",
+      "time_labels": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9",
+        "M10",
+        "M11",
+        "M12"
+      ],
+      "series": [
+        {
+          "name": "Cumulative savings",
+          "values": [
+            38333,
+            76667,
+            115000,
+            153333,
+            191667,
+            230000,
+            268333,
+            306667,
+            345000,
+            383333,
+            421667,
+            460000
+          ]
+        }
+      ],
+      "reference_line": {
+        "label": "Year-one cost",
+        "value": 132500
+      },
+      "note": "Assumes savings arrive evenly through the year. Illustrative planning model."
+    }
+  ]
+}

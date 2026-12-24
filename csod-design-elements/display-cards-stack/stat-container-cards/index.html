@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Stat container cards</title>
+<link rel="stylesheet" href="../container-library/liquid-controls.css">
+<link rel="stylesheet" href="../container-library/container-library.css">
+<style>
+#bg{position:fixed;inset:0;z-index:-1;background:#e9ecf4}
+[data-look=dark] #bg{background:url(../container-library/vendor/liquid-glass/wallpapers/indigo.svg) center/cover}
+[data-look=light] #bg{background:linear-gradient(118deg,transparent 46%,rgb(255 255 255/.75) 46.3% 47%,transparent 47.3%),linear-gradient(118deg,transparent 63%,rgb(255 255 255/.5) 63.2% 66%,transparent 66.3%),radial-gradient(48% 62% at 8% 14%,#9cc3ff,transparent),radial-gradient(46% 60% at 94% 10%,#ffc9ad,transparent),radial-gradient(56% 62% at 84% 92%,#bdb0ff,transparent),radial-gradient(50% 56% at 12% 96%,#a5e6e3,transparent),#dfe6f5}
+body{margin:0;color:#111318;font:16px/1.5 "Inter Library",-apple-system,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body>header .sp{flex:1}
+body>header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:16px;padding:12px max(2.4vw,18px);background:#fff;border-bottom:1px solid rgb(17 19 24/.1)}
+body>header b{font-weight:600;white-space:nowrap}select{min-width:0;max-width:44vw;font:inherit;font-size:14px;padding:7px 10px;border-radius:9px;border:1px solid rgb(17 19 24/.2);background:#fff;color:inherit}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:64px;padding:40px max(2.4vw,18px) 80px}
+section{scroll-margin-top:84px}.about{max-width:1148px;box-sizing:border-box;margin:0 auto 14px;padding:14px 20px;border-radius:18px;background:rgb(255 255 255/.82)}.about h2{margin:0 0 4px;font-size:20px;font-weight:600;letter-spacing:-.01em}.about p{margin:0;max-width:78ch;color:#4b5563;font-size:15px}.about b{font-weight:600;color:#111318}
+</style>
+</head>
+<body>
+<header><b>Stat container cards</b><span class="sp"></span><select id="go" aria-label="Go to a card"></select><select id="look" aria-label="Glass and background"><option value="dark">Dark liquid glass</option><option value="light">Light liquid glass</option><option value="clean">Clean white</option></select></header>
+<div id="bg" aria-hidden="true"></div>
+<main id="all"></main>
+<script src="../container-library/liquid-controls.js"></script>
+<script src="../container-library/container-library.js"></script>
+<script src="schemas.js"></script>
+<script src="stat-container-cards.js"></script>
+<script src="clustered-column-chart-card/clustered-column-chart-card.js"></script>
+<script src="horizontal-bar-chart-card/horizontal-bar-chart-card.js"></script>
+<script src="funnel-card/funnel-card.js"></script>
+<script src="lollipop-card/lollipop-card.js"></script>
+<script src="small-multiples-card/small-multiples-card.js"></script>
+<script src="waterfall-chart-card/waterfall-chart-card.js"></script>
+<script src="column-chart-card/column-chart-card.js"></script>
+<script src="line-chart-card/line-chart-card.js"></script>
+<script src="funding-bar-card/funding-bar-card.js"></script>
+<script src="switchable-chart-card/switchable-chart-card.js"></script>
+<script>
+var cards = [];
+['clustered-column-chart-card', 'horizontal-bar-chart-card', 'funnel-card', 'lollipop-card', 'small-multiples-card', 'waterfall-chart-card', 'column-chart-card', 'line-chart-card', 'funding-bar-card', 'switchable-chart-card'].forEach(function (n) {
+  var s = csod.statCards.schemas[n], q = document.createElement('section'), a = document.createElement('div'), h = document.createElement('h2'), c = document.createElement('div');
+  q.id = n; a.className = 'about'; h.textContent = s.title; a.append(h);
+  [['Use when: ', s.use_when], ['Avoid when: ', s.avoid_when]].forEach(function (r) { var p = document.createElement('p'), b = document.createElement('b'); b.textContent = r[0]; p.append(b, r[1]); a.append(p); });
+  q.append(a, c); document.getElementById('all').append(q); cards.push(csod.statCards.mount(c, n, s.examples[0]));
+  document.getElementById('go').append(new Option(s.title, n));
+});
+function look() { var v = document.getElementById('look').value; document.body.dataset.look = v; cards.forEach(function (c) { c.setLook(v); }); }
+document.getElementById('look').onchange = look; look();
+document.getElementById('go').onchange = function (e) { document.getElementById(e.target.value).scrollIntoView({ behavior: 'smooth' }); };
+</script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lollipop-card/schema.json",
+  "title": "Lollipop card",
+  "description": "Compares many items with fine stems and small markers, so a crowded comparison stays readable. An optional benchmark line shows which items sit above or below a target. In a proposal it suits open licence gaps by site, completion by depot, or scores across a long list of teams.",
+  "use_when": "Comparing many categories (8-15+) or tightly clustered values where thin stems reduce visual clutter.",
+  "avoid_when": "Only 2-3 summary values where bolder visual weight is preferred.",
+  "data_constraints": [
+    "4 to 20 items. It works best with 8 to 15.",
+    "Labels are 12 characters or fewer.",
+    "Values are zero or more and share one unit.",
+    "benchmark_line, if used, is in the same unit as the values."
+  ],
+  "required_fields": [
+    "items[{label, value}]",
+    "benchmark_line (optional)"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "items"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Card heading. State the finding, not the chart type."
+    },
+    "subtitle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 110,
+      "description": "One line on what is measured, for whom and over what period."
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "description": "Source or assumption, shown under the chart. Say so if the figures are illustrative."
+    },
+    "items": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "value"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 12,
+            "description": "Category name."
+          },
+          "value": {
+            "type": "number",
+            "minimum": 0,
+            "description": "The figure for this category."
+          }
+        }
+      },
+      "description": "The items to compare, in display order."
+    },
+    "benchmark_line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "value"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24,
+          "description": "What the line means."
+        },
+        "value": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Where the line sits."
+        }
+      }
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "number",
+        "percent",
+        "money",
+        "hours"
+      ],
+      "description": "How figures are written: 1,300, 44%, $460,000 or 64 hrs. Percent values are whole numbers, so 44 means 44%. Default: number."
+    }
+  },
+  "examples": [
+    {
+      "title": "Open licence gaps by site",
+      "subtitle": "Licences missing, expired or unverified",
+      "items": [
+        {
+          "label": "VIC 01",
+          "value": 12
+        },
+        {
+          "label": "VIC 02",
+          "value": 31
+        },
+        {
+          "label": "VIC 03",
+          "value": 9
+        },
+        {
+          "label": "VIC 04",
+          "value": 38
+        },
+        {
+          "label": "VIC 05",
+          "value": 27
+        },
+        {
+          "label": "SEQ 01",
+          "value": 35
+        },
+        {
+          "label": "SEQ 02",
+          "value": 7
+        },
+        {
+          "label": "SEQ 03",
+          "value": 29
+        },
+        {
+          "label": "SEQ 04",
+          "value": 11
+        }
+      ],
+      "benchmark_line": {
+        "label": "Target",
+        "value": 22
+      },
+      "note": "Illustrative figures."
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "clustered-column-chart-card/schema.json",
+  "title": "Clustered column chart card",
+  "description": "Puts two or three related measures side by side in every category, so the gap between them is the message. In a proposal it suits current state against future state, one business against another, or this year against last year, for up to six short categories such as licences, renewals, induction and leaders.",
+  "use_when": "Comparing 2-3 related numeric series side-by-side across the same discrete categories.",
+  "avoid_when": "More than 6 categories or long text labels.",
+  "data_constraints": [
+    "2 to 3 series and 2 to 6 categories.",
+    "Every series has exactly one value per category, in the same order.",
+    "Category labels are 14 characters or fewer.",
+    "All series share one unit. Values are zero or more."
+  ],
+  "required_fields": [
+    "categories[]",
+    "series[]"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "categories",
+    "series"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Card heading. State the finding, not the chart type."
+    },
+    "subtitle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 110,
+      "description": "One line on what is measured, for whom and over what period."
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "description": "Source or assumption, shown under the chart. Say so if the figures are illustrative."
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 6,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 14,
+        "description": "Short category label."
+      },
+      "description": "The groups along the axis."
+    },
+    "series": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "values"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 28,
+            "description": "Series name, shown in the legend."
+          },
+          "values": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "number"
+            },
+            "description": "One number per label, in the same order."
+          }
+        }
+      },
+      "description": "The measures compared inside each category."
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "number",
+        "percent",
+        "money",
+        "hours"
+      ],
+      "description": "How figures are written: 1,300, 44%, $460,000 or 64 hrs. Percent values are whole numbers, so 44 means 44%. Default: number."
+    }
+  },
+  "examples": [
+    {
+      "title": "Current state against future state",
+      "subtitle": "Share of staff or records on track",
+      "unit": "percent",
+      "categories": [
+        "Licences",
+        "Renewals",
+        "Induction",
+        "Leaders"
+      ],
+      "series": [
+        {
+          "name": "Current state",
+          "values": [
+            44,
+            62,
+            48,
+            20
+          ]
+        },
+        {
+          "name": "Future state",
+          "values": [
+            100,
+            95,
+            85,
+            80
+          ]
+        }
+      ],
+      "note": "Illustrative targets."
+    }
+  ]
+}
