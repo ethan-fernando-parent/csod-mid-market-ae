@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "column-chart-card/schema.json",
+  "title": "Column chart card",
+  "description": "Shows one measure across a few periods or short categories, with the figure on top of every column. In a proposal it suits new hires to onboard by quarter, people trained by month, or spend by year. It is the plainest card in the set and the right default for one short series.",
+  "use_when": "Showing a single numeric series across discrete time periods or short categorical labels (3-7 bars).",
+  "avoid_when": "Long labels or multi-series side-by-side comparisons.",
+  "data_constraints": [
+    "One series of 3 to 7 columns.",
+    "labels and values have the same length and order.",
+    "Labels are 12 characters or fewer.",
+    "Values are zero or more and share one unit."
+  ],
+  "required_fields": [
+    "labels[]",
+    "values[]"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "labels",
+    "values"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Card heading. State the finding, not the chart type."
+    },
+    "subtitle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 110,
+      "description": "One line on what is measured, for whom and over what period."
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "description": "Source or assumption, shown under the chart. Say so if the figures are illustrative."
+    },
+    "labels": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 7,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 12,
+        "description": "Short label."
+      },
+      "description": "Periods or categories, in display order."
+    },
+    "values": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 7,
+      "items": {
+        "type": "number",
+        "minimum": 0
+      },
+      "description": "One value per label."
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "number",
+        "percent",
+        "money",
+        "hours"
+      ],
+      "description": "How figures are written: 1,300, 44%, $460,000 or 64 hrs. Percent values are whole numbers, so 44 means 44%. Default: number."
+    }
+  },
+  "examples": [
+    {
+      "title": "New hires to onboard",
+      "subtitle": "Cumulative across 12 months at 38% turnover",
+      "labels": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+      ],
+      "values": [
+        95,
+        190,
+        285,
+        380
+      ],
+      "note": "Assumes starters arrive evenly through the year."
+    }
+  ]
+}

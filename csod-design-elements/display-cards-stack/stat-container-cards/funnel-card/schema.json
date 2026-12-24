@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "funnel-card/schema.json",
+  "title": "Funnel card",
+  "description": "Follows one group through ordered stages and shows the percentage lost between each. In a proposal it suits new starters from onboarding to their first anniversary, enrolment through to certification, or applicants through to hires, where the drop-off is the problem being solved.",
+  "use_when": "Showing sequential, decreasing progression across ordered stages where each stage is a subset of the previous.",
+  "avoid_when": "Independent categories that do not flow sequentially.",
+  "data_constraints": [
+    "3 to 6 stages, in the order they happen.",
+    "Each count is equal to or lower than the one before it.",
+    "Counts are whole people or records, not percentages. The card works out the drop-off.",
+    "The first count is more than zero."
+  ],
+  "required_fields": [
+    "stages[{stage_name, count}]"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "stages"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Card heading. State the finding, not the chart type."
+    },
+    "subtitle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 110,
+      "description": "One line on what is measured, for whom and over what period."
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "description": "Source or assumption, shown under the chart. Say so if the figures are illustrative."
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "stage_name",
+          "count"
+        ],
+        "properties": {
+          "stage_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 18,
+            "description": "Stage name."
+          },
+          "count": {
+            "type": "number",
+            "minimum": 0,
+            "description": "How many reached this stage."
+          }
+        }
+      },
+      "description": "The stages, first to last."
+    }
+  },
+  "examples": [
+    {
+      "title": "From first day to first anniversary",
+      "subtitle": "A year of new warehouse starters",
+      "stages": [
+        {
+          "stage_name": "Onboarding",
+          "count": 380
+        },
+        {
+          "stage_name": "Active",
+          "count": 342
+        },
+        {
+          "stage_name": "Certified",
+          "count": 289
+        },
+        {
+          "stage_name": "Retained",
+          "count": 236
+        }
+      ],
+      "note": "About 380 starters a year. 62% are retained at 38% turnover; the stages between are illustrative."
+    }
+  ]
+}

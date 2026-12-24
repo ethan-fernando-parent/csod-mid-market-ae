@@ -1,0 +1,283 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "small-multiples-card/schema.json",
+  "title": "Small multiples card",
+  "description": "Repeats one small trend chart per site, region or team on the same scale, so differences are real and not an effect of the axis. Hovering one panel reads every panel at that point. In a proposal it suits compliance by site, adoption by business unit, or progress across acquisitions.",
+  "use_when": "Comparing the same metric or trend across multiple parallel segments (4-8+) on a shared, synchronized scale.",
+  "avoid_when": "Only 1-2 segments exist.",
+  "data_constraints": [
+    "4 to 12 panels, all showing the same metric.",
+    "Every panel has the same number of values, from 2 to 24.",
+    "y_max is at least as large as the highest value in any panel. Every axis starts at zero.",
+    "time_labels, if given, has one label per value."
+  ],
+  "required_fields": [
+    "panels[]",
+    "y_max",
+    "unit"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "panels",
+    "y_max",
+    "unit"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Card heading. State the finding, not the chart type."
+    },
+    "subtitle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 110,
+      "description": "One line on what is measured, for whom and over what period."
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "description": "Source or assumption, shown under the chart. Say so if the figures are illustrative."
+    },
+    "panels": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "values"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 18,
+            "description": "Segment name."
+          },
+          "values": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 24,
+            "items": {
+              "type": "number",
+              "minimum": 0
+            },
+            "description": "The trend, oldest first."
+          }
+        }
+      },
+      "description": "One small chart per segment."
+    },
+    "y_max": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Top of the shared axis."
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "number",
+        "percent",
+        "money",
+        "hours"
+      ],
+      "description": "How figures are written: 1,300, 44%, $460,000 or 64 hrs. Percent values are whole numbers, so 44 means 44%. Default: number."
+    },
+    "time_labels": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 24,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 10,
+        "description": "Period label."
+      },
+      "description": "Names for the points, read out on hover and used in the table."
+    }
+  },
+  "examples": [
+    {
+      "title": "Nine sites, one scale",
+      "subtitle": "Compliance training complete, month by month",
+      "unit": "percent",
+      "y_max": 100,
+      "time_labels": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9",
+        "M10",
+        "M11",
+        "M12"
+      ],
+      "panels": [
+        {
+          "label": "VIC 01",
+          "values": [
+            58,
+            64,
+            68,
+            70,
+            71,
+            73,
+            77,
+            83,
+            89,
+            93,
+            95,
+            96
+          ]
+        },
+        {
+          "label": "VIC 02",
+          "values": [
+            44,
+            48,
+            51,
+            53,
+            56,
+            61,
+            68,
+            74,
+            79,
+            82,
+            83,
+            86
+          ]
+        },
+        {
+          "label": "VIC 03",
+          "values": [
+            66,
+            67,
+            67,
+            69,
+            74,
+            79,
+            84,
+            87,
+            88,
+            89,
+            91,
+            95
+          ]
+        },
+        {
+          "label": "VIC 04",
+          "values": [
+            27,
+            30,
+            34,
+            41,
+            49,
+            56,
+            61,
+            64,
+            67,
+            71,
+            77,
+            85
+          ]
+        },
+        {
+          "label": "VIC 05",
+          "values": [
+            33,
+            37,
+            43,
+            50,
+            56,
+            60,
+            63,
+            65,
+            69,
+            75,
+            82,
+            89
+          ]
+        },
+        {
+          "label": "SEQ 01",
+          "values": [
+            27,
+            34,
+            43,
+            50,
+            55,
+            58,
+            61,
+            66,
+            74,
+            82,
+            89,
+            94
+          ]
+        },
+        {
+          "label": "SEQ 02",
+          "values": [
+            65,
+            70,
+            74,
+            76,
+            76,
+            77,
+            79,
+            84,
+            89,
+            93,
+            95,
+            95
+          ]
+        },
+        {
+          "label": "SEQ 03",
+          "values": [
+            40,
+            44,
+            47,
+            47,
+            49,
+            52,
+            58,
+            64,
+            68,
+            70,
+            71,
+            73
+          ]
+        },
+        {
+          "label": "SEQ 04",
+          "values": [
+            58,
+            60,
+            62,
+            64,
+            68,
+            74,
+            80,
+            85,
+            87,
+            88,
+            90,
+            94
+          ]
+        }
+      ],
+      "note": "Illustrative trajectory. Every chart shares the same 0 to 100% axis."
+    }
+  ]
+}

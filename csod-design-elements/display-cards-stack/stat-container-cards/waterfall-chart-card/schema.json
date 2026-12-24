@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "waterfall-chart-card/schema.json",
+  "title": "Waterfall chart card",
+  "description": "Bridges a starting figure to an end figure one step at a time, colouring each step as a gain or a cost. In a proposal it suits administration hours today against hours on the platform, a business case built from its parts, or a budget moving to its new total. The steps must add up, so the reader can check the case.",
+  "use_when": "Explaining how a starting value transitions to an ending total through positive and negative additive steps.",
+  "avoid_when": "Values do not mathematically sum from baseline to target.",
+  "data_constraints": [
+    "2 to 8 steps between the baseline and the target.",
+    "baseline plus every delta equals target_total. The card refuses data that does not add up.",
+    "Deltas are signed: negative for a reduction, positive for an increase.",
+    "Set lower_is_better to true when a reduction is the good outcome, such as hours or cost."
+  ],
+  "required_fields": [
+    "baseline",
+    "steps[{label, delta}]",
+    "target_total"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "baseline",
+    "steps",
+    "target_total"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Card heading. State the finding, not the chart type."
+    },
+    "subtitle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 110,
+      "description": "One line on what is measured, for whom and over what period."
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "description": "Source or assumption, shown under the chart. Say so if the figures are illustrative."
+    },
+    "baseline": {
+      "type": "number",
+      "description": "The starting value."
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "delta"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24,
+            "description": "What causes the change."
+          },
+          "delta": {
+            "type": "number",
+            "description": "Signed change."
+          }
+        }
+      },
+      "description": "The changes, in order."
+    },
+    "target_total": {
+      "type": "number",
+      "description": "The end value. Must equal baseline plus the deltas."
+    },
+    "baseline_label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 18,
+      "description": "Label for the first column. Default: Today."
+    },
+    "target_label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 18,
+      "description": "Label for the last column. Default: Target."
+    },
+    "lower_is_better": {
+      "type": "boolean",
+      "description": "Colour reductions as gains. Default: false."
+    },
+    "decrease_label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24,
+      "description": "Legend text for reductions. Default: Decrease."
+    },
+    "increase_label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24,
+      "description": "Legend text for increases. Default: Increase."
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "number",
+        "percent",
+        "money",
+        "hours"
+      ],
+      "description": "How figures are written: 1,300, 44%, $460,000 or 64 hrs. Percent values are whole numbers, so 44 means 44%. Default: number."
+    }
+  },
+  "examples": [
+    {
+      "title": "From 208 administration hours to 86",
+      "subtitle": "Hours a month",
+      "baseline": 208,
+      "baseline_label": "Today",
+      "steps": [
+        {
+          "label": "Licence renewals",
+          "delta": -46
+        },
+        {
+          "label": "New starter entry",
+          "delta": -38
+        },
+        {
+          "label": "Spreadsheets",
+          "delta": -34
+        },
+        {
+          "label": "Audit packs",
+          "delta": -22
+        },
+        {
+          "label": "Running the platform",
+          "delta": 18
+        }
+      ],
+      "target_total": 86,
+      "target_label": "Target",
+      "lower_is_better": true,
+      "decrease_label": "Hours removed",
+      "increase_label": "Hours added",
+      "note": "Illustrative estimate."
+    }
+  ]
+}

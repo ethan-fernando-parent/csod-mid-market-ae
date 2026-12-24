@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "funding-bar-card/schema.json",
+  "title": "Funding bar card",
+  "description": "Splits one fixed total into named parts on a single bar, with an optional marker for a cost or threshold inside it. In a proposal it suits how savings fund the investment, how a budget is divided by phase, or how hours are shared between teams.",
+  "use_when": "Displaying proportional allocation of a fixed numeric total across named segments or phases.",
+  "avoid_when": "Unrelated values that do not share a parent total.",
+  "data_constraints": [
+    "2 to 4 allocations.",
+    "The amounts add up to total. The card refuses data that does not.",
+    "Amounts are more than zero and share one unit.",
+    "marker, if used, sits between zero and total."
+  ],
+  "required_fields": [
+    "total",
+    "allocations[{label, amount, phase_or_type}]"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "total",
+    "allocations"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Card heading. State the finding, not the chart type."
+    },
+    "subtitle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 110,
+      "description": "One line on what is measured, for whom and over what period."
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "description": "Source or assumption, shown under the chart. Say so if the figures are illustrative."
+    },
+    "total": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "The whole being divided."
+    },
+    "allocations": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "amount",
+          "phase_or_type"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "description": "What the part is for."
+          },
+          "amount": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Its share, in the same unit as total."
+          },
+          "phase_or_type": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24,
+            "description": "Phase, or kind of money, this part belongs to."
+          }
+        }
+      },
+      "description": "The parts, in display order."
+    },
+    "marker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "value"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 28,
+          "description": "What the marker means."
+        },
+        "value": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Where it sits."
+        }
+      }
+    },
+    "badge": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32,
+      "description": "Short headline beside the title."
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "number",
+        "percent",
+        "money",
+        "hours"
+      ],
+      "description": "How figures are written: 1,300, 44%, $460,000 or 64 hrs. Percent values are whole numbers, so 44 means 44%. Default: number."
+    }
+  },
+  "examples": [
+    {
+      "title": "How the savings fund the solution",
+      "subtitle": "$460,000 of modelled savings in year one",
+      "unit": "money",
+      "total": 460000,
+      "allocations": [
+        {
+          "label": "Turnover savings",
+          "amount": 140000,
+          "phase_or_type": "Retention"
+        },
+        {
+          "label": "Hiring avoided",
+          "amount": 320000,
+          "phase_or_type": "Robotics"
+        }
+      ],
+      "marker": {
+        "label": "Investment covered at",
+        "value": 132500
+      },
+      "badge": "Paid back in month 4",
+      "note": "Illustrative planning model."
+    }
+  ]
+}

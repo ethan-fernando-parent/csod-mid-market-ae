@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Waterfall chart card</title>
+<link rel="stylesheet" href="../../container-library/liquid-controls.css">
+<link rel="stylesheet" href="../../container-library/container-library.css">
+<style>body{margin:0;min-height:100vh;box-sizing:border-box;padding:48px max(2.4vw,18px);background:url(../../container-library/vendor/liquid-glass/wallpapers/indigo.svg) center/cover fixed}</style>
+</head>
+<body>
+<div id="card"></div>
+<script src="../../container-library/liquid-controls.js"></script>
+<script src="../../container-library/container-library.js"></script>
+<script src="../schemas.js"></script>
+<script src="../stat-container-cards.js"></script>
+<script src="waterfall-chart-card.js"></script>
+<script>csod.statCards.mount(document.getElementById('card'), 'waterfall-chart-card', csod.statCards.schemas['waterfall-chart-card'].examples[0], { look: 'dark' });</script>
+</body>
+</html>

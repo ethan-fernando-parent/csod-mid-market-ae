@@ -1,0 +1,204 @@
+{
+  "description": "Stat container cards. Compare the data with use_when and avoid_when, check data_constraints, then fill the fields in the chosen card's schema.",
+  "cards": [
+    {
+      "name": "clustered-column-chart-card",
+      "title": "Clustered column chart card",
+      "description": "Puts two or three related measures side by side in every category, so the gap between them is the message. In a proposal it suits current state against future state, one business against another, or this year against last year, for up to six short categories such as licences, renewals, induction and leaders.",
+      "use_when": "Comparing 2-3 related numeric series side-by-side across the same discrete categories.",
+      "avoid_when": "More than 6 categories or long text labels.",
+      "data_constraints": [
+        "2 to 3 series and 2 to 6 categories.",
+        "Every series has exactly one value per category, in the same order.",
+        "Category labels are 14 characters or fewer.",
+        "All series share one unit. Values are zero or more."
+      ],
+      "required_fields": [
+        "categories[]",
+        "series[]"
+      ],
+      "schema": "clustered-column-chart-card/schema.json",
+      "script": "clustered-column-chart-card/clustered-column-chart-card.js",
+      "preview": "clustered-column-chart-card/index.html"
+    },
+    {
+      "name": "column-chart-card",
+      "title": "Column chart card",
+      "description": "Shows one measure across a few periods or short categories, with the figure on top of every column. In a proposal it suits new hires to onboard by quarter, people trained by month, or spend by year. It is the plainest card in the set and the right default for one short series.",
+      "use_when": "Showing a single numeric series across discrete time periods or short categorical labels (3-7 bars).",
+      "avoid_when": "Long labels or multi-series side-by-side comparisons.",
+      "data_constraints": [
+        "One series of 3 to 7 columns.",
+        "labels and values have the same length and order.",
+        "Labels are 12 characters or fewer.",
+        "Values are zero or more and share one unit."
+      ],
+      "required_fields": [
+        "labels[]",
+        "values[]"
+      ],
+      "schema": "column-chart-card/schema.json",
+      "script": "column-chart-card/column-chart-card.js",
+      "preview": "column-chart-card/index.html"
+    },
+    {
+      "name": "funding-bar-card",
+      "title": "Funding bar card",
+      "description": "Splits one fixed total into named parts on a single bar, with an optional marker for a cost or threshold inside it. In a proposal it suits how savings fund the investment, how a budget is divided by phase, or how hours are shared between teams.",
+      "use_when": "Displaying proportional allocation of a fixed numeric total across named segments or phases.",
+      "avoid_when": "Unrelated values that do not share a parent total.",
+      "data_constraints": [
+        "2 to 4 allocations.",
+        "The amounts add up to total. The card refuses data that does not.",
+        "Amounts are more than zero and share one unit.",
+        "marker, if used, sits between zero and total."
+      ],
+      "required_fields": [
+        "total",
+        "allocations[{label, amount, phase_or_type}]"
+      ],
+      "schema": "funding-bar-card/schema.json",
+      "script": "funding-bar-card/funding-bar-card.js",
+      "preview": "funding-bar-card/index.html"
+    },
+    {
+      "name": "funnel-card",
+      "title": "Funnel card",
+      "description": "Follows one group through ordered stages and shows the percentage lost between each. In a proposal it suits new starters from onboarding to their first anniversary, enrolment through to certification, or applicants through to hires, where the drop-off is the problem being solved.",
+      "use_when": "Showing sequential, decreasing progression across ordered stages where each stage is a subset of the previous.",
+      "avoid_when": "Independent categories that do not flow sequentially.",
+      "data_constraints": [
+        "3 to 6 stages, in the order they happen.",
+        "Each count is equal to or lower than the one before it.",
+        "Counts are whole people or records, not percentages. The card works out the drop-off.",
+        "The first count is more than zero."
+      ],
+      "required_fields": [
+        "stages[{stage_name, count}]"
+      ],
+      "schema": "funnel-card/schema.json",
+      "script": "funnel-card/funnel-card.js",
+      "preview": "funnel-card/index.html"
+    },
+    {
+      "name": "horizontal-bar-chart-card",
+      "title": "Horizontal bar chart card",
+      "description": "Ranks one measure from largest to smallest, with room for a full sentence as the label and the figure in a pill on the right. In a proposal it suits where administration hours go, the biggest sources of risk or cost, or reasons people leave. The card sorts the items itself.",
+      "use_when": "Ranking a single numeric series across categories, especially when labels are long.",
+      "avoid_when": "Showing continuous change over time.",
+      "data_constraints": [
+        "One series of 2 to 10 items.",
+        "Labels are 60 characters or fewer.",
+        "Values are zero or more and share one unit.",
+        "Items are sorted from largest to smallest unless keep_order is true."
+      ],
+      "required_fields": [
+        "items[{label, value}]"
+      ],
+      "schema": "horizontal-bar-chart-card/schema.json",
+      "script": "horizontal-bar-chart-card/horizontal-bar-chart-card.js",
+      "preview": "horizontal-bar-chart-card/index.html"
+    },
+    {
+      "name": "line-chart-card",
+      "title": "Line chart card",
+      "description": "Follows one to four measures over time, with an optional reference line to show the moment a target or cost is passed. In a proposal it suits cumulative savings crossing the year-one cost, completion rising after launch, or several businesses converging on one standard.",
+      "use_when": "Tracking continuous trends, trajectories, or rates of change across ordered time intervals (1-4 series).",
+      "avoid_when": "Unordered categories or more than 4-5 overlapping series.",
+      "data_constraints": [
+        "1 to 4 series and 3 to 36 ordered, evenly spaced periods.",
+        "Every series has exactly one value per time label.",
+        "All series share one unit. Values are zero or more.",
+        "reference_line, if used, is in the same unit as the series."
+      ],
+      "required_fields": [
+        "time_labels[]",
+        "series[]"
+      ],
+      "schema": "line-chart-card/schema.json",
+      "script": "line-chart-card/line-chart-card.js",
+      "preview": "line-chart-card/index.html"
+    },
+    {
+      "name": "lollipop-card",
+      "title": "Lollipop card",
+      "description": "Compares many items with fine stems and small markers, so a crowded comparison stays readable. An optional benchmark line shows which items sit above or below a target. In a proposal it suits open licence gaps by site, completion by depot, or scores across a long list of teams.",
+      "use_when": "Comparing many categories (8-15+) or tightly clustered values where thin stems reduce visual clutter.",
+      "avoid_when": "Only 2-3 summary values where bolder visual weight is preferred.",
+      "data_constraints": [
+        "4 to 20 items. It works best with 8 to 15.",
+        "Labels are 12 characters or fewer.",
+        "Values are zero or more and share one unit.",
+        "benchmark_line, if used, is in the same unit as the values."
+      ],
+      "required_fields": [
+        "items[{label, value}]",
+        "benchmark_line (optional)"
+      ],
+      "schema": "lollipop-card/schema.json",
+      "script": "lollipop-card/lollipop-card.js",
+      "preview": "lollipop-card/index.html"
+    },
+    {
+      "name": "small-multiples-card",
+      "title": "Small multiples card",
+      "description": "Repeats one small trend chart per site, region or team on the same scale, so differences are real and not an effect of the axis. Hovering one panel reads every panel at that point. In a proposal it suits compliance by site, adoption by business unit, or progress across acquisitions.",
+      "use_when": "Comparing the same metric or trend across multiple parallel segments (4-8+) on a shared, synchronized scale.",
+      "avoid_when": "Only 1-2 segments exist.",
+      "data_constraints": [
+        "4 to 12 panels, all showing the same metric.",
+        "Every panel has the same number of values, from 2 to 24.",
+        "y_max is at least as large as the highest value in any panel. Every axis starts at zero.",
+        "time_labels, if given, has one label per value."
+      ],
+      "required_fields": [
+        "panels[]",
+        "y_max",
+        "unit"
+      ],
+      "schema": "small-multiples-card/schema.json",
+      "script": "small-multiples-card/small-multiples-card.js",
+      "preview": "small-multiples-card/index.html"
+    },
+    {
+      "name": "switchable-chart-card",
+      "title": "Switchable chart card",
+      "description": "Holds two or three views of the same data in one card, with a glass control to move between them. Each tab can be a column, bar or line chart. In a proposal it suits showing savings by quarter, by source and as a build-up, without spending three cards on one story.",
+      "use_when": "Presenting 2-3 alternate views or lenses of the same underlying dataset inside a single toggleable container.",
+      "avoid_when": "Only one useful representation exists for the data.",
+      "data_constraints": [
+        "2 to 3 tabs, all drawn from the same dataset.",
+        "chart_type is column, bar or line.",
+        "column data is {labels[], values[]}, bar data is {items[{label, value}]}, line data is {time_labels[], series[]}: the same shapes and limits as those cards.",
+        "The first tab is what most readers see and what prints, so put the main point there."
+      ],
+      "required_fields": [
+        "tabs[{tab_label, chart_type, data}]"
+      ],
+      "schema": "switchable-chart-card/schema.json",
+      "script": "switchable-chart-card/switchable-chart-card.js",
+      "preview": "switchable-chart-card/index.html"
+    },
+    {
+      "name": "waterfall-chart-card",
+      "title": "Waterfall chart card",
+      "description": "Bridges a starting figure to an end figure one step at a time, colouring each step as a gain or a cost. In a proposal it suits administration hours today against hours on the platform, a business case built from its parts, or a budget moving to its new total. The steps must add up, so the reader can check the case.",
+      "use_when": "Explaining how a starting value transitions to an ending total through positive and negative additive steps.",
+      "avoid_when": "Values do not mathematically sum from baseline to target.",
+      "data_constraints": [
+        "2 to 8 steps between the baseline and the target.",
+        "baseline plus every delta equals target_total. The card refuses data that does not add up.",
+        "Deltas are signed: negative for a reduction, positive for an increase.",
+        "Set lower_is_better to true when a reduction is the good outcome, such as hours or cost."
+      ],
+      "required_fields": [
+        "baseline",
+        "steps[{label, delta}]",
+        "target_total"
+      ],
+      "schema": "waterfall-chart-card/schema.json",
+      "script": "waterfall-chart-card/waterfall-chart-card.js",
+      "preview": "waterfall-chart-card/index.html"
+    }
+  ]
+}

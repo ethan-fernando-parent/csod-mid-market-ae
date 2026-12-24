@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "horizontal-bar-chart-card/schema.json",
+  "title": "Horizontal bar chart card",
+  "description": "Ranks one measure from largest to smallest, with room for a full sentence as the label and the figure in a pill on the right. In a proposal it suits where administration hours go, the biggest sources of risk or cost, or reasons people leave. The card sorts the items itself.",
+  "use_when": "Ranking a single numeric series across categories, especially when labels are long.",
+  "avoid_when": "Showing continuous change over time.",
+  "data_constraints": [
+    "One series of 2 to 10 items.",
+    "Labels are 60 characters or fewer.",
+    "Values are zero or more and share one unit.",
+    "Items are sorted from largest to smallest unless keep_order is true."
+  ],
+  "required_fields": [
+    "items[{label, value}]"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "items"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Card heading. State the finding, not the chart type."
+    },
+    "subtitle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 110,
+      "description": "One line on what is measured, for whom and over what period."
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "description": "Source or assumption, shown under the chart. Say so if the figures are illustrative."
+    },
+    "items": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "value"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "description": "Category name."
+          },
+          "value": {
+            "type": "number",
+            "minimum": 0,
+            "description": "The figure for this category."
+          }
+        }
+      },
+      "description": "The categories to rank."
+    },
+    "keep_order": {
+      "type": "boolean",
+      "description": "Keep the order given instead of ranking. Default: false."
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "number",
+        "percent",
+        "money",
+        "hours"
+      ],
+      "description": "How figures are written: 1,300, 44%, $460,000 or 64 hrs. Percent values are whole numbers, so 44 means 44%. Default: number."
+    }
+  },
+  "examples": [
+    {
+      "title": "Where the administration hours go",
+      "subtitle": "Hours a month for a two-person team",
+      "unit": "hours",
+      "items": [
+        {
+          "label": "Chasing licence renewals across nine sites",
+          "value": 64
+        },
+        {
+          "label": "Keying new starters into three sets of records",
+          "value": 52
+        },
+        {
+          "label": "Reconciling training spreadsheets",
+          "value": 41
+        },
+        {
+          "label": "Preparing evidence for retail audits",
+          "value": 33
+        },
+        {
+          "label": "Answering supervisors’ status requests",
+          "value": 18
+        }
+      ],
+      "note": "Illustrative estimate of 208 hours a month."
+    }
+  ]
+}
