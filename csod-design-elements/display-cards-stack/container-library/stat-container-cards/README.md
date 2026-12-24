@@ -33,12 +33,28 @@ Some choices sit close together:
 
 `csod.statCards.mount(el, name, data, { look })` takes `light` (the default), `dark` or `clean`. Light and dark are see-through, so give them a photo or gradient to sit on: on a flat page there is nothing for the glass to bend, and it reads as a plain card. Use `clean` there.
 
+## Background
+
+The previews open on the approved background. `card-background.js` can put any element from `../../../dynamic-background/` behind the cards instead, without changing the cards:
+
+```html
+<div id="bg" style="position:fixed;inset:0;z-index:-1" aria-hidden="true"></div>
+<script src="container-library/stat-container-cards/card-background.js"></script>
+<script>const bg = csod.cardBackground(document.getElementById('bg'), 'csod-galaxy');</script>
+```
+
+- Names: `csod-logo-ninja`, `csod-step-&-repeat`, `csod-galaxy`, or `approved` for the page's own background. `bg.set(name)` switches.
+- It loads the background's own files, so an update to a background shows up here too.
+- These backgrounds are pale. Mount the cards with `look: 'light'` on them; `dark` turns grey.
+- Any preview opens on a chosen pair from its link: `?bg=csod-galaxy&look=light`. Write `csod-step-&-repeat` as `csod-step-%26-repeat`.
+
 ## Files
 
 - `<card>/schema.json`: the metadata and the data contract (JSON Schema 2020-12). Edit this one.
 - `<card>/<card>.js`: turns the schema's fields into the chart, and checks sums and lengths.
 - `<card>/index.html`: the card on its own, with its example data.
 - `manifest.json`, `schemas.js`: generated from the schemas. Run `node build.mjs` after editing one.
+- `card-background.js`: the optional dynamic backgrounds.
 - `index.html`: all ten cards on one page.
 
 The charts are drawn by the `container-library` folder this one sits in.
