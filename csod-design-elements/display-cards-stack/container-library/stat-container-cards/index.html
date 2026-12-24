@@ -17,16 +17,18 @@ body>header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap
 body>header b{font-weight:600;white-space:nowrap}select{min-width:0;max-width:44vw;font:inherit;font-size:14px;padding:7px 10px;border-radius:9px;border:1px solid rgb(17 19 24/.2);background:#fff;color:inherit}
 main{display:grid;grid-template-columns:minmax(0,1fr);gap:64px;padding:40px max(2.4vw,18px) 80px}
 section{scroll-margin-top:84px}.about{max-width:1148px;box-sizing:border-box;margin:0 auto 14px;padding:14px 20px;border-radius:18px;background:rgb(255 255 255/.82)}.about h2{margin:0 0 4px;font-size:20px;font-weight:600;letter-spacing:-.01em}.about p{margin:0;max-width:78ch;color:#4b5563;font-size:15px}.about b{font-weight:600;color:#111318}
+@media(max-width:760px){body>header{flex-wrap:wrap;gap:8px}body>header .sp{flex-basis:100%;height:0}body>header select{flex:1;max-width:none}section{scroll-margin-top:120px}}
 </style>
 </head>
 <body>
-<header><b>Stat container cards</b><span class="sp"></span><select id="go" aria-label="Go to a card"></select><select id="look" aria-label="Glass and background"><option value="dark">Dark liquid glass</option><option value="light">Light liquid glass</option><option value="clean">Clean white</option></select></header>
+<header><b>Stat container cards</b><span class="sp"></span><select id="go" aria-label="Go to a card"></select><select id="look" aria-label="Glass and background"><option value="dark">Dark liquid glass</option><option value="light">Light liquid glass</option><option value="clean">Clean white</option></select><select id="back" aria-label="Background"><option value="approved">Approved background</option><option>csod-logo-ninja</option><option>csod-step-&amp;-repeat</option><option>csod-galaxy</option></select></header>
 <div id="bg" aria-hidden="true"></div>
 <main id="all"></main>
 <script src="../liquid-controls.js"></script>
 <script src="../container-library.js"></script>
 <script src="schemas.js"></script>
 <script src="stat-container-cards.js"></script>
+<script src="card-background.js"></script>
 <script src="clustered-column-chart-card/clustered-column-chart-card.js"></script>
 <script src="horizontal-bar-chart-card/horizontal-bar-chart-card.js"></script>
 <script src="funnel-card/funnel-card.js"></script>
@@ -47,7 +49,15 @@ var cards = [];
   document.getElementById('go').append(new Option(s.title, n));
 });
 function look() { var v = document.getElementById('look').value; document.body.dataset.look = v; cards.forEach(function (c) { c.setLook(v); }); }
-document.getElementById('look').onchange = look; look();
+/* ?look=light&bg=csod-galaxy opens the page on that pair, so a choice can be shared as a link */
+var ask = new URLSearchParams(location.search), back = document.getElementById('back'), bg = csod.cardBackground(document.getElementById('bg'));
+function keep() { var u = new URL(location.href); u.searchParams.set('look', document.getElementById('look').value); u.searchParams.set('bg', back.value); try { history.replaceState(null, '', u); } catch (e) {} }
+[['look', document.getElementById('look')], ['bg', back]].forEach(function (p) { var v = ask.get(p[0]); if ([].some.call(p[1].options, function (o) { return o.value === v; })) p[1].value = v; });
+/* the dynamic backgrounds are pale, so they start on light glass; the look menu still offers dark */
+function suit() { document.getElementById('look').value = back.value === 'approved' ? 'dark' : 'light'; }
+if (!ask.get('look')) suit();
+document.getElementById('look').onchange = function () { look(); keep(); }; look();
+back.onchange = function () { suit(); look(); bg.set(back.value); keep(); }; bg.set(back.value);
 document.getElementById('go').onchange = function (e) { document.getElementById(e.target.value).scrollIntoView({ behavior: 'smooth' }); };
 </script>
 </body>
