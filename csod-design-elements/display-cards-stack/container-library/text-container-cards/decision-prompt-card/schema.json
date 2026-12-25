@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "decision-prompt-card/schema.json",
+  "title": "Decision prompt card",
+  "description": "Asks one closed question, offers two or three answers as buttons, and shows the response that belongs to the one chosen. The card keeps its height between answers.",
+  "use_when": "Asking one closed question with 2-3 possible answers, each with its own response.",
+  "avoid_when": "The question is open-ended, or the response does not depend on the answer.",
+  "data_constraints": [
+    "2 or 3 choices, each with a different label.",
+    "Every choice has its own response title and body.",
+    "Responses of similar length keep the card balanced.",
+    "The first choice is selected when the card opens."
+  ],
+  "required_fields": [
+    "title",
+    "choices[{label, title, body}]"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "choices"
+  ],
+  "properties": {
+    "kicker": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 28,
+      "description": "Small label above the text, such as the chapter or topic."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "The question. It ends with a question mark."
+    },
+    "choices": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "title",
+          "body"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24,
+            "description": "The answer on the button."
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48,
+            "description": "Heading of the response."
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 170,
+            "description": "The response, in 1 to 2 sentences."
+          }
+        }
+      },
+      "description": "The possible answers, in the order the buttons appear."
+    }
+  },
+  "examples": [
+    {
+      "kicker": "Where to start",
+      "title": "Which matters most this quarter?",
+      "choices": [
+        {
+          "label": "Protect the audit",
+          "title": "Start with compliance",
+          "body": "Load all 1,300 staff, then turn on 60-day expiry alerts and audit reporting."
+        },
+        {
+          "label": "Reduce turnover",
+          "title": "Start with onboarding",
+          "body": "Give every new starter one path, with first-90-day milestones their supervisor can see."
+        },
+        {
+          "label": "Prepare for robotics",
+          "title": "Start with skills",
+          "body": "Map the 400 changing roles and open operator pathways ahead of the first go-live."
+        }
+      ]
+    }
+  ]
+}

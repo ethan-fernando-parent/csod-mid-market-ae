@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "question-prompt-card/schema.json",
+  "title": "Question prompt card",
+  "description": "Puts one open question to the reader with a single button to the next step. Suits the end of a section, where the reader's own answer decides what comes next.",
+  "use_when": "Closing a section with one open question and a single link to the next action.",
+  "avoid_when": "The answer should be captured or answered in place (use decision-prompt-card instead).",
+  "data_constraints": [
+    "Exactly one question, ending in a question mark.",
+    "One action. Its label says what opens.",
+    "href is a web address, a mailto link, a page anchor or a relative path."
+  ],
+  "required_fields": [
+    "body",
+    "action",
+    "href"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "body",
+    "action",
+    "href"
+  ],
+  "properties": {
+    "kicker": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 28,
+      "description": "Small label above the text, such as the chapter or topic."
+    },
+    "body": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "The question. It ends with a question mark."
+    },
+    "action": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32,
+      "description": "Button label. Start with a verb and name what opens."
+    },
+    "href": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400,
+      "description": "Where the button goes: https://, mailto:, #section or a relative path that starts with / or ./"
+    }
+  },
+  "examples": [
+    {
+      "kicker": "Diagnostic check",
+      "body": "Where is the sharpest operational friction today: protecting the retail audit, absorbing 38% turnover, or preparing 400 roles for robotics?",
+      "action": "Open the ROI calculator",
+      "href": "#roi-calculator"
+    }
+  ]
+}

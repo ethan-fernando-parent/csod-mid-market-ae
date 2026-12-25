@@ -6,7 +6,10 @@
      csod.statCards.schemas                                     // name -> schema, including use_when and avoid_when */
 (function () {
 'use strict';
-var C = window.csod = window.csod || {}, S = C.statCards = C.statCards || {}, cards = {};
+var C = window.csod = window.csod || {};
+/* one set of cards: csod.statCards here, csod.textCards in ../text-container-cards. looks holds what a set changes in the shared glass */
+C.cardSet = function (id, looks) {
+var S = C[id] = C[id] || {}, cards = {};
 S.schemas = S.schemas || {};
 /* each <card>/<card>.js calls this: type is the container-library chart, map turns schema fields into its data, check adds rules JSON Schema cannot state */
 S.define = function (name, card) { cards[name] = card; };
@@ -40,7 +43,7 @@ function walk(s, v, at, out) {
 }
 S.check = function (name, data) {
   var s = S.schemas[name], c = cards[name], out = [];
-  if (!s || !c) throw new Error('csod.statCards: "' + name + '" is not loaded');
+  if (!s || !c) throw new Error('csod.' + id + ': "' + name + '" is not loaded');
   walk(s, data, '', out);
   if (!out.length && c.check) c.check(data, function (m) { out.push(m); });
   return out.map(function (m) { return m.replace(/^ /, 'data '); });
@@ -53,6 +56,7 @@ S.looks = {
   dark: Object.assign({}, (C.containerLooks || {}).glass, { shellBlur: 12, shellRefraction: 16, shellBevel: 1.3, shellRadius: 28 }),
   clean: {}   // solid white, for a plain page
 };
+Object.keys(looks || {}).forEach(function (k) { Object.assign(S.looks[k], looks[k]); });
 S.design = function (o) { return Object.assign({}, S.looks[(o || {}).look] || S.looks.light, (o || {}).design); };
 /* fields every card shares */
 S.base = function (d) { return { title: d.title || '', sub: d.subtitle || '', note: d.note || '', format: d.unit || 'number' }; };
@@ -70,4 +74,7 @@ S.mount = function (el, name, data, opts) {
     setLook: function (l) { m.set({ design: Object.assign({}, C.containerDefaults().design, S.design(Object.assign({}, opts, { look: l }))) }); },
     set: function (d) { var e = S.check(name, d); if (e.length) throw new Error(name + ': ' + e.join('; ')); m.set({ data: Object.assign(S.base(d), c.map(d)) }); } };
 };
+return S;
+};
+C.cardSet('statCards');
 })();
