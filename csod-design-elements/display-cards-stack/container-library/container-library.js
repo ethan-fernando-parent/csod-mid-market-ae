@@ -40,7 +40,7 @@ var BASE = {
   /* waterfall, variance */ gainColor: '#0088ff', lossColor: '#e8590c', totalColor: '#6e6e73', bridgeOpacity: .45, flyLabel: 190,
   /* sankey */ sankeyHeight: 400, ribbonOpacity: .34, ribbonHover: .72, ribbonCurve: .5, flowNodeWidth: 16, flowNodeGap: 20, flowColor: '#6e6e73',
   /* controls */ controls: 'liquid', glassIntensity: 5, glassThickness: 1, controlOpacity: .66, controlBlur: 6, controlText: 15, controlShadow: 1, segmentHeight: 36, tabHeight: 44,
-  buttonVariant: 'filled', buttonSize: 'lg', blockHeight: 60, sheetOpacity: .92, sheetBlur: 28, tileBlur: 6, glassQuality: 'auto', trackSize: 6, thumbSize: 24,
+  buttonVariant: 'filled', buttonSize: 'lg', blockHeight: 60, sheetOpacity: .92, sheetBlur: 28, sheetBackdropBlur: 8, tileBlur: 6, glassQuality: 'auto', trackSize: 6, thumbSize: 24,
   /* motion */ reveal: true, revealShift: 16, revealTime: .6, stagger: 70, countUp: true, countTime: 1.2, openTime: .45, hoverLift: 2
 };
 /* whole looks: each lists only what differs from the defaults above */
@@ -67,7 +67,7 @@ LOOKS = Object.assign({ clean: {}, glass: { theme: 'dark', shellOpacity: .42, sh
 var FONTS = { inter: "'Inter Library','Inter Variable',Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif", system: "-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,'Segoe UI','Helvetica Neue',Arial,sans-serif", brand: "'Salesforce Sans',Arial,Helvetica,sans-serif" };
 var shared = { design: {} };
 var PX = { tableRow: 1, tableButtonLift: 1, kickerSize: 1, titleSize: 1, headingSize: 1, bodySize: 1, labelSize: 1, figureSize: 1, gap: 1, itemGap: 1, itemPadding: 1,
-  innerRadius: 1, chartHeight: 1, barSize: 1, barRadius: 1, lineWidth: 1, pointSize: 1, trackSize: 1, thumbSize: 1, controlBlur: 1, controlText: 1, segmentHeight: 1, tabHeight: 1, blockHeight: 1, sheetBlur: 1, tileBlur: 1, revealShift: 1, hoverLift: 1, titleTracking: 1, bodyTracking: 1, shellBlur: 1, shellRadius: 1, shellPadding: 1, shellWidth: 1, sliceGap: 1, sliceLift: 1, donutThickness: 1, clusterGap: 1, stackGap: 1, pillRadius: 1, nodeSize: 1, stemWidth: 1, waffleSize: 1, waffleGap: 1, waffleRadius: 1, bulletHeight: 1, targetWidth: 1, sparkWidth: 1, sparkHeight: 1, multipleHeight: 1, flyLabel: 1, sankeyHeight: 1, nodeRing: 1 };
+  innerRadius: 1, chartHeight: 1, barSize: 1, barRadius: 1, lineWidth: 1, pointSize: 1, trackSize: 1, thumbSize: 1, controlBlur: 1, controlText: 1, segmentHeight: 1, tabHeight: 1, blockHeight: 1, sheetBlur: 1, sheetBackdropBlur: 1, tileBlur: 1, revealShift: 1, hoverLift: 1, titleTracking: 1, bodyTracking: 1, shellBlur: 1, shellRadius: 1, shellPadding: 1, shellWidth: 1, sliceGap: 1, sliceLift: 1, donutThickness: 1, clusterGap: 1, stackGap: 1, pillRadius: 1, nodeSize: 1, stemWidth: 1, waffleSize: 1, waffleGap: 1, waffleRadius: 1, bulletHeight: 1, targetWidth: 1, sparkWidth: 1, sparkHeight: 1, multipleHeight: 1, flyLabel: 1, sankeyHeight: 1, nodeRing: 1 };
 var UNIT = { measure: 'ch', revealTime: 's', openTime: 's', stagger: 'ms' };
 var ATTR = { barCaps: 1, gridStyle: 1, legendPos: 1, theme: 1, font: 1, controls: 1, align: 1, valign: 1, inner: 1, valueLabels: 1, legend: 1, tableToggle: 1, reveal: 1 };
 

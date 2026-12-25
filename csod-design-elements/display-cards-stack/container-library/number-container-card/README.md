@@ -28,7 +28,7 @@ Lists two to four figures, each with a short summary and a button. The button ra
 
 Number cards use the same type sizes, spacing, capitals and glass as the text cards; the rules are in [that folder's README](../text-container-card/README.md#layout). The figure starts at the middle of the card, on the same line as the second column of a text card.
 
-The sheet opens over the card, which keeps its size. Escape or Close puts it away and returns to the button that opened it.
+The sheet opens over the card, which keeps its size. The card behind it blurs by 8px to hold the focus on the sheet; change it with `design: { sheetBackdropBlur: 8 }`. Escape or Close puts it away and returns to the button that opened it.
 
 ## Files
 

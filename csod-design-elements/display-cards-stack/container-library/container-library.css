@@ -242,6 +242,9 @@
 .cl .cl-sheethost{position:absolute;width:auto;inset:calc(var(--cl-pad)*-1);border-radius:var(--cl-shell);overflow:hidden;pointer-events:none;z-index:7}.cl .cl-sheethost.open{pointer-events:auto}
 .cl .cl-sheethost .ag-sheet{width:min(680px,calc(100% - 16px));max-height:calc(100% - 24px);border-radius:calc(var(--cl-shell) - 8px);color:var(--cl-ink);line-height:var(--cl-lineHeight)}
 .cl-sheet{display:grid;gap:14px;padding:4px 8px}.cl-sheet .cl-fig{font-size:min(calc(var(--cl-figureSize)*.62),9cqi)}.cl-sheet .cl-h2{font-size:min(calc(var(--cl-headingSize)*.85),7cqi)}
+/* the card behind an open sheet goes out of focus. The scrim fades with the sheet, so the blur follows a drag too */
+.cl .cl-sheethost .ag-sheet__scrim,.cl-sheethost.flat::before{-webkit-backdrop-filter:blur(var(--cl-sheetBackdropBlur));backdrop-filter:blur(var(--cl-sheetBackdropBlur))}
+.cl-sheethost.flat::before{content:'';position:absolute;inset:0;background:rgb(0 0 0/.18);opacity:0;transition:opacity var(--cl-openTime)}.cl-sheethost.flat.open::before{opacity:1}
 .cl-sheethost.flat>div{position:absolute;left:8px;right:8px;bottom:8px;max-height:calc(100% - 24px);overflow:auto;margin:auto;max-width:680px;padding:20px 24px;border-radius:calc(var(--cl-shell) - 8px);background:#fff;box-shadow:0 8px 28px rgba(26,32,44,.2);transform:translateY(calc(100% + 24px));visibility:hidden;transition:transform var(--cl-openTime) var(--ease),visibility 0s var(--cl-openTime)}
 .cl-sheethost.flat.open>div{transform:none;visibility:visible;transition-delay:0s}
 /* the sheet's Close matches the View table pill */
