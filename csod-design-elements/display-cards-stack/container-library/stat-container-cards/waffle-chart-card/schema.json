@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "waffle-chart-card/schema.json",
+  "title": "Waffle chart card",
+  "description": "Turns a percentage into a hundred tiles that can be counted, coloured by group. It suits one ratio or a split into two or three parts that should feel concrete.",
+  "use_when": "Representing a percentage, completion ratio, or 2-3 part proportion as an intuitive 10x10 discrete grid of units.",
+  "avoid_when": "Comparing many categories, large exact integers, or time-series trends.",
+  "data_constraints": [
+    "2 or 3 groups whose percentages add up to 100.",
+    "For a single ratio, add the remainder as the second group and mark it remainder.",
+    "total_units is what the full grid stands for, so each tile is total_units / 100.",
+    "Tiles are whole, so decimals are rounded to the nearest tile."
+  ],
+  "required_fields": [
+    "total_units",
+    "groups[{label, percentage}]"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "total_units",
+    "groups"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Card heading. State the finding, not the chart type."
+    },
+    "subtitle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 110,
+      "description": "One line on what is measured, for whom and over what period."
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "description": "Source or assumption, shown under the chart. Say so if the figures are illustrative."
+    },
+    "total_units": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "How many units the whole grid stands for. Use 100 for a plain percentage."
+    },
+    "unit_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20,
+      "description": "What the units are, for the table heading. Default: Units."
+    },
+    "groups": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "percentage"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "description": "Group name."
+          },
+          "percentage": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Share of the grid."
+          },
+          "remainder": {
+            "type": "boolean",
+            "description": "true draws the group in grey, for whatever is left over."
+          }
+        }
+      },
+      "description": "The groups, the one that matters first."
+    }
+  },
+  "examples": [
+    {
+      "title": "38 in every 100 warehouse workers leave each year",
+      "subtitle": "Each tile is one worker in a hundred",
+      "total_units": 100,
+      "unit_name": "Workers",
+      "groups": [
+        {
+          "label": "Leave within the year",
+          "percentage": 38
+        },
+        {
+          "label": "Stay",
+          "percentage": 62,
+          "remainder": true
+        }
+      ]
+    }
+  ]
+}

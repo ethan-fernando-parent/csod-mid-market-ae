@@ -1,0 +1,266 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bullet-graph-card/schema.json",
+  "title": "Bullet graph card",
+  "description": "Puts one actual figure on a banded track with a marker at its target. It suits a scorecard: more_measures adds further lines below the first, each read the same way.",
+  "use_when": "Measuring a single actual value against qualitative performance ranges (e.g. low, mid, high) and a discrete target threshold marker.",
+  "avoid_when": "Showing multi-period historical trends or categorical breakdowns without a target.",
+  "data_constraints": [
+    "Exactly 3 bands that touch, starting at 0. The last max is the end of the scale.",
+    "actual and target sit inside the scale.",
+    "more_measures is optional and holds up to 7 more lines, using the same three band names in the same order.",
+    "All measures share the card's unit."
+  ],
+  "required_fields": [
+    "label",
+    "actual",
+    "target",
+    "ranges[{min, max, band}]"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "label",
+    "actual",
+    "target",
+    "ranges"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Card heading. State the finding, not the chart type."
+    },
+    "subtitle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 110,
+      "description": "One line on what is measured, for whom and over what period."
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "description": "Source or assumption, shown under the chart. Say so if the figures are illustrative."
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 28,
+      "description": "What is measured."
+    },
+    "actual": {
+      "type": "number",
+      "minimum": 0,
+      "description": "The result today."
+    },
+    "target": {
+      "type": "number",
+      "minimum": 0,
+      "description": "The threshold to reach, drawn as a marker."
+    },
+    "ranges": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "min",
+          "max",
+          "band"
+        ],
+        "properties": {
+          "min": {
+            "type": "number",
+            "description": "Where the band starts."
+          },
+          "max": {
+            "type": "number",
+            "description": "Where the band ends."
+          },
+          "band": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16,
+            "description": "Band name, such as Low, Mid or High."
+          }
+        }
+      },
+      "description": "Three touching bands, lowest first. The last max is the end of the scale."
+    },
+    "more_measures": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "actual",
+          "target",
+          "ranges"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 28,
+            "description": "What is measured."
+          },
+          "actual": {
+            "type": "number",
+            "minimum": 0,
+            "description": "The result today."
+          },
+          "target": {
+            "type": "number",
+            "minimum": 0,
+            "description": "The threshold to reach, drawn as a marker."
+          },
+          "ranges": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "min",
+                "max",
+                "band"
+              ],
+              "properties": {
+                "min": {
+                  "type": "number",
+                  "description": "Where the band starts."
+                },
+                "max": {
+                  "type": "number",
+                  "description": "Where the band ends."
+                },
+                "band": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16,
+                  "description": "Band name, such as Low, Mid or High."
+                }
+              }
+            },
+            "description": "Three touching bands, lowest first. The last max is the end of the scale."
+          }
+        }
+      },
+      "description": "Further measures, one line each."
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "number",
+        "percent",
+        "money",
+        "hours"
+      ],
+      "description": "How figures are written: 1,300, 44%, $460,000 or 64 hrs. Percent values are whole numbers, so 44 means 44%. Default: number."
+    }
+  },
+  "examples": [
+    {
+      "title": "Compliance scorecard",
+      "subtitle": "Actual against target",
+      "unit": "percent",
+      "label": "Licences current",
+      "actual": 78,
+      "target": 95,
+      "ranges": [
+        {
+          "min": 0,
+          "max": 60,
+          "band": "Low"
+        },
+        {
+          "min": 60,
+          "max": 85,
+          "band": "Mid"
+        },
+        {
+          "min": 85,
+          "max": 100,
+          "band": "High"
+        }
+      ],
+      "more_measures": [
+        {
+          "label": "Induction complete",
+          "actual": 71,
+          "target": 85,
+          "ranges": [
+            {
+              "min": 0,
+              "max": 50,
+              "band": "Low"
+            },
+            {
+              "min": 50,
+              "max": 75,
+              "band": "Mid"
+            },
+            {
+              "min": 75,
+              "max": 100,
+              "band": "High"
+            }
+          ]
+        },
+        {
+          "label": "First-year retention",
+          "actual": 62,
+          "target": 72,
+          "ranges": [
+            {
+              "min": 0,
+              "max": 55,
+              "band": "Low"
+            },
+            {
+              "min": 55,
+              "max": 70,
+              "band": "Mid"
+            },
+            {
+              "min": 70,
+              "max": 100,
+              "band": "High"
+            }
+          ]
+        },
+        {
+          "label": "Leaders trained",
+          "actual": 20,
+          "target": 80,
+          "ranges": [
+            {
+              "min": 0,
+              "max": 40,
+              "band": "Low"
+            },
+            {
+              "min": 40,
+              "max": 70,
+              "band": "Mid"
+            },
+            {
+              "min": 70,
+              "max": 100,
+              "band": "High"
+            }
+          ]
+        }
+      ],
+      "note": "Illustrative figures and ranges."
+    }
+  ]
+}

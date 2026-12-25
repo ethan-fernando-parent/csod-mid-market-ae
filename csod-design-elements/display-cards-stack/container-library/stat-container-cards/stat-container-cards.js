@@ -1,4 +1,4 @@
-/* stat-container-cards: ten chart cards, each with a schema that tells an agent when to pick it and what data it needs.
+/* stat-container-cards: 22 chart cards, each with a schema that tells an agent when to pick it and what data it needs.
    Load container-library, then schemas.js, this file, and the <card>/<card>.js files you use.
 
      csod.statCards.mount(el, 'waterfall-chart-card', data, { look: 'light' });   // or 'dark'. It throws if the data breaks the card's schema
@@ -22,6 +22,7 @@ function walk(s, v, at, out) {
   if ('const' in s && v !== s.const) return out.push(at + ' must be ' + JSON.stringify(s.const));
   if (s.type && s.type !== k) return out.push(at + ' must be ' + (/^[aeiou]/.test(s.type) ? 'an ' : 'a ') + s.type);
   if (k === 'number' && !isFinite(v)) return out.push(at + ' must be a finite number');
+  if ('maximum' in s && k === 'number' && v > s.maximum) out.push(at + ' must be at most ' + s.maximum);
   if (s.enum && s.enum.indexOf(v) < 0) out.push(at + ' must be one of ' + s.enum.join(', '));
   if (k === 'number' && 'minimum' in s && v < s.minimum) out.push(at + ' must be at least ' + s.minimum);
   if (k === 'number' && 'exclusiveMinimum' in s && v <= s.exclusiveMinimum) out.push(at + ' must be more than ' + s.exclusiveMinimum);
@@ -48,13 +49,20 @@ S.check = function (name, data) {
    Pick one with mount(el, name, data, { look: 'dark' }); anything in opts.design wins over it. */
 S.looks = {
   light: { theme: 'light', shellOpacity: .4, shellBlur: 10, shellSaturate: 1.15, shellBrightness: 1.04, shellRefraction: 16, shellBevel: 1.3, shellShadow: .14, shellRadius: 28,
-    muted: '#374151', gridOpacity: .26, lineOpacity: .2, railOpacity: .12, tableButtonFill: .32, controlOpacity: .34, outlineOpacity: .2 },
+    innerOpacity: .42, innerTint: 0, innerShadow: .05, tileBlur: 4, muted: '#374151', gridOpacity: .26, lineOpacity: .2, railOpacity: .12, tableButtonFill: .32, controlOpacity: .34, outlineOpacity: .2 },
   dark: Object.assign({}, (C.containerLooks || {}).glass, { shellBlur: 12, shellRefraction: 16, shellBevel: 1.3, shellRadius: 28 }),
   clean: {}   // solid white, for a plain page
 };
 S.design = function (o) { return Object.assign({}, S.looks[(o || {}).look] || S.looks.light, (o || {}).design); };
 /* fields every card shares */
 S.base = function (d) { return { title: d.title || '', sub: d.subtitle || '', note: d.note || '', format: d.unit || 'number' }; };
+/* a card or a text panel inside another card (text-and-chart-card, split-card) */
+S.part = function (name, data) { return name === 'text' ? { type: 'text', data: { kicker: data.kicker, title: data.title, statement: data.statement, body: data.body, steps: data.points, source: data.source } } : { type: cards[name].type, data: Object.assign(S.base(data), cards[name].map(data)) }; };
+S.checkPart = function (name, data, at, bad) {
+  if (name === 'text') { if (!data.title && !data.statement && !data.body && !data.points) bad(at + ' needs a title, statement, body or points'); return; }
+  if (!cards[name] || !S.schemas[name]) return bad(name + ' is not loaded; add ' + name + '/' + name + '.js to the page');
+  S.check(name, data).forEach(function (m) { bad(at + ': ' + m); });
+};
 S.mount = function (el, name, data, opts) {
   var bad = S.check(name, data); if (bad.length) throw new Error(name + ': ' + bad.join('; '));
   var c = cards[name], m = C.mountContainer(el, Object.assign({}, opts, { design: S.design(opts), type: c.type, data: Object.assign(S.base(data), c.map(data)) }));

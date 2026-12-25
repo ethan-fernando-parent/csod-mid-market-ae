@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "multi-line-chart-card/schema.json",
+  "title": "Multi-line chart card",
+  "description": "Follows two to four related series over the same periods, each line named at its end. It suits comparing pace and direction: which series leads, which is catching up and where they cross.",
+  "use_when": "Comparing continuous trends, trajectories, or rates of change across 2-4 related series over the same ordered time intervals.",
+  "avoid_when": "Unordered categories or more than 4-5 overlapping lines (use small-multiples-card instead).",
+  "data_constraints": [
+    "2 to 4 series and 3 to 36 ordered, evenly spaced periods.",
+    "Every series has exactly one value per time label.",
+    "All series share one unit. Values are zero or more."
+  ],
+  "required_fields": [
+    "time_labels[]",
+    "series[{name, values[]}]"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "time_labels",
+    "series"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Card heading. State the finding, not the chart type."
+    },
+    "subtitle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 110,
+      "description": "One line on what is measured, for whom and over what period."
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "description": "Source or assumption, shown under the chart. Say so if the figures are illustrative."
+    },
+    "time_labels": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 36,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 10,
+        "description": "Period label."
+      },
+      "description": "Periods, oldest first."
+    },
+    "series": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "values"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 28,
+            "description": "Series name, shown at the end of its line."
+          },
+          "values": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 36,
+            "items": {
+              "type": "number"
+            },
+            "description": "One number per label, in the same order."
+          }
+        }
+      },
+      "description": "The series to compare."
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "number",
+        "percent",
+        "money",
+        "hours"
+      ],
+      "description": "How figures are written: 1,300, 44%, $460,000 or 64 hrs. Percent values are whole numbers, so 44 means 44%. Default: number."
+    }
+  },
+  "examples": [
+    {
+      "title": "Three businesses, converging on one standard",
+      "subtitle": "Compliance training complete, by month after launch",
+      "unit": "percent",
+      "time_labels": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9",
+        "M10",
+        "M11",
+        "M12"
+      ],
+      "series": [
+        {
+          "name": "Entity A",
+          "values": [
+            56,
+            60,
+            67,
+            74,
+            80,
+            84,
+            88,
+            91,
+            93,
+            95,
+            96,
+            97
+          ]
+        },
+        {
+          "name": "Entity B",
+          "values": [
+            31,
+            34,
+            41,
+            50,
+            58,
+            66,
+            72,
+            77,
+            81,
+            85,
+            88,
+            90
+          ]
+        },
+        {
+          "name": "Entity C",
+          "values": [
+            44,
+            45,
+            47,
+            53,
+            61,
+            65,
+            70,
+            72,
+            75,
+            78,
+            80,
+            82
+          ]
+        }
+      ],
+      "note": "Illustrative trajectory."
+    }
+  ]
+}

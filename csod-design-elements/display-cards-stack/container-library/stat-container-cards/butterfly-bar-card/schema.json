@@ -1,0 +1,247 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "butterfly-bar-card/schema.json",
+  "title": "Butterfly bar card",
+  "description": "Mirrors two cohorts left and right of one axis, category by category. It suits seeing where two groups differ. target_view adds a second tab that shows how far each result sits from its target.",
+  "use_when": "Comparing two opposing cohorts, paired metrics, or actual-vs-variance distributions mirrored left and right around a shared central axis.",
+  "avoid_when": "More than two cohorts exist or categories do not share a comparable scale.",
+  "data_constraints": [
+    "Exactly 2 series and 2 to 10 categories.",
+    "Each series has exactly one value per category, zero or more.",
+    "Both sides share one unit and scale.",
+    "target_view is optional and compares an actual with a target per item."
+  ],
+  "required_fields": [
+    "categories[]",
+    "left_series{name, values[]}",
+    "right_series{name, values[]}"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "categories",
+    "left_series",
+    "right_series"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Card heading. State the finding, not the chart type."
+    },
+    "subtitle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 110,
+      "description": "One line on what is measured, for whom and over what period."
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "description": "Source or assumption, shown under the chart. Say so if the figures are illustrative."
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 10,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 28,
+        "description": "Category name."
+      },
+      "description": "Rows, in reading order."
+    },
+    "left_series": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "values"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 26,
+          "description": "Name of the left cohort."
+        },
+        "values": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 10,
+          "items": {
+            "type": "number"
+          },
+          "description": "One number per category, in the same order."
+        }
+      }
+    },
+    "right_series": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "values"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 26,
+          "description": "Name of the right cohort."
+        },
+        "values": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 10,
+          "items": {
+            "type": "number"
+          },
+          "description": "One number per category, in the same order."
+        }
+      }
+    },
+    "view_label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 18,
+      "description": "Tab name of the main view when target_view is used. Default: Two groups."
+    },
+    "target_view": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "items"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 18,
+          "description": "Tab name. Default: Against target."
+        },
+        "items": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "actual",
+              "target"
+            ],
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 28,
+                "description": "Item name."
+              },
+              "actual": {
+                "type": "number",
+                "description": "The result."
+              },
+              "target": {
+                "type": "number",
+                "description": "What it is measured against."
+              }
+            }
+          },
+          "description": "Results to compare with a target."
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "number",
+            "percent",
+            "money",
+            "hours"
+          ],
+          "description": "How figures are written: 1,300, 44%, $460,000 or 64 hrs. Percent values are whole numbers, so 44 means 44%. Default: number."
+        }
+      },
+      "description": "A second tab showing variance from target."
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "number",
+        "percent",
+        "money",
+        "hours"
+      ],
+      "description": "How figures are written: 1,300, 44%, $460,000 or 64 hrs. Percent values are whole numbers, so 44 means 44%. Default: number."
+    }
+  },
+  "examples": [
+    {
+      "title": "Why people leave, and where retention stands",
+      "unit": "percent",
+      "view_label": "Two groups",
+      "categories": [
+        "Shift pattern",
+        "No clear training path",
+        "Pay",
+        "Supervisor",
+        "Commute"
+      ],
+      "left_series": {
+        "name": "First-year staff",
+        "values": [
+          31,
+          27,
+          22,
+          12,
+          8
+        ]
+      },
+      "right_series": {
+        "name": "Longer-serving staff",
+        "values": [
+          19,
+          14,
+          34,
+          21,
+          12
+        ]
+      },
+      "target_view": {
+        "label": "Against target",
+        "unit": "percent",
+        "items": [
+          {
+            "label": "Entity A retention",
+            "actual": 74,
+            "target": 70
+          },
+          {
+            "label": "Entity B retention",
+            "actual": 55,
+            "target": 70
+          },
+          {
+            "label": "Entity C retention",
+            "actual": 63,
+            "target": 70
+          },
+          {
+            "label": "Induction on time",
+            "actual": 81,
+            "target": 75
+          },
+          {
+            "label": "Leaders trained",
+            "actual": 48,
+            "target": 60
+          }
+        ]
+      },
+      "note": "Illustrative figures."
+    }
+  ]
+}

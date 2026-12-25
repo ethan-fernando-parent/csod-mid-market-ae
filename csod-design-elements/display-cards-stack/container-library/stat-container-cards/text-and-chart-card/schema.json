@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "text-and-chart-card/schema.json",
+  "title": "Text and chart card",
+  "description": "Sets a short argument beside the chart that proves it, in one container. It suits a claim that needs both: the reasoning on the left and any approved chart on the right.",
+  "use_when": "Pairing a structured data visualization directly alongside explanatory prose, key takeaways, or bulleted narrative inside a single unified container.",
+  "avoid_when": "The chart stands alone without supporting commentary or dense full-width visual space is required.",
+  "data_constraints": [
+    "narrative_text is one short paragraph. takeaways adds up to 5 numbered points.",
+    "chart_type is one of the listed cards, and chart_data must pass that card's own schema.",
+    "The chart gets half the width, so keep labels short and categories few.",
+    "That card's script must be loaded as well."
+  ],
+  "required_fields": [
+    "title",
+    "narrative_text",
+    "chart_type",
+    "chart_data"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "narrative_text",
+    "chart_type",
+    "chart_data"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Card heading. State the finding, not the chart type."
+    },
+    "subtitle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 110,
+      "description": "One line on what is measured, for whom and over what period."
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "description": "Source or assumption, shown under the chart. Say so if the figures are illustrative."
+    },
+    "narrative_text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 320,
+      "description": "The argument, in a sentence or two. Wrap key words in **double asterisks**."
+    },
+    "takeaways": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 90,
+        "description": "One takeaway."
+      },
+      "description": "Numbered points under the text."
+    },
+    "chart_type": {
+      "type": "string",
+      "enum": [
+        "pie-chart-card",
+        "donut-chart-card",
+        "waffle-chart-card",
+        "column-chart-card",
+        "clustered-column-chart-card",
+        "stacked-column-card",
+        "horizontal-bar-chart-card",
+        "line-chart-card",
+        "multi-line-chart-card",
+        "bullet-graph-card",
+        "funnel-card",
+        "funding-bar-card"
+      ],
+      "description": "Which stat card to draw. Choose it by that card's own use_when."
+    },
+    "chart_data": {
+      "type": "object",
+      "description": "The data for that card, following its own schema.json."
+    }
+  },
+  "examples": [
+    {
+      "title": "Three sources of value",
+      "narrative_text": "Most of the return comes from **roles filled from within**.",
+      "takeaways": [
+        "Fewer leavers to replace",
+        "Fewer external robotics hires",
+        "Admin hours returned to the P&C team"
+      ],
+      "chart_type": "horizontal-bar-chart-card",
+      "chart_data": {
+        "title": "Where the value comes from",
+        "subtitle": "Modelled value a year",
+        "unit": "money",
+        "items": [
+          {
+            "label": "Robotics hiring avoided",
+            "value": 320000
+          },
+          {
+            "label": "Turnover savings",
+            "value": 140000
+          },
+          {
+            "label": "P&C hours freed (not cash)",
+            "value": 50700
+          }
+        ],
+        "note": "Illustrative planning model."
+      }
+    }
+  ]
+}

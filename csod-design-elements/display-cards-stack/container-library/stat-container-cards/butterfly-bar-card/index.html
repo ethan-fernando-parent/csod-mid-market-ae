@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Butterfly bar card</title>
+<link rel="stylesheet" href="../../liquid-controls.css">
+<link rel="stylesheet" href="../../container-library.css">
+<style>body{margin:0;min-height:100vh;box-sizing:border-box;padding:48px max(2.4vw,18px)}#bg{position:fixed;inset:0;z-index:-1;background:url(../../vendor/liquid-glass/wallpapers/indigo.svg) center/cover}</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<div id="card"></div>
+<script src="../../liquid-controls.js"></script>
+<script src="../../container-library.js"></script>
+<script src="../schemas.js"></script>
+<script src="../stat-container-cards.js"></script>
+<script src="../card-background.js"></script>
+<script src="butterfly-bar-card.js"></script>
+<script>var ask = new URLSearchParams(location.search); /* ?look=light&bg=csod-galaxy */
+csod.statCards.mount(document.getElementById('card'), 'butterfly-bar-card', csod.statCards.schemas['butterfly-bar-card'].examples[0], { look: ask.get('look') || (ask.get('bg') ? 'light' : 'dark') });
+csod.cardBackground(document.getElementById('bg'), ask.get('bg'));</script>
+</body>
+</html>

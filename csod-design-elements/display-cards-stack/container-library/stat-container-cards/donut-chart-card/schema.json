@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "donut-chart-card/schema.json",
+  "title": "Donut chart card",
+  "description": "Divides one total into two to five parts around an open centre that carries the single figure to remember. It suits a breakdown with one headline, such as the share that has reached a state.",
+  "use_when": "Showing part-to-whole proportions (2-5 categories) while surfacing a single headline summary metric inside the center cutout.",
+  "avoid_when": "More than 5 categories, multi-series comparisons, or when no meaningful center KPI exists.",
+  "data_constraints": [
+    "2 to 5 slices, each above zero.",
+    "The slices are the whole of one total and do not overlap.",
+    "Percentages must add up to 100.",
+    "center_metric is written out as it should appear, up to 7 characters, and must agree with the slices."
+  ],
+  "required_fields": [
+    "center_metric",
+    "center_label",
+    "slices[{label, value}]"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "center_metric",
+    "center_label",
+    "slices"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Card heading. State the finding, not the chart type."
+    },
+    "subtitle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 110,
+      "description": "One line on what is measured, for whom and over what period."
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "description": "Source or assumption, shown under the chart. Say so if the figures are illustrative."
+    },
+    "center_metric": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 7,
+      "description": "The headline figure, already formatted, such as 78% or 1,300."
+    },
+    "center_label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16,
+      "description": "What the headline figure is."
+    },
+    "slices": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "value"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "description": "Category name."
+          },
+          "value": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Size of the part, in the card's unit."
+          }
+        }
+      },
+      "description": "The parts, largest first. Shares are worked out from the values."
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "number",
+        "percent",
+        "money",
+        "hours"
+      ],
+      "description": "How figures are written: 1,300, 44%, $460,000 or 64 hrs. Percent values are whole numbers, so 44 means 44%. Default: number."
+    }
+  },
+  "examples": [
+    {
+      "title": "How much of the workforce is audit-ready?",
+      "subtitle": "Licence and training records across 1,300 staff",
+      "center_metric": "78%",
+      "center_label": "current",
+      "slices": [
+        {
+          "label": "Current",
+          "value": 1014
+        },
+        {
+          "label": "Expires within 60 days",
+          "value": 169
+        },
+        {
+          "label": "Overdue",
+          "value": 117
+        }
+      ],
+      "note": "Illustrative figures."
+    }
+  ]
+}

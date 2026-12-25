@@ -1,0 +1,283 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sankey-card/schema.json",
+  "title": "Sankey card",
+  "description": "Draws quantities as ribbons from sources, through any middle stages, to destinations. It suits showing where a total ends up. Pointing at a ribbon or a block follows its path.",
+  "use_when": "Visualizing volume, flow, or redistribution moving from source nodes through intermediate stages to destination nodes.",
+  "avoid_when": "No quantitative transfer occurs between nodes or there are too many crossing links to remain readable.",
+  "data_constraints": [
+    "2 to 4 stages, worked out from the links, with up to 6 nodes in a stage and 5 sources.",
+    "1 to 30 links, each above zero. No link may loop back.",
+    "Every node has a unique id and label and at least one link.",
+    "A middle node cannot send out more than it receives.",
+    "All links share one unit."
+  ],
+  "required_fields": [
+    "nodes[{id, label}]",
+    "links[{source, target, value}]"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "nodes",
+    "links"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Card heading. State the finding, not the chart type."
+    },
+    "subtitle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 110,
+      "description": "One line on what is measured, for whom and over what period."
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "description": "Source or assumption, shown under the chart. Say so if the figures are illustrative."
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 18,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "description": "Short id used by links."
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 18,
+            "description": "Name shown beside the block."
+          }
+        }
+      },
+      "description": "Every block. Within a stage they are drawn in this order."
+    },
+    "links": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "target",
+          "value"
+        ],
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "description": "id of the node it leaves."
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "description": "id of the node it reaches."
+          },
+          "value": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "How much moves."
+          }
+        }
+      },
+      "description": "The flows."
+    },
+    "stage_labels": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 18,
+        "description": "Stage heading."
+      },
+      "description": "One heading per stage, left to right."
+    },
+    "value_label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20,
+      "description": "What is moving, for the table heading. Default: Value."
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "number",
+        "percent",
+        "money",
+        "hours"
+      ],
+      "description": "How figures are written: 1,300, 44%, $460,000 or 64 hrs. Percent values are whole numbers, so 44 means 44%. Default: number."
+    }
+  },
+  "examples": [
+    {
+      "title": "Where 400 changing roles go",
+      "subtitle": "Roles over 18 months",
+      "stage_labels": [
+        "Today",
+        "Pathway",
+        "In 18 months"
+      ],
+      "value_label": "Roles",
+      "nodes": [
+        {
+          "id": "picking",
+          "label": "Manual picking"
+        },
+        {
+          "id": "packing",
+          "label": "Packing"
+        },
+        {
+          "id": "dispatch",
+          "label": "Dispatch"
+        },
+        {
+          "id": "operator",
+          "label": "Robot operator"
+        },
+        {
+          "id": "technician",
+          "label": "Technician"
+        },
+        {
+          "id": "leader",
+          "label": "Team leader"
+        },
+        {
+          "id": "redeployed",
+          "label": "Redeployed"
+        },
+        {
+          "id": "robotic",
+          "label": "Robotic sites"
+        },
+        {
+          "id": "other",
+          "label": "Other sites"
+        }
+      ],
+      "links": [
+        {
+          "source": "picking",
+          "target": "operator",
+          "value": 150
+        },
+        {
+          "source": "picking",
+          "target": "technician",
+          "value": 30
+        },
+        {
+          "source": "picking",
+          "target": "leader",
+          "value": 15
+        },
+        {
+          "source": "picking",
+          "target": "redeployed",
+          "value": 25
+        },
+        {
+          "source": "packing",
+          "target": "operator",
+          "value": 70
+        },
+        {
+          "source": "packing",
+          "target": "technician",
+          "value": 20
+        },
+        {
+          "source": "packing",
+          "target": "leader",
+          "value": 10
+        },
+        {
+          "source": "packing",
+          "target": "redeployed",
+          "value": 10
+        },
+        {
+          "source": "dispatch",
+          "target": "operator",
+          "value": 20
+        },
+        {
+          "source": "dispatch",
+          "target": "technician",
+          "value": 20
+        },
+        {
+          "source": "dispatch",
+          "target": "leader",
+          "value": 15
+        },
+        {
+          "source": "dispatch",
+          "target": "redeployed",
+          "value": 15
+        },
+        {
+          "source": "operator",
+          "target": "robotic",
+          "value": 220
+        },
+        {
+          "source": "operator",
+          "target": "other",
+          "value": 20
+        },
+        {
+          "source": "technician",
+          "target": "robotic",
+          "value": 65
+        },
+        {
+          "source": "technician",
+          "target": "other",
+          "value": 5
+        },
+        {
+          "source": "leader",
+          "target": "robotic",
+          "value": 30
+        },
+        {
+          "source": "leader",
+          "target": "other",
+          "value": 10
+        },
+        {
+          "source": "redeployed",
+          "target": "other",
+          "value": 50
+        }
+      ],
+      "note": "Illustrative plan for 400 roles."
+    }
+  ]
+}

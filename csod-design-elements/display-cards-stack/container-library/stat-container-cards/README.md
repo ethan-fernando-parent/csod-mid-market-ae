@@ -1,6 +1,6 @@
 # stat-container-cards
 
-Ten chart cards for customer proposals. Each card has a schema that says when to use it, when to avoid it, and what data it needs.
+22 chart cards for customer proposals. Each card has a schema that says when to use it, when to avoid it, and what data it needs.
 
 | Card | Use when | Avoid when |
 |---|---|---|
@@ -14,6 +14,18 @@ Ten chart cards for customer proposals. Each card has a schema that says when to
 | `line-chart-card/` | Tracking continuous trends, trajectories, or rates of change across ordered time intervals (1-4 series). | Unordered categories or more than 4-5 overlapping series. |
 | `funding-bar-card/` | Displaying proportional allocation of a fixed numeric total across named segments or phases. | Unrelated values that do not share a parent total. |
 | `switchable-chart-card/` | Presenting 2-3 alternate views or lenses of the same underlying dataset inside a single toggleable container. | Only one useful representation exists for the data. |
+| `pie-chart-card/` | Showing simple part-to-whole proportions of a single total across 2-5 distinct categories. | More than 5 categories, values that are very close in size, or data that does not sum to 100%. |
+| `donut-chart-card/` | Showing part-to-whole proportions (2-5 categories) while surfacing a single headline summary metric inside the center cutout. | More than 5 categories, multi-series comparisons, or when no meaningful center KPI exists. |
+| `multi-line-chart-card/` | Comparing continuous trends, trajectories, or rates of change across 2-4 related series over the same ordered time intervals. | Unordered categories or more than 4-5 overlapping lines (use small-multiples-card instead). |
+| `stacked-column-card/` | Showing how a total changes across discrete categories or time periods while simultaneously breaking each total down into 2-4 constituent parts. | Precise comparison of middle/upper segment heights is required (use clustered-column-chart-card instead). |
+| `waffle-chart-card/` | Representing a percentage, completion ratio, or 2-3 part proportion as an intuitive 10x10 discrete grid of units. | Comparing many categories, large exact integers, or time-series trends. |
+| `slope-and-dumbbell-card/` | Highlighting the magnitude and direction of change (delta) between exactly two states, points in time, or groups across multiple items. | More than two states/time points exist (use multi-line-chart or small-multiples-card instead). |
+| `bullet-graph-card/` | Measuring a single actual value against qualitative performance ranges (e.g. low, mid, high) and a discrete target threshold marker. | Showing multi-period historical trends or categorical breakdowns without a target. |
+| `inline-sparklines-card/` | Embedding an ultra-compact, axis-free trend curve directly inside a metric pill, KPI header, or table row to show quick directional momentum. | Exact intermediate values, axis ticks, or multi-series comparisons are needed. |
+| `butterfly-bar-card/` | Comparing two opposing cohorts, paired metrics, or actual-vs-variance distributions mirrored left and right around a shared central axis. | More than two cohorts exist or categories do not share a comparable scale. |
+| `sankey-card/` | Visualizing volume, flow, or redistribution moving from source nodes through intermediate stages to destination nodes. | No quantitative transfer occurs between nodes or there are too many crossing links to remain readable. |
+| `text-and-chart-card/` | Pairing a structured data visualization directly alongside explanatory prose, key takeaways, or bulleted narrative inside a single unified container. | The chart stands alone without supporting commentary or dense full-width visual space is required. |
+| `split-card/` | Dividing a single container into two balanced side-by-side panels to juxtapose two complementary views, datasets, or states. | More than two items need equal horizontal space or content requires full-width readability. |
 
 ## Choosing a card (for agents)
 
@@ -25,9 +37,15 @@ Ten chart cards for customer proposals. Each card has a schema that says when to
 Some choices sit close together:
 
 - One short series: `column-chart-card`. More than 7 items: `lollipop-card`. Long labels: `horizontal-bar-chart-card`.
-- Two or three series: `clustered-column-chart-card` for categories, `line-chart-card` for time.
+- Two or three series: `clustered-column-chart-card` for categories, `multi-line-chart-card` for time.
 - The same trend for four or more segments: `small-multiples-card`, not a crowded line chart.
-- Parts of one total: `funding-bar-card`. Steps that raise and lower a total: `waterfall-chart-card`.
+- One series over time, or a trend against a reference line: `line-chart-card`.
+- Parts of one total: `pie-chart-card` for the split alone, `donut-chart-card` with a headline figure, `waffle-chart-card` for a percentage people can count, `funding-bar-card` for a budget, `stacked-column-card` when the total also changes.
+- Exactly two states: `slope-and-dumbbell-card`. Two groups: `butterfly-bar-card`. A result against a target: `bullet-graph-card`.
+- A chart with words beside it: `text-and-chart-card`. Two charts, or a chart and one statement: `split-card`.
+- Steps that raise and lower a total: `waterfall-chart-card`.
+
+`text-and-chart-card` and `split-card` draw other cards inside them. Load the script of each card they use as well.
 
 ## Glass
 
@@ -55,7 +73,7 @@ The previews open on the approved background. `card-background.js` can put any e
 - `<card>/index.html`: the card on its own, with its example data.
 - `manifest.json`, `schemas.js`: generated from the schemas. Run `node build.mjs` after editing one.
 - `card-background.js`: the optional dynamic backgrounds.
-- `index.html`: all ten cards on one page.
+- `index.html`: all 22 cards on one page, each with its use case, and menus for the glass, background, navigation bar, product and roadmap.
 
 The charts are drawn by the `container-library` folder this one sits in.
 

@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "slope-and-dumbbell-card/schema.json",
+  "title": "Slope and dumbbell card",
+  "description": "Shows each item at two states and joins them, with a switch between a slope view and a dumbbell view. It suits showing which items moved most, and in which direction.",
+  "use_when": "Highlighting the magnitude and direction of change (delta) between exactly two states, points in time, or groups across multiple items.",
+  "avoid_when": "More than two states/time points exist (use multi-line-chart or small-multiples-card instead).",
+  "data_constraints": [
+    "2 to 8 items, each with one start and one end value.",
+    "All values share one unit and scale, and are zero or more.",
+    "start_label and end_label name the same two states for every item."
+  ],
+  "required_fields": [
+    "start_label",
+    "end_label",
+    "items[{label, start_value, end_value}]"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "start_label",
+    "end_label",
+    "items"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Card heading. State the finding, not the chart type."
+    },
+    "subtitle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 110,
+      "description": "One line on what is measured, for whom and over what period."
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "description": "Source or assumption, shown under the chart. Say so if the figures are illustrative."
+    },
+    "start_label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20,
+      "description": "Name of the first state."
+    },
+    "end_label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20,
+      "description": "Name of the second state."
+    },
+    "items": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "start_value",
+          "end_value"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 22,
+            "description": "Item name."
+          },
+          "start_value": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Value in the first state."
+          },
+          "end_value": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Value in the second state."
+          }
+        }
+      },
+      "description": "The items to compare."
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "number",
+        "percent",
+        "money",
+        "hours"
+      ],
+      "description": "How figures are written: 1,300, 44%, $460,000 or 64 hrs. Percent values are whole numbers, so 44 means 44%. Default: number."
+    }
+  },
+  "examples": [
+    {
+      "title": "What changes in the first year",
+      "unit": "percent",
+      "start_label": "Before",
+      "end_label": "After",
+      "items": [
+        {
+          "label": "Audit evidence",
+          "start_value": 44,
+          "end_value": 98
+        },
+        {
+          "label": "Renewals on time",
+          "start_value": 62,
+          "end_value": 95
+        },
+        {
+          "label": "Induction on time",
+          "start_value": 48,
+          "end_value": 85
+        },
+        {
+          "label": "Leaders trained",
+          "start_value": 20,
+          "end_value": 80
+        },
+        {
+          "label": "First-year stay",
+          "start_value": 62,
+          "end_value": 72
+        }
+      ],
+      "note": "Illustrative targets."
+    }
+  ]
+}
