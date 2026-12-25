@@ -27,7 +27,7 @@
       "type": "string",
       "minLength": 1,
       "maxLength": 28,
-      "description": "Small label above the text, such as the chapter or topic."
+      "description": "Small label above the title, such as the chapter or topic. Every word is shown with a capital first letter."
     },
     "body": {
       "type": "string",
@@ -50,7 +50,7 @@
   },
   "examples": [
     {
-      "kicker": "Diagnostic check",
+      "kicker": "Diagnostic Check",
       "body": "Where is the sharpest operational friction today: protecting the retail audit, absorbing 38% turnover, or preparing 400 roles for robotics?",
       "action": "Open the ROI calculator",
       "href": "#roi-calculator"

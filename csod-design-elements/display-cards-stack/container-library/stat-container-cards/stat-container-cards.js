@@ -7,7 +7,7 @@
 (function () {
 'use strict';
 var C = window.csod = window.csod || {};
-/* one set of cards: csod.statCards here, csod.textCards in ../text-container-cards. looks holds what a set changes in the shared glass */
+/* one set of cards: csod.statCards here, csod.textCards in ../text-container-card. looks holds what a set changes in the shared glass */
 C.cardSet = function (id, looks) {
 var S = C[id] = C[id] || {}, cards = {};
 S.schemas = S.schemas || {};

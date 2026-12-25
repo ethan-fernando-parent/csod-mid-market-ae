@@ -30,8 +30,10 @@
 .cl h1.cl-h{font-size:min(var(--cl-titleSize),10cqi);line-height:1.08}
 .cl .cl-h3{font-size:var(--cl-bodySize);font-weight:var(--cl-titleWeight);line-height:1.3}
 .cl-sub{color:var(--cl-muted)}
+.cl .cl-lead{font-size:calc(var(--cl-bodySize)*1.12)}
 .cl .cl-big{font-size:min(var(--cl-headingSize),7cqi);line-height:1.35;max-width:calc(var(--cl-measure)*.8);text-wrap:balance}
 .cl .cl-note{font-size:var(--cl-labelSize);color:var(--cl-muted)}
+.cl .cl-tag{font-size:var(--cl-labelSize);color:var(--cl-accentText);font-weight:var(--cl-titleWeight);line-height:1.35}
 .cl-fig{display:inline-block;font-size:min(var(--cl-figureSize),13cqi);font-weight:var(--cl-figureWeight);line-height:1.1;letter-spacing:var(--cl-titleTracking);color:var(--cl-figureColor);white-space:nowrap}
 .cl[data-align=center] .cl-head,.cl[data-align=center] .cl-in>p{justify-items:center;text-align:center;margin-inline:auto}
 
@@ -185,6 +187,17 @@
 .cl-pan{opacity:0;transform:translateY(8px);transition:opacity calc(var(--cl-openTime)*.6),transform var(--cl-openTime) var(--ease)}
 .cl-pan.on{opacity:1;transform:none}
 
+/* accordion */
+.cl-acc{display:flex;flex-direction:column;gap:var(--cl-itemGap)}
+.cl .cl-acc .it{gap:0;flex:none}
+.cl-acc button{display:flex;width:100%;align-items:center;gap:16px;border:0;background:none;padding:4px 0;text-align:left}
+.cl-acc .t{flex:1;font-weight:var(--cl-titleWeight)}
+.cl-acc button>i{flex:none;width:14px;height:14px;background:linear-gradient(var(--cl-accent),var(--cl-accent)) center/100% 2px no-repeat,linear-gradient(var(--cl-accent),var(--cl-accent)) center/2px 100% no-repeat;transition:transform var(--cl-openTime) var(--ease)}
+.cl-acc .open button>i{transform:rotate(135deg)}
+.cl-acc .bd{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows var(--cl-openTime) var(--ease),opacity var(--cl-openTime)}
+.cl-acc .open .bd{grid-template-rows:1fr;opacity:1}
+.cl-acc .bd>div{overflow:hidden;display:grid;gap:6px}.cl-acc .bd p:first-child{padding-top:8px}.cl-acc .imp{color:var(--cl-accentText)}
+
 /* tabs */
 .cl-tabs{display:flex;flex-wrap:wrap;gap:4px;justify-self:start;align-self:flex-start;padding:4px;border-radius:26px;background:rgb(var(--w)/.4);box-shadow:inset 0 0 0 1px var(--line)}
 .cl-tabs button{border:0;background:none;padding:9px 18px;border-radius:999px;font-size:calc(var(--cl-bodySize)*.92);transition:background .3s,color .3s}
@@ -221,6 +234,7 @@
 .cl-search{font:inherit;font-size:var(--cl-controlText);padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:rgb(var(--w)/.7);color:inherit}
 .cl-find ul{display:grid;align-content:start}.cl .cl-find li{display:grid;grid-template-columns:1fr 1.3fr;gap:var(--cl-gap);padding:var(--cl-itemGap) 0}.cl .cl-find li[hidden]{display:none}.cl-find .none{padding:var(--cl-itemGap) 0}
 .cl:is([data-inner=tile],[data-inner=glass]) :is(.cl-find ul,.cl-rows){gap:8px}.cl:is([data-inner=tile],[data-inner=glass]) :is(.cl-find li,.cl-rows>.cl-item){padding:var(--cl-itemGap) var(--cl-itemPadding)}.cl .ag-sheet__content{padding-bottom:16px}
+.cl-dock{display:flex;justify-content:center}
 .cl .cl-btn{color:#fff}.cl-choose{display:flex;flex-wrap:wrap;gap:12px}.cl-choose>.cl-btn{border:0}.cl .cl-choose>.cl-btn[aria-pressed=false]{background:rgb(var(--w)/.7);color:var(--cl-ink)}
 
 /* tooltip */
@@ -258,6 +272,8 @@
   .cl-flow .cl-fig{font-size:min(calc(var(--cl-figureSize)*.8),11cqi)}
   .cl-btn{align-self:flex-start}
   .cl .cl-find li{grid-template-columns:minmax(0,1fr);gap:6px}
+  .cl-tag{white-space:normal}
+  .cl-acc button{flex-wrap:wrap}.cl-acc .t{flex:1 1 60%}.cl-acc .cl-tag{order:3;flex-basis:100%}
 }
 /* wide charts keep their proportions and scroll sideways on a phone */
 @container (max-width:680px){.cl-gwrap>.cl-wide{min-width:600px}.cl-pie{gap:var(--cl-gap)}.cl-bul{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.cl-bul .trk{grid-column:1/3;grid-row:2}
@@ -271,8 +287,8 @@
    Text    always starts at the left edge of its column */
 .cl-tx{--u:calc(var(--cl-bodySize)*.5);--gut:calc(var(--u)*8);gap:calc(var(--u)*4)}
 .cl .cl-tx :is(p,h1,h2,h3,li,b,span):where(:not([class*=ag-],.cl-sr,.cl-liq *)){text-align:left}
-.cl .cl-tx :is(p,h3,.cl-h3,.cl-sub,.cl-cap){font-size:var(--cl-bodySize);line-height:calc(var(--u)*3);max-width:none;letter-spacing:var(--cl-bodyTracking);text-wrap:pretty}
-.cl .cl-tx :is(.cl-kick,.cl-note,.cl-tag,.cl-cap){font-size:var(--cl-kickerSize);line-height:calc(var(--u)*3)}
+.cl .cl-tx :is(p,h3,.cl-h3,.cl-sub){font-size:var(--cl-bodySize);line-height:calc(var(--u)*3);max-width:none;letter-spacing:var(--cl-bodyTracking);text-wrap:pretty}
+.cl .cl-tx :is(.cl-kick,.cl-note,.cl-tag){font-size:var(--cl-kickerSize);line-height:calc(var(--u)*3)}
 .cl .cl-tx .cl-h{font-size:var(--cl-headingSize);line-height:calc(var(--cl-headingSize)*4/3);font-weight:var(--cl-titleWeight);letter-spacing:var(--cl-titleTracking);text-wrap:balance}
 .cl .cl-tx :is(.cl-l,.cl-fig){--fs:min(var(--cl-figureSize),10cqi);display:block;font-size:var(--fs);line-height:calc(var(--fs)*1.2);font-weight:var(--cl-figureWeight);letter-spacing:var(--cl-titleTracking);color:var(--cl-figureColor);white-space:normal;text-wrap:pretty}
 .cl .cl-tx p.cl-l{font-weight:400}.cl .cl-tx h1.cl-l{font-weight:var(--cl-titleWeight)}
@@ -280,12 +296,31 @@
 .cl-tx :is(.cl-head,.cl-open,.cl-even>*,.cl-half>div){display:grid;gap:var(--u);align-content:start}
 .cl-tx .cl-half{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gut);align-items:first baseline}
 .cl-tx .cl-half.cl-top{align-items:end}
+.cl-tx .cl-even{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:calc(var(--u)*4) var(--gut)}
+.cl-tx .cl-even>*{position:relative}
+.cl-tx .cl-even>*+*::before{content:'';position:absolute;inset:0 auto 0 calc(var(--gut)/-2);border-left:1px solid var(--line)}
 .cl-tx .cl-pan{gap:0}
+/* one straight line splits the row in two, the same line text columns use; it runs the full height of the row */
+.cl-tx .cl-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gut);position:relative}
+.cl-tx .cl-side>div{display:grid;gap:var(--u);align-content:start}
+.cl-tx .cl-side::before{content:'';position:absolute;inset:0 auto 0 50%;border-left:1px solid var(--line)}
+.cl-tx .cl-pan>.cl-side{height:100%}
+/* on narrow cards the plain tabs show and their empty glass twin must not add a gap */
+.cl-tx>.cl-tabs:not(.off)+.cl-liq{margin-top:calc(var(--u)*-4)}
+/* a figure's cap height starts level with the text beside it */
+.cl .cl-tx .cl-side>div>.cl-fig:first-child{margin-top:calc(var(--u)*-.4)}
+.cl .cl-tx .cl-lead{max-width:calc((100% - var(--gut)*2)/3*2 + var(--gut))}
+.cl .cl-tx .cl-dock .cl-liq{width:100%}.cl .cl-tx .cl-dock :is(.ag-track--tabbar,.cl-tabs){width:100%}.cl .cl-tx .cl-dock :is(.ag-track__item,.cl-tabs button){flex:1 1 0}
 /* rows: the first starts straight under the header and the last ends on the card's padding, so top and bottom match */
+.cl-tx .cl-acc{gap:0}
 .cl-tx .line{padding:calc(var(--u)*2) 0;border-top:1px solid var(--line)}
 .cl-tx :is(.cl-acc,.cl-find ul)>.line:first-child{padding-top:0;border-top:0}.cl-tx .line:last-child{padding-bottom:0}
 .cl .cl-tx .cl-find li{display:block;padding:calc(var(--u)*2) 0}.cl .cl-tx .cl-find li:first-child{padding-top:0}.cl .cl-tx .cl-find li:last-child{padding-bottom:0}.cl .cl-tx .cl-find li[hidden]{display:none}
 .cl-tx .cl-half>div{position:relative}
+.cl .cl-tx .cl-acc button{padding:0;gap:var(--gut);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;position:relative}
+.cl-tx .cl-acc .t{font-size:var(--cl-bodySize);line-height:calc(var(--u)*3)}
+.cl-tx .cl-acc button>i{position:absolute;right:0;top:calc(var(--u)*1.5 - 7px)}
+.cl-tx .cl-acc .bd>div{display:block}.cl .cl-tx .cl-acc .bd p:first-child{padding-top:0}.cl-tx .cl-acc .fill{padding-top:var(--u);box-sizing:border-box}
 /* controls span the same grid as the text under them */
 .cl .cl-tx .cl-liq:is(.cl-GlassSegmented,.cl-GlassInput){align-self:stretch;width:100%}.cl .cl-tx .cl-liq.cl-GlassInput{align-self:end}
 .cl .cl-tx :is(.ag-track--segmented,.ag-input){width:100%}.cl .cl-tx .ag-track--segmented .ag-track__item{flex:1 1 0}
@@ -293,7 +328,13 @@
 .cl-tx .cl-choose{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:calc(var(--u)*2)}.cl .cl-tx .cl-choose .ag-button{width:100%}
 .cl-tx>:is(.cl-btn,.cl-GlassButton){align-self:flex-start}
 @container (max-width:680px){
+  .cl .cl-tx .cl-dock .ag-track--tabbar{--ag-item-w:0px}.cl .cl-tx .cl-dock .ag-track__item{min-width:0;padding-inline:4px}
+  .cl .cl-tx .cl-side{grid-template-columns:minmax(0,1fr);align-content:start}.cl-tx .cl-side::before{display:none}.cl .cl-tx .cl-lead{max-width:none}
+  .cl-tx .cl-side>div+div{border-top:1px solid var(--line);margin-top:calc(var(--u)*2);padding-top:calc(var(--u)*2)}
   .cl .cl-tx :is(.cl-half,.cl-even){grid-template-columns:minmax(0,1fr);row-gap:var(--u)}
+  .cl .cl-tx .cl-even{row-gap:0}.cl-tx .cl-even>*{padding:calc(var(--u)*2) 0;border-top:1px solid var(--line)}.cl-tx .cl-even>*+*::before{display:none}
+  .cl-tx .cl-even>:first-child{padding-top:0;border-top:0}.cl-tx .cl-even>:last-child{padding-bottom:0}
+  .cl .cl-tx .cl-acc button{grid-template-columns:minmax(0,1fr);gap:0;padding-right:32px}
   .cl-tx .cl-choose{grid-auto-flow:row;gap:var(--u)}.cl-tx .cl-half.cl-top{row-gap:calc(var(--u)*2)}
-  .cl .cl-tx .cl-tabs{align-self:stretch;width:100%}.cl .cl-tx .cl-tabs button{flex:1 1 auto}
+  .cl .cl-tx .cl-tabs{align-self:stretch;width:100%}.cl .cl-tx .cl-tabs button{flex:1 1 auto}.cl-tx .cl-dock{display:grid;grid-template-columns:minmax(0,1fr)}
 }

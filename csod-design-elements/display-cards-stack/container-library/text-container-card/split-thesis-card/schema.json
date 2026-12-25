@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "split-thesis-card/schema.json",
+  "title": "Split thesis card",
+  "description": "Sets one question beside the paragraph that answers it, under a section title, with a straight line between the two.",
+  "use_when": "Setting one question beside the short paragraph that answers it, under a section title.",
+  "avoid_when": "The argument needs more than one paragraph, or no question frames it.",
+  "data_constraints": [
+    "One question, ending in a question mark.",
+    "One paragraph of up to 280 characters that answers it.",
+    "At most three phrases wrapped in **double asterisks**."
+  ],
+  "required_fields": [
+    "title",
+    "question",
+    "body"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "question",
+    "body"
+  ],
+  "properties": {
+    "kicker": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 28,
+      "description": "Small label above the title, such as the chapter or topic. Every word is shown with a capital first letter."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "description": "Card title. Problem Identification, Operational Reality, Execution Steps and Four Operational Breakdowns are always shown with capitals; write any other title in sentence case."
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 90,
+      "description": "The question on the left. It ends with a question mark."
+    },
+    "body": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 280,
+      "description": "The answer on the right. Wrap key phrases in **double asterisks**."
+    }
+  },
+  "examples": [
+    {
+      "kicker": "Problem",
+      "title": "Problem Identification",
+      "question": "What does the current infrastructure mean downstream?",
+      "body": "Bramble has scaled to **1,300 staff** through M&A, but spreadsheets and a free LMS were built for static course storage, not for governing live compliance, harmonising **three acquisitions** or reskilling **400 workers**."
+    }
+  ]
+}

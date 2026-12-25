@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "text-columns-card/schema.json",
+  "title": "Text columns card",
+  "description": "Explains two to four related points side by side, each with a short heading, in even columns divided by straight lines.",
+  "use_when": "Presenting 2-4 parallel points of similar length and equal weight, each with a short heading.",
+  "avoid_when": "Points happen in order, differ widely in length, or number more than 4.",
+  "data_constraints": [
+    "2 to 4 columns, each with a different heading.",
+    "Every body is 1 to 2 sentences.",
+    "The longest body is at most twice the length of the shortest, so the columns stay even."
+  ],
+  "required_fields": [
+    "title",
+    "columns[{title, body}]"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "columns"
+  ],
+  "properties": {
+    "kicker": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 28,
+      "description": "Small label above the title, such as the chapter or topic. Every word is shown with a capital first letter."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "description": "Card title. Problem Identification, Operational Reality, Execution Steps and Four Operational Breakdowns are always shown with capitals; write any other title in sentence case."
+    },
+    "columns": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "body"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "Heading of the point."
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "The point, in 1 to 2 sentences."
+          }
+        }
+      },
+      "description": "The points, from left to right."
+    }
+  },
+  "examples": [
+    {
+      "kicker": "Current State",
+      "title": "Operational Reality",
+      "columns": [
+        {
+          "title": "Three acquired businesses",
+          "body": "Each one runs its own role structures, training programs and pay frameworks."
+        },
+        {
+          "title": "Nine warehouse sites",
+          "body": "There is no single, consolidated view of employee licences and certifications."
+        },
+        {
+          "title": "Floor-promoted supervisors",
+          "body": "Leaders move up from the warehouse floor without formal leadership training."
+        }
+      ]
+    }
+  ]
+}

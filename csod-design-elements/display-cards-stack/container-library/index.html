@@ -281,6 +281,12 @@ details.g>div{padding-bottom:10px}details.g[hidden]{display:none}
   var r = function (x, y, w, h, o, c) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="1.5" fill="' + (c || '#141414') + '" opacity="' + (o || .3) + '"/>'; }, O = '#FA4616', ln = function (d, w) { return '<path d="' + d + '" fill="none" stroke="#FA4616" stroke-width="' + (w || 1.6) + '"/>'; };
   var hd = r(6, 5, 18, 3, .7), B = '#2B6CB0', dot = function (x, y, q) { return '<circle cx="' + x + '" cy="' + y + '" r="' + q + '" fill="#FA4616"/>'; };
   var SK = {
+    'tab-bar-deck': r(6, 5, 12, 5, 1, O) + r(6, 13, 26, 2) + '<rect x="9" y="20" width="28" height="8" rx="4" fill="#141414" opacity=".15"/><rect x="10" y="21" width="9" height="6" rx="3" fill="#FA4616"/>',
+    'tabs': r(6, 6, 9, 4, 1, O) + r(17, 6, 9, 4) + r(28, 6, 9, 4) + r(6, 15, 24, 3, .6) + r(6, 21, 32, 2),
+    'accordion': r(6, 6, 34, 9, .25, O) + r(6, 18, 34, 3) + r(6, 24, 34, 3),
+    'text-columns': hd + [6, 19, 32].map(function (x) { return r(x, 13, 7, 2.4, .65) + r(x, 18, 9, 1.8) + r(x, 22, 8, 1.8); }).join(''),
+    'split-thesis': r(6, 11, 14, 4, .75) + r(6, 18, 11, 2) + r(23, 8, 1.4, 16, 1, O) + r(28, 10, 13, 2) + r(28, 15, 13, 2) + r(28, 20, 9, 2),
+    'hero-statement': r(6, 5, 24, 5, .75) + r(6, 13, 30, 2) + r(6, 17, 26, 2) + r(6, 24, 9, 4, 1, O) + r(19, 24, 7, 4, 1, O) + r(31, 24, 7, 4, 1, O),
     'decision-prompt': r(6, 5, 22, 3, .7) + [6, 18, 30].map(function (x, i) { return '<rect x="' + x + '" y="12" width="10" height="6" rx="3" fill="' + (i ? '#fff' : O) + '" stroke="#FA4616"/>'; }).join('') + r(6, 23, 28, 2),
     'answer-finder': '<rect x="6" y="4" width="34" height="7" rx="3.5" fill="#fff" stroke="#FA4616"/>' + [15, 20, 25].map(function (y) { return r(6, y, 12, 2, .6) + r(22, y, 18, 2); }).join(''),
     'question-prompt': r(6, 12, 20, 2.4, .6) + r(6, 17, 15, 2.4, .6) + r(30, 11, 11, 9, 1, O),
