@@ -89,7 +89,7 @@ var apply = {
   card: function (v) { Object.keys(cards).forEach(function (n) { $(n).hidden = !(v === 'all' || v === n || (v === 'new' ? LATEST : v === 'first' ? FIRST : []).indexOf(n) >= 0); }); scrollTo(0, 0); },
   look: function (v) { Object.keys(cards).forEach(function (n) { cards[n].setLook(v); }); },
   bg: function (v) {
-    var dyn = csod.cardBackground.names.indexOf(v) > 0; drop('field'); $('bg').style.background = dyn || v === 'field' ? '' : FLAT[v] || 'url(../vendor/liquid-glass/wallpapers/' + (WALL[v] || v) + '.svg) center/cover';
+    var dyn = csod.cardBackground.names.indexOf(v) > 0; drop('field'); $('bg').style.background = dyn || v === 'field' ? '' : FLAT[v] || 'url(../backend-infa-code/vendor/liquid-glass/wallpapers/' + (WALL[v] || v) + '.svg) center/cover';
     back.set(dyn ? v : 'approved'); if (v === 'field') { var h = host('', $('bg')); h.style.cssText = 'position:absolute;inset:0'; env.field = { host: h, api: csod.mountLogomarkField(h) }; }
   },
   nav: function (v) { drop('nav'); if (v !== 'none') { var h = host('nav-host' + (v === 'directory-tree' ? ' tree' : ''), $('ui')); env.nav = { host: h, api: csod.mountNavBar(h, { layout: v }) }; } },

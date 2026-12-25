@@ -354,7 +354,7 @@ details.g>div{padding-bottom:10px}details.g[hidden]{display:none}
   $('jr').onclick = function () { per(S.type).data = null; if (live[S.type]) live[S.type].set({ data: T[S.type].data }); json(); sync(); save(); };
 
   /* ---- page setup */
-  var BG = { ninja: ['csod.mountLogoNinja(bg);', 'mountLogoNinja'], step: ['csod.mountStepRepeat(bg);', 'mountStepRepeat'], galaxy: ['csod.mountGalaxy(bg);', 'mountGalaxy'], field: ['csod.mountLogomarkField(bg);', 'mountLogomarkField'] }, SOFT = '#e9ecf4', WALL = 'vendor/liquid-glass/wallpapers/', env = {};
+  var BG = { ninja: ['csod.mountLogoNinja(bg);', 'mountLogoNinja'], step: ['csod.mountStepRepeat(bg);', 'mountStepRepeat'], galaxy: ['csod.mountGalaxy(bg);', 'mountGalaxy'], field: ['csod.mountLogomarkField(bg);', 'mountLogomarkField'] }, SOFT = '#e9ecf4', WALL = 'backend-infa-code/vendor/liquid-glass/wallpapers/', env = {};
   function kill(k) { var x = env[k]; if (x) { try { if (x.api && x.api.destroy) x.api.destroy(); } catch (e) {} x.host.remove(); } env[k] = null; }
   function host(cls, to) { var d = document.createElement('div'); d.className = cls; to.append(d); return d; }
   function setEnv(k, v) {
