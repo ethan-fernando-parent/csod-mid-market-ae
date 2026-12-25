@@ -1,0 +1,288 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "inline-sparklines-card/schema.json",
+  "title": "Inline sparklines card",
+  "description": "Sets a small axis-free curve beside its latest figure, as a metric pill or a table row. It suits a quick read of momentum across several measures without asking anyone to read a chart.",
+  "use_when": "Embedding an ultra-compact, axis-free trend curve directly inside a metric pill, KPI header, or table row to show quick directional momentum.",
+  "avoid_when": "Exact intermediate values, axis ticks, or multi-series comparisons are needed.",
+  "data_constraints": [
+    "3 to 60 evenly spaced readings per line, oldest first.",
+    "trend_direction must match the first and last values: up, down, or flat for a change within 5%.",
+    "The last value is the figure shown.",
+    "more_pills adds up to 3 pills and rows adds up to 8 table rows. Each curve has its own scale, so heights cannot be compared."
+  ],
+  "required_fields": [
+    "values[]",
+    "trend_direction"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "values",
+    "trend_direction"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Card heading. State the finding, not the chart type."
+    },
+    "subtitle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 110,
+      "description": "One line on what is measured, for whom and over what period."
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "description": "Source or assumption, shown under the chart. Say so if the figures are illustrative."
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 26,
+      "description": "What is measured."
+    },
+    "values": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 60,
+      "items": {
+        "type": "number"
+      },
+      "description": "Readings, oldest first."
+    },
+    "trend_direction": {
+      "type": "string",
+      "enum": [
+        "up",
+        "down",
+        "flat"
+      ],
+      "description": "Direction from the first value to the last. It must match the values."
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "number",
+        "percent",
+        "money",
+        "hours"
+      ],
+      "description": "How figures are written: 1,300, 44%, $460,000 or 64 hrs. Percent values are whole numbers, so 44 means 44%. Default: number."
+    },
+    "more_pills": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "values",
+          "trend_direction"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 26,
+            "description": "What is measured."
+          },
+          "values": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 60,
+            "items": {
+              "type": "number"
+            },
+            "description": "Readings, oldest first."
+          },
+          "trend_direction": {
+            "type": "string",
+            "enum": [
+              "up",
+              "down",
+              "flat"
+            ],
+            "description": "Direction from the first value to the last. It must match the values."
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "number",
+              "percent",
+              "money",
+              "hours"
+            ],
+            "description": "How figures are written: 1,300, 44%, $460,000 or 64 hrs. Percent values are whole numbers, so 44 means 44%. Default: number."
+          }
+        }
+      },
+      "description": "Further metric pills."
+    },
+    "rows": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "values",
+          "trend_direction"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 26,
+            "description": "What is measured."
+          },
+          "values": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 60,
+            "items": {
+              "type": "number"
+            },
+            "description": "Readings, oldest first."
+          },
+          "trend_direction": {
+            "type": "string",
+            "enum": [
+              "up",
+              "down",
+              "flat"
+            ],
+            "description": "Direction from the first value to the last. It must match the values."
+          }
+        }
+      },
+      "description": "Table rows, each with a curve, the latest value and the change."
+    },
+    "row_heading": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20,
+      "description": "Heading of the first table column. Default: Item."
+    },
+    "trend_heading": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 26,
+      "description": "Heading of the curve column. Default: Trend."
+    },
+    "row_unit": {
+      "type": "string",
+      "enum": [
+        "number",
+        "percent",
+        "money",
+        "hours"
+      ],
+      "description": "How figures are written: 1,300, 44%, $460,000 or 64 hrs. Percent values are whole numbers, so 44 means 44%. Default: number."
+    }
+  },
+  "examples": [
+    {
+      "title": "Eight weeks after launch",
+      "label": "Licences current",
+      "unit": "percent",
+      "values": [
+        61,
+        63,
+        66,
+        70,
+        74,
+        79,
+        84,
+        88
+      ],
+      "trend_direction": "up",
+      "more_pills": [
+        {
+          "label": "Induction days",
+          "values": [
+            21,
+            20,
+            18,
+            17,
+            15,
+            13,
+            12,
+            11
+          ],
+          "trend_direction": "down"
+        },
+        {
+          "label": "Admin hours a week",
+          "values": [
+            52,
+            50,
+            47,
+            41,
+            36,
+            30,
+            26,
+            22
+          ],
+          "trend_direction": "down"
+        }
+      ],
+      "row_heading": "Business",
+      "trend_heading": "Training complete",
+      "row_unit": "percent",
+      "rows": [
+        {
+          "label": "Entity A",
+          "values": [
+            56,
+            58,
+            61,
+            66,
+            70,
+            75,
+            81,
+            86
+          ],
+          "trend_direction": "up"
+        },
+        {
+          "label": "Entity B",
+          "values": [
+            31,
+            33,
+            33,
+            39,
+            46,
+            52,
+            60,
+            68
+          ],
+          "trend_direction": "up"
+        },
+        {
+          "label": "Entity C",
+          "values": [
+            44,
+            47,
+            45,
+            51,
+            58,
+            57,
+            66,
+            73
+          ],
+          "trend_direction": "up"
+        }
+      ],
+      "note": "Illustrative figures."
+    }
+  ]
+}

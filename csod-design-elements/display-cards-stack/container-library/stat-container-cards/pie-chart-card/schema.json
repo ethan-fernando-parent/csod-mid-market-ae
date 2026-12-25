@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pie-chart-card/schema.json",
+  "title": "Pie chart card",
+  "description": "Divides one total into two to five slices, each labelled with its share. It suits any single whole whose parts differ clearly in size, when the proportions matter more than the exact values.",
+  "use_when": "Showing simple part-to-whole proportions of a single total across 2-5 distinct categories.",
+  "avoid_when": "More than 5 categories, values that are very close in size, or data that does not sum to 100%.",
+  "data_constraints": [
+    "2 to 5 slices, each above zero.",
+    "The slices are the whole of one total and do not overlap.",
+    "Values may be amounts or percentages. Percentages must add up to 100.",
+    "All slices share one unit."
+  ],
+  "required_fields": [
+    "slices[{label, value}]"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "slices"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Card heading. State the finding, not the chart type."
+    },
+    "subtitle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 110,
+      "description": "One line on what is measured, for whom and over what period."
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "description": "Source or assumption, shown under the chart. Say so if the figures are illustrative."
+    },
+    "slices": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "value"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "description": "Category name."
+          },
+          "value": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Size of the part, in the card's unit."
+          }
+        }
+      },
+      "description": "The parts, largest first. Shares are worked out from the values."
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "number",
+        "percent",
+        "money",
+        "hours"
+      ],
+      "description": "How figures are written: 1,300, 44%, $460,000 or 64 hrs. Percent values are whole numbers, so 44 means 44%. Default: number."
+    }
+  },
+  "examples": [
+    {
+      "title": "Who the platform supports",
+      "subtitle": "1,300 staff by role",
+      "slices": [
+        {
+          "label": "Warehouse floor",
+          "value": 1000
+        },
+        {
+          "label": "Supervisors",
+          "value": 130
+        },
+        {
+          "label": "Drivers and dispatch",
+          "value": 100
+        },
+        {
+          "label": "Office and support",
+          "value": 70
+        }
+      ],
+      "note": "Illustrative split of 1,300 staff."
+    }
+  ]
+}

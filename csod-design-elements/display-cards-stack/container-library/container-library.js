@@ -21,25 +21,25 @@ var BASE = {
   /* the container itself. 'liquid' is GlassCard from Liquid Glass for the Web; 'standard' is the approved standard-container-card */
   shell: 'liquid', theme: 'light', shellOpacity: .62, shellBlur: 28, shellSaturate: 1.9, shellBrightness: 1.04, shellRefraction: 5, shellBevel: 1, shellRadius: 32, shellPadding: 36,
   shellTint: '#ffffff', shellTintOpacity: 0, shellShadow: .08, shellWidth: 1148,
-  /* type */ font: 'system', kickerSize: 15, titleSize: 52, headingSize: 32, bodySize: 17, labelSize: 13, 
+  /* type */ font: 'system', kickerSize: 15, titleSize: 52, headingSize: 32, bodySize: 17, labelSize: 13, figureSize: 52,
   titleWeight: 600, figureWeight: 600, valueWeight: 600, lineHeight: 1.47, titleTracking: -.6, bodyTracking: -.25, measure: 64,
-  /* layout */ align: 'left', valign: 'center', gap: 28, itemGap: 14, itemPadding: 18, 
+  /* layout */ align: 'left', valign: 'center', gap: 28, itemGap: 14, itemPadding: 18, splitRatio: .5,
   /* inner surface */ inner: 'hairline', innerOpacity: .5, innerTint: 0, tableRow: 13, tableButtonFill: .5, tableButtonLift: 3, tableButtonGrow: 1.07, innerRadius: 18, lineOpacity: .1, innerShadow: .06,
-  /* colour */ ink: '#1d1d1f', muted: '#3a3a3c', accent: '#0088ff', accentText: '#00408a', switchColor: '#34c759',
-  series1: '#0088ff', series2: '#e8590c', series3: '#8a5cc2', series4: '#1f9d55',
+  /* colour */ ink: '#1d1d1f', muted: '#3a3a3c', figureColor: '#1d1d1f', accent: '#0088ff', accentText: '#00408a', switchColor: '#34c759',
+  series1: '#0088ff', series2: '#e8590c', series3: '#8a5cc2', series4: '#1f9d55', series5: '#c94fa0',
   /* charts */ chartHeight: 280, barSize: 28, barRadius: 6, lineWidth: 2.5, pointSize: 10, areaOpacity: .3, gridOpacity: .1, lineSmooth: 1,
   valueLabels: true, legend: true, tableToggle: true,
   /* chart frame */ barCaps: 'flat', gridStyle: 'solid', legendPos: 'top', outlineOpacity: 0,
   /* chart glass */ markOpacity: .88, markShine: .5, markEdge: .7, markGlow: .22, dimOpacity: .28,
-  /* pie, donut */ 
-  /* columns, bars */ clusterGap: 4, railOpacity: .06, pillOpacity: .7, pillRadius: 14, pillTint: 0,
+  /* pie, donut */ sliceGap: 1.25, sliceLift: 6, donutThickness: 40, recessDepth: .16, recessOpacity: .45,
+  /* columns, bars */ clusterGap: 4, stackGap: 2, railOpacity: .06, pillOpacity: .7, pillRadius: 14, pillTint: 0,
   /* funnel */ funnelGap: 3, funnelCurve: .45, funnelTaper: .08,
-  /* spheres */ nodeSize: 20, stemWidth: 2, nodeRing: 1, nodeGlow: .5, 
-  /* waffle */ 
-  /* bullet */ 
-  /* sparklines, small multiples */ multiplesCols: 3, multipleHeight: 92,
-  /* waterfall, variance */ gainColor: '#0088ff', lossColor: '#e8590c', totalColor: '#6e6e73', bridgeOpacity: .45, 
-  /* sankey */ 
+  /* spheres */ nodeSize: 20, stemWidth: 2, nodeRing: 1, nodeGlow: .5, beforeColor: '#8e8e93',
+  /* waffle */ waffleSize: 26, waffleGap: 5, waffleRadius: 7,
+  /* bullet */ bulletHeight: 30, bulletBar: .42, targetWidth: 3, rangeStrength: .3,
+  /* sparklines, small multiples */ sparkWidth: 120, sparkHeight: 36, multiplesCols: 3, multipleHeight: 92,
+  /* waterfall, variance */ gainColor: '#0088ff', lossColor: '#e8590c', totalColor: '#6e6e73', bridgeOpacity: .45, flyLabel: 190,
+  /* sankey */ sankeyHeight: 400, ribbonOpacity: .34, ribbonHover: .72, ribbonCurve: .5, flowNodeWidth: 16, flowNodeGap: 20, flowColor: '#6e6e73',
   /* controls */ controls: 'liquid', glassIntensity: 5, glassThickness: 1, controlOpacity: .66, controlBlur: 6, controlText: 15, controlShadow: 1, segmentHeight: 36, tabHeight: 44,
   blockHeight: 60, sheetOpacity: .92, sheetBlur: 28, tileBlur: 6, glassQuality: 'auto', trackSize: 6, thumbSize: 24,
   /* motion */ reveal: true, revealShift: 16, revealTime: .6, stagger: 70, countUp: true, countTime: 1.2, openTime: .45, hoverLift: 2
@@ -47,29 +47,29 @@ var BASE = {
 /* whole looks: each lists only what differs from the defaults above */
 var LOOKS = {
   site: {},
-  dark: { theme: 'dark', ink: '#f5f5f7', muted: '#c7c7cc', accent: '#0091ff', accentText: '#6cb8ff', switchColor: '#30d158', series1: '#0091ff', series3: '#a06cd5', shellBrightness: .96, shellSaturate: 1.6, innerOpacity: .4, lineOpacity: .18, gridOpacity: .18, gainColor: '#0091ff', totalColor: '#aeaeb2', markShine: .35, markEdge: .45, railOpacity: .14, controlOpacity: .5, controlBlur: 8 },
-  cornerstone: { shell: 'standard', font: 'brand', titleSize: 44, headingSize: 28, bodySize: 18, labelSize: 14, titleWeight: 700, figureWeight: 700, valueWeight: 700, lineHeight: 1.5, titleTracking: 0, bodyTracking: 0, innerRadius: 16, lineOpacity: .16, innerShadow: .08,
-    ink: '#141414', muted: '#4a4643', accent: '#FA4616', accentText: '#B83200', switchColor: '#FA4616', series1: '#FA4616', series2: '#2B6CB0', series3: '#0F9D8A', series4: '#8A5CC2',
-    barSize: 24, barRadius: 4, lineWidth: 2, pointSize: 9, areaOpacity: .24, gridOpacity: .12, gainColor: '#2B6CB0', lossColor: '#FA4616', totalColor: '#6b6560', segmentHeight: 40, tabHeight: 48, blockHeight: 64, trackSize: 8 }
+  dark: { theme: 'dark', ink: '#f5f5f7', muted: '#c7c7cc', figureColor: '#f5f5f7', accent: '#0091ff', accentText: '#6cb8ff', switchColor: '#30d158', series1: '#0091ff', series3: '#a06cd5', shellBrightness: .96, shellSaturate: 1.6, innerOpacity: .4, lineOpacity: .18, gridOpacity: .18, gainColor: '#0091ff', totalColor: '#aeaeb2', flowColor: '#aeaeb2', beforeColor: '#aeaeb2', markShine: .35, markEdge: .45, recessDepth: .4, railOpacity: .14, controlOpacity: .5, controlBlur: 8 },
+  cornerstone: { shell: 'standard', font: 'brand', titleSize: 44, headingSize: 28, bodySize: 18, labelSize: 14, figureSize: 48, titleWeight: 700, figureWeight: 700, valueWeight: 700, lineHeight: 1.5, titleTracking: 0, bodyTracking: 0, innerRadius: 16, lineOpacity: .16, innerShadow: .08,
+    ink: '#141414', muted: '#4a4643', figureColor: '#FA4616', accent: '#FA4616', accentText: '#B83200', switchColor: '#FA4616', series1: '#FA4616', series2: '#2B6CB0', series3: '#0F9D8A', series4: '#8A5CC2', series5: '#C98A00',
+    barSize: 24, barRadius: 4, lineWidth: 2, pointSize: 9, areaOpacity: .24, gridOpacity: .12, gainColor: '#2B6CB0', lossColor: '#FA4616', totalColor: '#6b6560', flowColor: '#6b6560', beforeColor: '#8b847e', segmentHeight: 40, tabHeight: 48, blockHeight: 64, trackSize: 8 }
 };
 var CLEAN = {
   shellOpacity: .94, shellBlur: 24, shellSaturate: 1.3, shellBrightness: 1.02, shellRefraction: 3, shellRadius: 24, shellPadding: 40, shellShadow: .05,
-  font: 'inter', kickerSize: 14, titleSize: 44, headingSize: 24, bodySize: 16, labelSize: 13, figureWeight: 400, valueWeight: 500, lineHeight: 1.5, titleTracking: -.35, bodyTracking: -.1,
+  font: 'inter', kickerSize: 14, titleSize: 44, headingSize: 24, bodySize: 16, labelSize: 13, figureSize: 40, figureWeight: 400, valueWeight: 500, lineHeight: 1.5, titleTracking: -.35, bodyTracking: -.1,
   gap: 26, innerTint: .04, controlText: 14, segmentHeight: 28, tabHeight: 40, controlShadow: .4, innerRadius: 14, lineOpacity: .09, innerShadow: 0,
-  ink: '#111318', muted: '#6b7280', accent: '#1fa971', accentText: '#0f7a4f', switchColor: '#1fa971', series1: '#1fa971', series2: '#8b63f7', series3: '#f0485c', series4: '#e08600',
+  ink: '#111318', muted: '#6b7280', figureColor: '#111318', accent: '#1fa971', accentText: '#0f7a4f', switchColor: '#1fa971', series1: '#1fa971', series2: '#8b63f7', series3: '#f0485c', series4: '#e08600', series5: '#2b8fe0',
   barSize: 14, barRadius: 7, barCaps: 'round', lineWidth: 2.5, pointSize: 10, areaOpacity: .16, gridOpacity: .2, gridStyle: 'dashed', legendPos: 'bottom', outlineOpacity: .18,
-  markOpacity: 1, markShine: 0, markEdge: 0, markGlow: 0, clusterGap: 6, railOpacity: .06, pillOpacity: 1, pillTint: .1,
-  nodeSize: 18, nodeRing: 3, nodeGlow: 0, stemWidth: 2, gainColor: '#1fa971', lossColor: '#e08600', totalColor: '#9aa1ad', bridgeOpacity: .3, 
+  markOpacity: 1, markShine: 0, markEdge: 0, markGlow: 0, sliceGap: 3, sliceLift: 5, donutThickness: 26, recessDepth: 0, recessOpacity: 0, clusterGap: 6, railOpacity: .06, pillOpacity: 1, pillTint: .1,
+  nodeSize: 18, nodeRing: 3, nodeGlow: 0, stemWidth: 2, beforeColor: '#b3b8c2', waffleRadius: 6, bulletHeight: 26, rangeStrength: .16, gainColor: '#1fa971', lossColor: '#e08600', totalColor: '#9aa1ad', bridgeOpacity: .3, ribbonOpacity: .22, ribbonHover: .6, flowNodeWidth: 10, flowColor: '#9aa1ad'
 };
 (function () { var old = {}; Object.keys(CLEAN).forEach(function (k) { old[k] = BASE[k]; }); Object.keys(LOOKS).forEach(function (n) { LOOKS[n] = Object.assign({}, old, LOOKS[n]); }); Object.assign(BASE, CLEAN); })();
 LOOKS = Object.assign({ clean: {}, glass: { theme: 'dark', shellOpacity: .42, shellBlur: 18, shellSaturate: 1.4, shellBrightness: .82, shellRadius: 18, shellPadding: 32, titleWeight: 700, figureWeight: 700, valueWeight: 600,
-  ink: '#ffffff', muted: '#d3d9e6', accent: '#4f9cf5', accentText: '#a9cdff', switchColor: '#2fae66', series1: '#4f9cf5', series2: '#c88f00', series3: '#b57bf0', series4: '#2fae66', lineOpacity: .2, innerOpacity: .35, innerTint: 0, controlOpacity: .3, controlBlur: 10,
-  gridOpacity: .2, gridStyle: 'solid', outlineOpacity: .4, areaOpacity: .3, railOpacity: .16, pillOpacity: .35, pillTint: .2, gainColor: '#2fae66', lossColor: '#c88f00', totalColor: '#aeb7c8',  } }, LOOKS);
+  ink: '#ffffff', muted: '#d3d9e6', figureColor: '#ffffff', accent: '#4f9cf5', accentText: '#a9cdff', switchColor: '#2fae66', series1: '#4f9cf5', series2: '#c88f00', series3: '#b57bf0', series4: '#2fae66', series5: '#dd5fc0', lineOpacity: .2, innerOpacity: .35, innerTint: 0, controlOpacity: .3, controlBlur: 10,
+  gridOpacity: .2, gridStyle: 'solid', outlineOpacity: .4, sliceGap: 1.5, donutThickness: 48, areaOpacity: .3, railOpacity: .16, pillOpacity: .35, pillTint: .2, rangeStrength: .34, beforeColor: '#c3cad8', gainColor: '#2fae66', lossColor: '#c88f00', totalColor: '#aeb7c8', flowColor: '#aeb7c8', ribbonOpacity: .4, ribbonHover: .85 } }, LOOKS);
 var FONTS = { inter: "'Inter Library','Inter Variable',Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif", system: "-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,'Segoe UI','Helvetica Neue',Arial,sans-serif", brand: "'Salesforce Sans',Arial,Helvetica,sans-serif" };
 var SHELL = { minHeight: 0, padding: 40 };
 var shared = { design: {}, card: {} };
-var PX = { tableRow: 1, tableButtonLift: 1, kickerSize: 1, titleSize: 1, headingSize: 1, bodySize: 1, labelSize: 1, gap: 1, itemGap: 1, itemPadding: 1,
-  innerRadius: 1, chartHeight: 1, barSize: 1, barRadius: 1, lineWidth: 1, pointSize: 1, trackSize: 1, thumbSize: 1, controlBlur: 1, controlText: 1, segmentHeight: 1, tabHeight: 1, blockHeight: 1, sheetBlur: 1, tileBlur: 1, revealShift: 1, hoverLift: 1, titleTracking: 1, bodyTracking: 1, shellBlur: 1, shellRadius: 1, shellPadding: 1, shellWidth: 1, clusterGap: 1, pillRadius: 1, nodeSize: 1, stemWidth: 1, multipleHeight: 1, nodeRing: 1 };
+var PX = { tableRow: 1, tableButtonLift: 1, kickerSize: 1, titleSize: 1, headingSize: 1, bodySize: 1, labelSize: 1, figureSize: 1, gap: 1, itemGap: 1, itemPadding: 1,
+  innerRadius: 1, chartHeight: 1, barSize: 1, barRadius: 1, lineWidth: 1, pointSize: 1, trackSize: 1, thumbSize: 1, controlBlur: 1, controlText: 1, segmentHeight: 1, tabHeight: 1, blockHeight: 1, sheetBlur: 1, tileBlur: 1, revealShift: 1, hoverLift: 1, titleTracking: 1, bodyTracking: 1, shellBlur: 1, shellRadius: 1, shellPadding: 1, shellWidth: 1, sliceGap: 1, sliceLift: 1, donutThickness: 1, clusterGap: 1, stackGap: 1, pillRadius: 1, nodeSize: 1, stemWidth: 1, waffleSize: 1, waffleGap: 1, waffleRadius: 1, bulletHeight: 1, targetWidth: 1, sparkWidth: 1, sparkHeight: 1, multipleHeight: 1, flyLabel: 1, sankeyHeight: 1, nodeRing: 1 };
 var UNIT = { measure: 'ch', revealTime: 's', openTime: 's', stagger: 'ms' };
 var ATTR = { barCaps: 1, gridStyle: 1, legendPos: 1, shell: 1, theme: 1, font: 1, controls: 1, align: 1, valign: 1, inner: 1, valueLabels: 1, legend: 1, tableToggle: 1, reveal: 1 };
 
@@ -105,7 +105,7 @@ function plot(chart, tbl) {
   return '<div class="cl-plot" data-a><button type="button" class="cl-tbtn" data-glass aria-pressed="false"><span>View table</span></button><div class="cl-stack"><div class="cl-chart">' + chart + '</div><div class="cl-tview" inert>' + tbl + '</div></div></div>';
 }
 function legend(names, line) {
-  return names.length < 2 ? '' : '<div class="cl-legend">' + names.map(function (n, i) { return '<span data-k="' + i + '"><i class="' + (line ? 'rule' : '') + '" style="background:var(--s' + (i % 4 + 1) + ')"></i>' + esc(n) + '</span>'; }).join('') + '</div>';
+  return names.length < 2 ? '' : '<div class="cl-legend">' + names.map(function (n, i) { return '<span data-k="' + i + '"><i class="' + (line ? 'rule' : '') + '" style="background:var(--s' + (i % 5 + 1) + ')"></i>' + esc(n) + '</span>'; }).join('') + '</div>';
 }
 function tip(label, value) { return ' data-tip="' + esc(value) + '" data-tipl="' + esc(label) + '" tabindex="0" role="img" aria-label="' + esc(label + ': ' + value) + '"'; }
 function niceMax(v) { if (v <= 0) return 1; var p = Math.pow(10, Math.floor(Math.log10(v))), m = v / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 4 ? 4 : m <= 5 ? 5 : m <= 6 ? 6 : m <= 8 ? 8 : 10) * p; }
@@ -154,7 +154,11 @@ function segs(x, flat, labels, i, pick, name) {
 }
 
 /* tabs of any kind driving a stack of panels */
-
+function deck(root, x, name, then) {
+  var flat = root.querySelector('.cl-tabs'), b = $$(flat, '[role=tab]'), p = $$(root, '.cl-pan'), g;
+  function pick(i) { select(b, i, 'aria-selected'); panels(p, i); if (g) g.set(i); if (then) then(i); }
+  g = segs(x, flat, b.map(function (t) { return t.textContent; }), 0, pick, name); arrows(b, pick); pick(0);
+}
 function tabRow(labels, name) { return '<div class="cl-tabs" role="tablist" aria-label="' + esc(name || 'Views') + '" data-a>' + labels.map(function (l) { return '<button type="button" role="tab">' + esc(l) + '</button>'; }).join('') + '</div>'; }
 function pans(list) { return '<div class="cl-stack cl-pans" data-a>' + list.map(function (h) { return '<div class="cl-pan" role="tabpanel">' + h + '</div>'; }).join('') + '</div>'; }
 
@@ -162,8 +166,8 @@ function pans(list) { return '<div class="cl-stack cl-pans" data-a>' + list.map(
 function segBar(parts, marker, f) {
   var total = parts.reduce(function (a, p) { return a + Math.max(0, num(p.value)); }, 0), max = Math.max(total, marker ? num(marker.value) : 0) || 1;
   return '<div class="cl-seg">' + (marker ? '<div class="cl-mark" style="left:' + num(marker.value) / max * 100 + '%"><span>' + esc(marker.label) + ' ' + fmt(marker.value, f) + '</span></div>' : '') +
-    '<div class="cl-segt">' + parts.map(function (p, i) { return num(p.value) > 0 ? '<i class="gm cl-grow" style="width:' + num(p.value) / max * 100 + '%;--c:var(--s' + (i % 4 + 1) + ')"' + tip(p.label, fmt(p.value, f)) + '></i>' : ''; }).join('') + '</div></div>' +
-    '<div class="cl-keys">' + parts.map(function (p, i) { return '<span><i style="background:var(--s' + (i % 4 + 1) + ')"></i>' + esc(p.label) + ' <b>' + fmt(p.value, f) + '</b></span>'; }).join('') + '</div>';
+    '<div class="cl-segt">' + parts.map(function (p, i) { return num(p.value) > 0 ? '<i class="gm cl-grow" style="width:' + num(p.value) / max * 100 + '%;--c:var(--s' + (i % 5 + 1) + ')"' + tip(p.label, fmt(p.value, f)) + '></i>' : ''; }).join('') + '</div></div>' +
+    '<div class="cl-keys">' + parts.map(function (p, i) { return '<span><i style="background:var(--s' + (i % 5 + 1) + ')"></i>' + esc(p.label) + ' <b>' + fmt(p.value, f) + '</b></span>'; }).join('') + '</div>';
 }
 
 /* ------------------------------------------------------------------ the catalog */
@@ -171,8 +175,9 @@ var T = {};
 function def(name, group, label, use, data, render, wire) { T[name] = { name: name, group: group, label: label, use: use, data: data, render: render, wire: wire }; }
 
 /* ---- Charts: shared glass marks. Every mark is a translucent body, a specular layer and a crisp edge, each on its own slider */
-function sv(i) { return 'var(--s' + (i % 4 + 1) + ')'; }
-
+function sv(i) { return 'var(--s' + (i % 5 + 1) + ')'; }
+/* colour identifies at most five parts; anything beyond that is folded into one */
+function fold(p) { p = arr(p); return p.length <= 5 ? p : p.slice(0, 4).concat({ label: 'Other', value: p.slice(4).reduce(function (a, q) { return a + num(q.value); }, 0) }); }
 function short(f) { return f === 'money' ? 'moneyShort' : f; }
 function signed(v, f) { v = num(v); return (v > 0 ? '+' : '') + (f === 'percent' ? fmt(v, 'number') + ' pts' : fmt(v, short(f))); }
 function tipRows(label, rows) { return tip(label, rows.map(function (r) { return r[1] + ' ' + r[0]; }).join(', ')) + ' data-rows="' + esc(JSON.stringify(rows)) + '"'; }
@@ -199,11 +204,41 @@ function curve(P, s) {
   for (i = 0; i < n - 1; i++) { var h = (P[i + 1][0] - P[i][0]) / 3 * s; r += s ? 'C' + (P[i][0] + h) + ' ' + (P[i][1] + m[i] * h) + ' ' + (P[i + 1][0] - h) + ' ' + (P[i + 1][1] - m[i + 1] * h) + ' ' + P[i + 1][0] + ' ' + P[i + 1][1] : 'L' + P[i + 1][0] + ' ' + P[i + 1][1]; }
   return r;
 }
-
+function sector(c, r0, r1, a0, a1) {
+  a1 = Math.min(a1, a0 + Math.PI * 2 - 1e-4); var big = a1 - a0 > Math.PI ? 1 : 0, p = function (r, a) { return (c + r * Math.sin(a)) + ' ' + (c - r * Math.cos(a)); };
+  return 'M' + p(r1, a0) + 'A' + r1 + ' ' + r1 + ' 0 ' + big + ' 1 ' + p(r1, a1) + (r0 ? 'L' + p(r0, a1) + 'A' + r0 + ' ' + r0 + ' 0 ' + big + ' 0 ' + p(r0, a0) : 'L' + c + ' ' + c) + 'Z';
+}
 function total(p) { return p.reduce(function (a, q) { return a + Math.max(0, num(q.value)); }, 0) || 1; }
 function pct(v, t) { return Math.round(v / t * 100) + '%'; }
-
+function keyList(p, d, tot) { return '<ul class="cl-list">' + p.map(function (q, i) { return '<li data-k="' + i + '"><i class="gm" style="--c:' + sv(i) + '"></i><b>' + (d.show === 'share' ? pct(num(q.value), tot) : fmt(q.value, d.format)) + '</b><span>' + esc(q.label) + '</span></li>'; }).join('') + '</ul>'; }
+function shares(p, d) { var t = total(p); return table([d.category || 'Part', d.measure || 'Value', 'Share'], p.map(function (q) { return [q.label, fmt(q.value, d.format), pct(num(q.value), t)]; }), d.title); }
 function seriesTable(d) { var s = arr(d.series), f = d.format; return table([d.category || 'Category'].concat(s.map(function (q) { return q.name; })), arr(d.labels).map(function (l, i) { return [l].concat(s.map(function (q) { return fmt(arr(q.values)[i], f); })); }), d.title); }
+
+function round(hole) {
+  return { render: function (d) {
+    var p = fold(d.parts);
+    return head(d) + plot('<div class="cl-pie" data-dim><div class="cl-disc"><div class="cl-svg"></div>' + (hole ? '<div class="cl-recess"><div><b>' + esc(d.centre) + '</b><span>' + esc(d.centreLabel) + '</span></div></div>' : '') + '</div>' + keyList(p, d, total(p)) + '</div>', shares(p, d)) + note(d);
+  }, wire: function (root, d, x) {
+    var p = fold(d.parts), tot = total(p), id = 'cl' + (++uid);
+    sketch(x, root.querySelector('.cl-svg'), function (W, H, D) {
+      var c = W / 2, R = c - (hole ? 10 : 30), r0 = hole ? Math.max(R * .2, R - D.donutThickness) : 0, a = 0, h = defs(id);
+      p.forEach(function (q, i) {
+        var v = Math.max(0, num(q.value)), b = a + v / tot * Math.PI * 2, m = (a + b) / 2; if (!v) return;
+        h += '<g data-k="' + i + '" class="slice" style="--dx:' + Math.sin(m).toFixed(3) + ';--dy:' + (-Math.cos(m)).toFixed(3) + '"' + tip(q.label, fmt(v, d.format) + ' (' + pct(v, tot) + ')') + '>' + gpath(sector(c, r0, R, a, b), sv(i), id) +
+          (!hole && v / tot >= .03 ? '<text class="cl-val" x="' + (c + (R + (Math.abs(Math.sin(m)) > .35 ? 9 : 14)) * Math.sin(m)) + '" y="' + (c - (R + 14) * Math.cos(m) + 5) + '" text-anchor="' + (Math.sin(m) > .35 ? 'start' : Math.sin(m) < -.35 ? 'end' : 'middle') + '">' + pct(v, tot) + '</text>' : '') + '</g>'; a = b;
+      });
+      return '<g class="spin">' + h + '</g>';
+    });
+  } };
+}
+var PIE = round(false), DONUT = round(true);
+def('pie-chart', 'Charts', 'Pie chart', 'Show how a whole divides into two to four parts, as translucent glass slices.', {
+  title: 'Who the platform supports', sub: '1,300 staff by role', parts: [{ label: 'Warehouse floor', value: 1000 }, { label: 'Supervisors', value: 130 }, { label: 'Drivers and dispatch', value: 100 }, { label: 'Office and support', value: 70 }], note: 'Illustrative split of 1,300 staff.'
+}, PIE.render, PIE.wire);
+
+def('donut-chart', 'Charts', 'Donut chart', 'The same breakdown around a frosted centre that carries the one figure that matters.', {
+  title: 'How much of the workforce is audit-ready?', sub: 'Licence and training records across 1,300 staff', centre: '78%', centreLabel: 'current', parts: [{ label: 'Current', value: 1014 }, { label: 'Expires within 60 days', value: 169 }, { label: 'Overdue', value: 117 }], note: 'Illustrative figures.'
+}, DONUT.render, DONUT.wire);
 
 def('clustered-column-chart', 'Charts', 'Clustered column chart', 'Compare two to four states side by side in each category, such as current and future.', {
   title: 'Current state against future state', sub: 'Share of staff or records on track', format: 'percent', labels: ['Licences', 'Renewals', 'Induction', 'Leaders'], series: [{ name: 'Current state', values: [44, 62, 48, 20] }, { name: 'Future state', values: [100, 95, 85, 80] }], note: 'Illustrative targets.'
@@ -227,6 +262,21 @@ def('bar-chart', 'Charts', 'Horizontal bar chart', 'Rank categories that need lo
     table([d.category || 'Category', d.measure || 'Value'], b.map(function (q) { return [q.label, fmt(q.value, d.format)]; }), d.title)) + note(d);
 });
 
+def('multi-line-chart', 'Charts', 'Multi-line chart', 'Follow two to four trends over the same period. Hover or use the arrow keys to read every line at once.', {
+  title: 'Three businesses, converging on one standard', sub: 'Compliance training complete, by month after launch', format: 'percent', labels: ['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8', 'M9', 'M10', 'M11', 'M12'],
+  series: [{ name: 'Entity A', values: [56, 60, 67, 74, 80, 84, 88, 91, 93, 95, 96, 97] }, { name: 'Entity B', values: [31, 34, 41, 50, 58, 66, 72, 77, 81, 85, 88, 90] }, { name: 'Entity C', values: [44, 45, 47, 53, 61, 65, 70, 72, 75, 78, 80, 82] }], note: 'Illustrative trajectory.'
+}, lineRender, lineWire);
+
+def('stacked-column-chart', 'Charts', 'Stacked column chart', 'Show a total per period or site and the parts that make it up.', {
+  title: 'People trained in the first year', sub: 'By quarter and program', labels: ['Q1', 'Q2', 'Q3', 'Q4'], series: [{ name: 'Compliance', values: [420, 380, 300, 200] }, { name: 'Onboarding', values: [95, 95, 95, 95] }, { name: 'Robotics pathways', values: [0, 60, 130, 210] }], note: 'Illustrative rollout.'
+}, function (d) {
+  var s = arr(d.series).slice(0, 4), f = d.format, L = arr(d.labels), sums = L.map(function (l, i) { return s.reduce(function (a, q) { return a + Math.max(0, num(arr(q.values)[i])); }, 0); }), max = niceMax(Math.max.apply(0, sums.concat(0)));
+  var t = table([d.category || 'Period'].concat(s.map(function (q) { return q.name; }), 'Total'), L.map(function (l, i) { return [l].concat(s.map(function (q) { return fmt(arr(q.values)[i], f); }), fmt(sums[i], f)); }), d.title);
+  return head(d) + plot('<div data-dim>' + legend(s.map(function (q) { return q.name; })) + '<div class="cl-colw"><div class="cl-grid">' + colGrid(max, f) + '</div><div class="cl-colsb">' + L.map(function (l, i) {
+    return '<div class="c"' + tipRows(l, s.map(function (q, k) { return [fmt(arr(q.values)[i], f), q.name, k]; }).concat([[fmt(sums[i], f), 'Total', -1]])) + '><div class="cl-pile cl-growy" style="height:' + sums[i] / max * 100 + '%"><b class="cl-val">' + fmt(sums[i], short(f)) + '</b>' + s.map(function (q, k) { var v = Math.max(0, num(arr(q.values)[i])); return v ? '<i class="gm" data-k="' + k + '" style="--c:' + sv(k) + ';flex-grow:' + v + '"></i>' : ''; }).join('') + '</div></div>'; }).join('') +
+    '</div></div>' + xax(L) + '</div>', t) + note(d);
+});
+
 def('funnel-chart', 'Charts', 'Funnel', 'Follow a group through each stage and show where people drop off.', {
   title: 'From first day to first anniversary', sub: 'A year of new warehouse starters', stages: [{ label: 'Onboarding', value: 380 }, { label: 'Active', value: 342 }, { label: 'Certified', value: 289 }, { label: 'Retained', value: 236 }], note: 'About 380 starters a year. 62% are retained at 38% turnover; the stages between are illustrative.'
 }, function (d) {
@@ -246,6 +296,41 @@ def('funnel-chart', 'Charts', 'Funnel', 'Follow a group through each stage and s
     });
     return h + pills;
   });
+});
+
+def('waffle-chart', 'Charts', 'Waffle chart', 'Make a percentage countable: a hundred glass tiles, one for each per cent.', {
+  title: '38 in every 100 warehouse workers leave each year', sub: 'Each tile is one worker in a hundred', parts: [{ label: 'Leave within the year', value: 38 }, { label: 'Stay', value: 62, rest: true }]
+}, function (d) {
+  var p = fold(d.parts), tot = total(p), raw = p.map(function (q) { return Math.max(0, num(q.value)) / tot * 100; }), n = raw.map(Math.floor), left = 100 - n.reduce(function (a, b) { return a + b; }, 0), k = -1, h = '', i;
+  raw.map(function (v, j) { return [v - n[j], j]; }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, left).forEach(function (q) { n[q[1]]++; });
+  var ends = [], a = 0; n.forEach(function (v) { a += v; ends.push(a); });
+  for (i = 0; i < 100; i++) { k = ends.findIndex(function (e) { return i < e; }); if (k < 0) k = p.length - 1; if (!p[k]) break; h += '<i class="gm cl-pop' + (p[k].rest ? ' rest' : '') + '" data-k="' + k + '" data-tipl="' + esc(p[k].label) + '" data-tip="' + n[k] + '%" style="--c:' + sv(k) + ';--k:' + i + '"></i>'; }
+  return head(d) + plot('<div class="cl-pie cl-wafw" data-dim><div class="cl-waffle" role="img" aria-label="' + esc(p.map(function (q, j) { return q.label + ' ' + n[j] + '%'; }).join(', ')) + '">' + h + '</div><ul class="cl-list big">' + p.map(function (q, j) { return '<li data-k="' + j + '"><i class="gm' + (q.rest ? ' rest' : '') + '" style="--c:' + sv(j) + '"></i><b class="cl-fig">' + n[j] + '%</b><span>' + esc(q.label) + '</span></li>'; }).join('') + '</ul></div>', shares(p, d)) + note(d);
+});
+
+def('slope-dumbbell-chart', 'Charts', 'Slope and dumbbell', 'Show before and after across several measures. Switch between the slope view and the dumbbell view.', {
+  title: 'What changes in the first year', format: 'percent', from: 'Before', to: 'After', rows: [{ label: 'Audit evidence', from: 44, to: 98 }, { label: 'Renewals on time', from: 62, to: 95 }, { label: 'Induction on time', from: 48, to: 85 }, { label: 'Leaders trained', from: 20, to: 80 }, { label: 'First-year stay', from: 62, to: 72 }], note: 'Illustrative targets.'
+}, function (d) {
+  var f = d.format;
+  return '<div class="cl-headrow">' + head(d) + tabRow(['Slope', 'Dumbbell'], 'Chart view') + '</div>' + plot('<div class="cl-legend"><span><i class="dot was"></i>' + esc(d.from) + '</span><span><i class="dot"></i>' + esc(d.to) + '</span></div>' + pans(['<div class="cl-svg cl-sd" data-dim style="--rows:' + arr(d.rows).length + '"></div>', '<div class="cl-svg cl-sd" data-dim style="--rows:' + arr(d.rows).length + '"></div>']),
+    table([d.category || 'Measure', d.from, d.to, 'Change'], arr(d.rows).map(function (r) { return [r.label, fmt(r.from, f), fmt(r.to, f), signed(num(r.to) - num(r.from), f)]; }), d.title)) + note(d);
+}, function (root, d, x) {
+  var R = arr(d.rows), f = d.format, fs = short(f), hosts = $$(root, '.cl-sd'), id = 'cl' + (++uid), all = [].concat.apply([], R.map(function (r) { return [num(r.from), num(r.to)]; })), max = niceMax(Math.max.apply(0, all.concat(0))), min = Math.min.apply(0, all), was = 'var(--cl-beforeColor)', now = 'var(--s1)';
+  function t(r) { return tip(r.label, fmt(r.from, f) + ' \u2192 ' + fmt(r.to, f) + ' (' + signed(num(r.to) - num(r.from), f) + ')'); }
+  sketch(x, hosts[0], function (W, H, D) {
+    var wide = W >= 560, l = wide ? 190 : 56, r = wide ? 190 : 164, p = 22, lo = min * .85, Y = function (v) { return p + (H - p * 2) * (1 - (v - lo) / ((Math.max.apply(0, all) - lo) || 1)); }, a = spread(R.map(function (q) { return Y(num(q.from)); }), 22, 12, H - 10), b = spread(R.map(function (q) { return Y(num(q.to)); }), 22, 12, H - 10), h = defs(id);
+    h += '<line class="post" x1="' + l + '" x2="' + l + '" y1="0" y2="' + H + '"/><line class="post" x1="' + (W - r) + '" x2="' + (W - r) + '" y1="0" y2="' + H + '"/>'; var o = D.nodeSize / 2 + 10;
+    return h + R.map(function (q, i) { var y0 = Y(num(q.from)), y1 = Y(num(q.to)); return '<g data-k="' + i + '"' + t(q) + '><path class="hit" d="M' + l + ' ' + y0 + 'L' + (W - r) + ' ' + y1 + '"/><path class="tie ln" pathLength="1" d="M' + l + ' ' + y0 + 'L' + (W - r) + ' ' + y1 + '"/>' + ball(l, y0, D.nodeSize / 2, was, id) + ball(W - r, y1, D.nodeSize / 2, now, id) +
+      '<text x="' + (l - o) + '" y="' + (a[i] + 5) + '" text-anchor="end">' + (wide ? '<tspan class="nm">' + esc(q.label) + '</tspan> ' : '') + '<tspan class="cl-val"> ' + fmt(q.from, fs) + '</tspan></text><text x="' + (W - r + o) + '" y="' + (b[i] + 5) + '"><tspan class="cl-val">' + fmt(q.to, fs) + '</tspan> <tspan class="nm">' + esc(q.label) + '</tspan></text></g>'; }).join('');
+  });
+  sketch(x, hosts[1], function (W, H, D) {
+    var wide = W >= 560, l = wide ? 170 : 10, r = wide ? 124 : 14, n = R.length || 1, st = (H - 26) / n, X = function (v) { return l + (W - l - r) * v / max; }, h = defs(id), o = D.nodeSize / 2 + 7;
+    ticks(max).forEach(function (g) { h += '<line class="g" x1="' + X(max * g) + '" x2="' + X(max * g) + '" y1="0" y2="' + (H - 24) + '"/><text class="ax" x="' + X(max * g) + '" y="' + (H - 6) + '" text-anchor="' + (g || wide ? g === 1 && !wide ? 'end' : 'middle' : 'start') + '">' + fmt(max * g, fs) + '</text>'; });
+    return h + R.map(function (q, i) { var y = st * (i + .5) + (wide ? 0 : 9), v0 = num(q.from), v1 = num(q.to), up = v1 >= v0; return '<g data-k="' + i + '"' + t(q) + '><rect class="hit" x="0" y="' + st * i + '" width="' + W + '" height="' + st + '"/><text class="nm" x="0" y="' + (wide ? y + 5 : y - 15) + '">' + esc(q.label) + '</text><path class="tie ln" pathLength="1" d="M' + X(v0) + ' ' + y + 'H' + X(v1) + '"/>' + ball(X(v0), y, D.nodeSize / 2, was, id) + ball(X(v1), y, D.nodeSize / 2, now, id) +
+      (wide ? '<text class="cl-val sm" x="' + (X(v0) + (up ? -o : o)) + '" y="' + (y + 5) + '" text-anchor="' + (up ? 'end' : 'start') + '">' + fmt(v0, fs) + '</text><text class="cl-val sm" x="' + (X(v1) + (up ? o : -o)) + '" y="' + (y + 5) + '" text-anchor="' + (up ? 'start' : 'end') + '">' + fmt(v1, fs) + '</text>' : '') +
+      '<text class="cl-val dl" x="' + W + '" y="' + (wide ? y + 5 : y - 15) + '" text-anchor="end">' + signed(v1 - v0, f) + '</text></g>'; }).join('');
+  });
+  deck(root, x);
 });
 
 def('lollipop-chart', 'Charts', 'Lollipop chart', 'A lighter way to compare many items: fine stems, each topped with a glass sphere.', {
@@ -269,7 +354,29 @@ function (root, d, x) {
   });
 });
 
+def('bullet-graph', 'Charts', 'Bullet graph', 'Give an executive each KPI on one line: actual, target, and whether it sits in the low, mid or high range.', {
+  title: 'Compliance scorecard', sub: 'Actual against target', format: 'percent', max: 100, rows: [{ label: 'Licences current', value: 78, target: 95, ranges: [60, 85] }, { label: 'Induction complete', value: 71, target: 85, ranges: [50, 75] }, { label: 'First-year retention', value: 62, target: 72, ranges: [55, 70] }, { label: 'Leaders trained', value: 20, target: 80, ranges: [40, 70] }], note: 'Illustrative figures and ranges.'
+}, function (d) {
+  var R = arr(d.rows), B = arr(d.bands).length === 3 ? d.bands : ['Low', 'Mid', 'High'];
+  return head(d) + plot('<div class="cl-legend"><span><i style="background:var(--s1)"></i>Actual</span><span><i class="tg"></i>Target</span><span><i class="r0"></i>' + esc(B[0]) + '</span><span><i class="r1"></i>' + esc(B[1]) + '</span><span><i class="r2"></i>' + esc(B[2]) + '</span></div><div class="cl-bullets">' + R.map(function (q) {
+    var f = q.format || d.format, r = arr(q.ranges).map(num), m = num(q.max) || num(d.max) || niceMax(Math.max(num(q.value), num(q.target))), w = function (v) { return Math.max(0, Math.min(100, num(v) / m * 100)); }, gap = num(q.value) - num(q.target);
+    return '<div class="cl-bul"' + tipRows(q.label, [[fmt(q.value, f), 'Actual', 0], [fmt(q.target, f), 'Target', -1], [signed(gap, f), gap < 0 ? 'Below target' : 'Above target', -1]]) + '><span class="l">' + esc(q.label) + '</span><span class="trk"><i class="r0" style="width:' + w(r[0]) + '%"></i><i class="r1" style="left:' + w(r[0]) + '%;width:' + (w(r[1]) - w(r[0])) + '%"></i><i class="r2" style="left:' + w(r[1]) + '%;width:' + (100 - w(r[1])) + '%"></i><i class="gm act cl-grow" style="--c:var(--s1);width:' + w(q.value) + '%"></i><i class="tgt" style="left:' + w(q.target) + '%"></i></span><b class="v">' + fmt(q.value, f) + '</b></div>'; }).join('') + '</div>',
+    table([d.category || 'Measure', 'Actual', 'Target', B[1] + ' from', B[2] + ' from'], R.map(function (q) { var f = q.format || d.format; return [q.label, fmt(q.value, f), fmt(q.target, f), fmt(arr(q.ranges)[0], f), fmt(arr(q.ranges)[1], f)]; }), d.title)) + note(d);
+});
+
 /* a trend small enough to sit in a line of text; the box sets its size */
+function spark(v, label, f, k) {
+  v = arr(v).map(num); var lo = Math.min.apply(0, v), hi = Math.max.apply(0, v), n = v.length, id = 'cl' + (++uid), P = v.map(function (q, i) { return [n < 2 ? 50 : i / (n - 1) * 100, 36 - (q - lo) / ((hi - lo) || 1) * 32]; }), p = curve(P, 1), e = P[n - 1] || [0, 0];
+  return '<span class="cl-spark" style="--c:' + sv(k || 0) + '"' + tip(label, fmt(v[0], f) + ' \u2192 ' + fmt(v[n - 1], f)) + '><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c)"/><stop offset="1" style="stop-color:var(--c);stop-opacity:0"/></linearGradient></defs>' + (n > 1 ? '<path class="area" d="' + p + 'L100 40L0 40Z" fill="url(#' + id + ')"/>' : '') + '<path class="ln" pathLength="1" d="' + p + '"/></svg><i style="left:' + e[0] + '%;top:' + e[1] / 40 * 100 + '%"></i></span>';
+}
+def('sparklines', 'Charts', 'Inline sparklines', 'Put a trend beside every figure, in glass metric pills and in table rows.', {
+  title: 'Eight weeks after launch', pills: [{ label: 'Licences current', values: [61, 63, 66, 70, 74, 79, 84, 88], format: 'percent' }, { label: 'Induction days', values: [21, 20, 18, 17, 15, 13, 12, 11] }, { label: 'Admin hours a week', values: [52, 50, 47, 41, 36, 30, 26, 22] }],
+  columns: ['Business', 'Training complete', 'Now', 'Change'], format: 'percent', rows: [{ label: 'Entity A', values: [56, 58, 61, 66, 70, 75, 81, 86] }, { label: 'Entity B', values: [31, 33, 33, 39, 46, 52, 60, 68] }, { label: 'Entity C', values: [44, 47, 45, 51, 58, 57, 66, 73] }], note: 'Illustrative figures.'
+}, function (d) {
+  function last(v) { v = arr(v); return num(v[v.length - 1]); }
+  return head(d) + (arr(d.pills).length ? '<div class="cl-spills">' + arr(d.pills).map(function (p) { return '<div class="cl-item" data-glass data-a><span class="l">' + esc(p.label) + '</span><span class="r"><b class="cl-fig">' + fmt(last(p.values), p.format) + '</b>' + spark(p.values, p.label, p.format) + '</span></div>'; }).join('') + '</div>' : '') +
+    (arr(d.rows).length ? '<table class="cl-table cl-sptab" data-a><thead><tr>' + arr(d.columns).map(function (c) { return '<th scope="col">' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' + arr(d.rows).map(function (r) { return '<tr><th scope="row">' + esc(r.label) + '</th><td>' + spark(r.values, r.label, d.format) + '</td><td>' + fmt(last(r.values), d.format) + '</td><td>' + signed(last(r.values) - num(arr(r.values)[0]), d.format) + '</td></tr>'; }).join('') + '</tbody></table>' : '') + note(d);
+});
 
 def('small-multiples', 'Charts', 'Small multiples', 'One small chart per site, region or team on the same scale. Hover any chart to read them all at that point.', {
   title: 'Nine sites, one scale', sub: 'Compliance training complete, month by month', format: 'percent', labels: ['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8', 'M9', 'M10', 'M11', 'M12'],
@@ -304,6 +411,58 @@ def('waterfall-chart', 'Charts', 'Waterfall chart', 'Bridge a baseline to a targ
     ticks(max).map(function (g) { return g * max; }).concat(min ? [min] : []).map(function (v) { return '<span style="bottom:' + P(v) + '%"><em>' + fmt(v, short(f)) + '</em></span>'; }).join('') + '</div><div class="cl-colsb">' + S.map(function (q, i) {
       return '<div class="c"' + tipRows(q.label, q.total ? [[fmt(q.b, f), 'Total', -1]] : [[signed(q.v, f), 'Change', -1], [fmt(q.b, f), 'Running total', -1]]) + '>' + (i < S.length - 1 ? '<span class="br" style="bottom:' + P(q.b) + '%"></span>' : '') + '<i class="gm cl-growy" style="--c:var(--cl-' + kind(q) + 'Color);bottom:' + P(Math.min(q.a, q.b)) + '%;height:' + (P(Math.max(q.a, q.b)) - P(Math.min(q.a, q.b))) + '%"><b class="cl-val">' + (q.total ? fmt(q.b, short(f)) : signed(q.v, f === 'percent' ? 'number' : f)) + '</b></i></div>'; }).join('') + '</div></div>' + xax(S.map(function (q) { return q.label; })) + '</div></div>',
     table([d.category || 'Step', 'Change', 'Running total'], S.map(function (q) { return [q.label, q.total ? '\u2013' : signed(q.v, f), fmt(q.b, f)]; }), d.title)) + note(d);
+});
+
+def('butterfly-chart', 'Charts', 'Butterfly bar', 'Mirror two groups around one axis, or switch to how far each result sits from its target.', {
+  title: 'Why people leave, and where retention stands', views: [
+    { label: 'Two groups', format: 'percent', left: 'First-year staff', right: 'Longer-serving staff', rows: [{ label: 'Shift pattern', left: 31, right: 19 }, { label: 'No clear training path', left: 27, right: 14 }, { label: 'Pay', left: 22, right: 34 }, { label: 'Supervisor', left: 12, right: 21 }, { label: 'Commute', left: 8, right: 12 }] },
+    { label: 'Against target', format: 'percent', left: 'Below target', right: 'Above target', variance: true, rows: [{ label: 'Entity A retention', actual: 74, target: 70 }, { label: 'Entity B retention', actual: 55, target: 70 }, { label: 'Entity C retention', actual: 63, target: 70 }, { label: 'Induction on time', actual: 81, target: 75 }, { label: 'Leaders trained', actual: 48, target: 60 }] }], note: 'Illustrative figures.'
+}, function (d) {
+  var V = arr(d.views);
+  return (V.length > 1 ? '<div class="cl-headrow">' + head(d) + tabRow(V.map(function (v) { return v.label; }), 'Comparison') + '</div>' : head(d)) + plot(pans(V.map(function (v) {
+    var R = arr(v.rows), f = v.format || d.format, val = function (r) { return v.variance ? num(r.actual) - num(r.target) : 0; }, max = Math.max.apply(0, [].concat.apply([1e-9], R.map(function (r) { return v.variance ? [Math.abs(val(r))] : [num(r.left), num(r.right)]; })));
+    function bar(n, c, t, side) { return '<span class="' + side + '">' + (n > 0 ? '<i class="gm cl-grow' + (side === 'lf' ? ' rev' : '') + '" style="--c:' + c + ';width:calc((100% - 64px)*' + n / max + ')"></i><b class="cl-val">' + t + '</b>' : '') + '</span>'; }
+    return '<div class="cl-fly"><div class="row hd"><span class="l"></span><span class="lf">' + esc(v.left) + '</span><span class="rt">' + esc(v.right) + '</span></div>' + R.map(function (r) {
+      var q = val(r); return '<div class="row"' + (v.variance ? tipRows(r.label, [[fmt(r.actual, f), 'Actual', -1], [fmt(r.target, f), 'Target', -1], [signed(q, f), 'Variance', -1]]) : tipRows(r.label, [[fmt(r.left, f), v.left, 0], [fmt(r.right, f), v.right, 1]])) + '><span class="l">' + esc(r.label) + (v.variance ? ' <em>' + fmt(r.actual, f) + '</em>' : '') + '</span>' +
+        (v.variance ? bar(-q, 'var(--cl-lossColor)', signed(q, f), 'lf') + bar(q, 'var(--cl-gainColor)', signed(q, f), 'rt') : bar(num(r.left), sv(0), fmt(r.left, short(f)), 'lf') + bar(num(r.right), sv(1), fmt(r.right, short(f)), 'rt')) + '</div>'; }).join('') + '</div>'; })),
+    V.map(function (v) { var f = v.format || d.format; return '<div>' + table(v.variance ? ['Measure', 'Actual', 'Target', 'Variance'] : ['Category', v.left, v.right], arr(v.rows).map(function (r) { return v.variance ? [r.label, fmt(r.actual, f), fmt(r.target, f), signed(num(r.actual) - num(r.target), f)] : [r.label, fmt(r.left, f), fmt(r.right, f)]; }), v.label) + '</div>'; }).join('')) + note(d);
+}, function (root, d, x) {
+  var tb = $$(root, '.cl-tview>div'); function show(i) { tb.forEach(function (t, j) { t.hidden = i !== j; }); } show(0);
+  if (root.querySelector('.cl-tabs')) deck(root, x, null, show); else panels($$(root, '.cl-pan'), 0);
+});
+
+def('sankey-chart', 'Charts', 'Sankey', 'Show volume moving between stages: roles, budget or headcount. Hover a ribbon or a block to follow its path.', {
+  title: 'Where 400 changing roles go', sub: 'Roles over 18 months', stages: [{ label: 'Today', nodes: ['Manual picking', 'Packing', 'Dispatch'] }, { label: 'Pathway', nodes: ['Robot operator', 'Technician', 'Team leader', 'Redeployed'] }, { label: 'In 18 months', nodes: ['Robotic sites', 'Other sites'] }],
+  links: [['Manual picking', 'Robot operator', 150], ['Manual picking', 'Technician', 30], ['Manual picking', 'Team leader', 15], ['Manual picking', 'Redeployed', 25], ['Packing', 'Robot operator', 70], ['Packing', 'Technician', 20], ['Packing', 'Team leader', 10], ['Packing', 'Redeployed', 10], ['Dispatch', 'Robot operator', 20], ['Dispatch', 'Technician', 20], ['Dispatch', 'Team leader', 15], ['Dispatch', 'Redeployed', 15],
+    ['Robot operator', 'Robotic sites', 220], ['Robot operator', 'Other sites', 20], ['Technician', 'Robotic sites', 65], ['Technician', 'Other sites', 5], ['Team leader', 'Robotic sites', 30], ['Team leader', 'Other sites', 10], ['Redeployed', 'Other sites', 50]].map(function (l) { return { from: l[0], to: l[1], value: l[2] }; }), note: 'Illustrative plan for 400 roles.'
+}, function (d) { return head(d) + plot('<div class="cl-gwrap"><div class="cl-wide cl-svg cl-sankey"></div></div>', table(['From', 'To', d.measure || 'Roles'], arr(d.links).map(function (l) { return [l.from, l.to, fmt(l.value, d.format)]; }), d.title)) + note(d); },
+function (root, d, x) {
+  var St = arr(d.stages), N = {}, id = 'cl' + (++uid), host = root.querySelector('.cl-sankey');
+  St.forEach(function (s, i) { arr(s.nodes).forEach(function (n, j) { N[n] = { name: n, s: i, j: j, i: 0, o: 0 }; }); });
+  var L = arr(d.links).filter(function (l) { return N[l.from] && N[l.to] && N[l.to].s > N[l.from].s && num(l.value) > 0; }).map(function (l, i) { return { a: N[l.from], b: N[l.to], v: num(l.value), i: i }; });
+  L.forEach(function (l) { l.a.o += l.v; l.b.i += l.v; }); var K = Object.keys(N).map(function (k) { return N[k]; }); K.forEach(function (n) { n.v = Math.max(n.i, n.o); });
+  function col(n) { return n.s ? 'var(--cl-flowColor)' : sv(n.j); }
+  sketch(x, host, function (W, H, D) {
+    var top = 34, w = D.flowNodeWidth, l = 128, r = 116, gap = D.flowNodeGap, most = Math.max.apply(0, St.map(function (s) { return arr(s.nodes).length; }).concat(1)), n = St.length;
+    var k = Math.min.apply(0, St.map(function (s) { var t = arr(s.nodes).reduce(function (a, q) { return a + N[q].v; }, 0); return t ? (H - top - gap * (arr(s.nodes).length - 1)) / t : 1e9; })), h = defs(id), X = function (i) { return n < 2 ? l : l + (W - l - r - w) * i / (n - 1); };
+    k = Math.max(0, k); St.forEach(function (s, i) { var q = arr(s.nodes).map(function (m) { return N[m]; }), t = q.reduce(function (a, m) { return a + m.v * k; }, 0) + gap * (q.length - 1), y = top + (H - top - t) / 2; q.forEach(function (m) { m.y = y; m.x = X(i); m.ao = m.bi = y; y += m.v * k + gap; });
+      h += '<text class="ax hd" x="' + (i === 0 ? X(0) + w : i === n - 1 ? X(i) : X(i) + w / 2) + '" y="14" text-anchor="' + (i === 0 ? 'end' : i === n - 1 ? 'start' : 'middle') + '">' + esc(s.label) + '</text>'; });
+    L.slice().sort(function (p, q) { return p.a.s - q.a.s || p.a.j - q.a.j || p.b.j - q.b.j; }).forEach(function (q) { q.y0 = q.a.ao; q.a.ao += q.v * k; });
+    L.slice().sort(function (p, q) { return p.b.s - q.b.s || p.b.j - q.b.j || p.a.j - q.a.j; }).forEach(function (q) { q.y1 = q.b.bi; q.b.bi += q.v * k; });
+    L.forEach(function (q) { var x0 = q.a.x + w, x1 = q.b.x, c = (x1 - x0) * D.ribbonCurve, t = q.v * k, u = 'C' + (x0 + c) + ' ' + q.y0 + ' ' + (x1 - c) + ' ' + q.y1 + ' ' + x1 + ' ' + q.y1, z = 'C' + (x1 - c) + ' ' + (q.y1 + t) + ' ' + (x0 + c) + ' ' + (q.y0 + t) + ' ' + x0 + ' ' + (q.y0 + t);
+      h += '<path class="rib cl-fade" data-l="' + q.i + '" data-n="' + q.a.s + '" style="--c:' + col(q.a) + '" d="M' + x0 + ' ' + q.y0 + u + 'v' + t + z + 'Z"' + tip(q.a.name + ' \u2192 ' + q.b.name, fmt(q.v, d.format)).replace(' tabindex="0"', '') + '/>'; });
+    K.forEach(function (m, i) { var last = m.s === n - 1, first = !m.s, t = Math.max(2, m.v * k), rr = Math.min(5, w / 2, t / 2), tx = first ? m.x - 10 : m.x + w + 10, P = 'M' + (m.x + rr) + ' ' + m.y + 'h' + (w - 2 * rr) + 'a' + rr + ' ' + rr + ' 0 0 1 ' + rr + ' ' + rr + 'v' + (t - 2 * rr) + 'a' + rr + ' ' + rr + ' 0 0 1 ' + -rr + ' ' + rr + 'h' + -(w - 2 * rr) + 'a' + rr + ' ' + rr + ' 0 0 1 ' + -rr + ' ' + -rr + 'v' + -(t - 2 * rr) + 'a' + rr + ' ' + rr + ' 0 0 1 ' + rr + ' ' + -rr + 'Z';
+      h += '<g class="nd" data-n="' + i + '"' + tip(m.name, fmt(m.v, d.format)) + '>' + gpath(P, col(m), id) + '<text class="nm" x="' + tx + '" y="' + (m.y + t / 2 - 2) + '" text-anchor="' + (first ? 'end' : 'start') + '">' + esc(m.name) + '</text><text class="ax" x="' + tx + '" y="' + (m.y + t / 2 + 15) + '" text-anchor="' + (first ? 'end' : 'start') + '">' + fmt(m.v, d.format) + '</text></g>'; });
+    return h;
+  });
+  /* follow a path both ways from a ribbon or a block */
+  function trace(on, seedL, seedN) {
+    var l = {}, n = {}; function fwd(m) { n[m.name] = 1; L.forEach(function (q) { if (q.a === m && !l['f' + q.i]) { l['f' + q.i] = l[q.i] = 1; fwd(q.b); } }); } function back(m) { n[m.name] = 1; L.forEach(function (q) { if (q.b === m && !l['b' + q.i]) { l['b' + q.i] = l[q.i] = 1; back(q.a); } }); }
+    if (seedL) { l[seedL.i] = 1; fwd(seedL.b); back(seedL.a); } if (seedN) { fwd(seedN); back(seedN); }
+    host.classList.toggle('tr', on); $$(host, '.rib').forEach(function (e) { e.classList.toggle('on', !!l[e.dataset.l]); }); $$(host, '.nd').forEach(function (e) { e.classList.toggle('dim', on && !n[K[e.dataset.n].name]); });
+  }
+  function over(e) { var r = e.target.closest('.rib'), g = e.target.closest('.nd'); if (r) trace(true, L[+r.dataset.l]); else if (g) trace(true, null, K[+g.dataset.n]); else trace(false); }
+  host.addEventListener('pointerover', over); host.addEventListener('pointerleave', function () { trace(false); }); host.addEventListener('focusin', over); host.addEventListener('focusout', function () { trace(false); });
 });
 
 def('column-chart', 'Charts', 'Column chart', 'Show an amount building up or changing over months or quarters.', {
@@ -399,8 +558,25 @@ def('switchable-chart', 'Liquid glass', 'Switchable chart', 'Segmented control: 
   g = segs(x, flat, V.map(function (v) { return v.label; }), 0, pick); arrows(b, pick); pick(0);
 });
 
+/* ---- Combined: any two containers side by side in one shell */
+def('split', 'Combined', 'Split', 'Put any two containers side by side in one shell: text with a chart, a chart with a calculator.', {
+  left: { type: 'text', data: { kicker: 'Return', statement: 'Savings cover the cost **3.5 times over**.', source: 'Illustrative planning model' } }, right: { type: 'line-chart' }
+}, function (d) { return '<div class="cl-split">' + ['left', 'right'].map(function (k) { return '<div class="cl-pane" data-side="' + k + '">' + inner(d[k]) + '</div>'; }).join('') + '</div>'; },
+function (root, d, x) { ['left', 'right'].forEach(function (k) { var t = sub(d[k]); if (t.T.wire) t.T.wire(root.querySelector('[data-side=' + k + ']'), t.data, x); }); });
+def('text-and-chart', 'Combined', 'Text and chart', 'Make the argument in words and prove it with bars beside it.', {
+  left: { type: 'text', data: { title: 'Three sources of value', steps: ['Fewer leavers to replace', 'Fewer external robotics hires', 'Admin hours returned to the P&C team'] } }, right: { type: 'bar-chart', data: { title: 'Where the value comes from', sub: 'Modelled value a year', format: 'money', bars: [{ label: 'Robotics hiring avoided', value: 320000 }, { label: 'Turnover savings', value: 140000 }, { label: 'P&C hours freed (not cash)', value: 50700 }], note: 'Illustrative planning model.' } }
+}, T.split.render, T.split.wire);
+/* the written side of a combined card. It is not a container of its own */
+var TEXT = { name: 'text', render: function (d) {
+  return (d.title ? head(d) : d.kicker ? '<p class="cl-kick" data-a>' + esc(d.kicker) + '</p>' : '') + (d.statement ? '<p class="cl-big" data-a>' + md(d.statement) + '</p>' : '') + (d.body ? '<p class="cl-body" data-a>' + md(d.body) + '</p>' : '') +
+    (arr(d.steps).length ? '<ol class="cl-steps">' + arr(d.steps).map(function (s, i) { return '<li class="cl-item" data-a><span class="cl-n">' + (i + 1) + '</span><span>' + md(s) + '</span></li>'; }).join('') + '</ol>' : '') + (d.source ? '<p class="cl-note" data-a>' + esc(d.source) + '</p>' : '');
+} };
+function sub(s) { s = s || {}; var t = !/^(split|text-and-chart)$/.test(s.type) && T[s.type]; return t ? { T: t, data: Object.assign({}, t.data, s.data) } : { T: TEXT, data: s.data || {} }; }
+function inner(s) { var q = sub(s); return '<div class="cl-in" data-type="' + q.T.name + '">' + q.T.render(q.data) + '</div>'; }
+
 /* ---- catalog order. T[type].group is the segment, T[type].set the heading inside it */
-[['Charts', 'Compare', 'clustered-column-chart bar-chart column-chart lollipop-chart'], ['Charts', 'Change over time', 'line-chart small-multiples'], ['Charts', 'Build-up and flow', 'waterfall-chart funnel-chart funding-bar'], ['Charts', 'Several views', 'switchable-chart']
+[['Charts', 'Compare', 'clustered-column-chart bar-chart column-chart lollipop-chart bullet-graph butterfly-chart slope-dumbbell-chart'], ['Charts', 'Parts of a whole', 'pie-chart donut-chart stacked-column-chart waffle-chart'],
+  ['Charts', 'Change over time', 'line-chart multi-line-chart small-multiples sparklines'], ['Charts', 'Build-up and flow', 'waterfall-chart funnel-chart funding-bar sankey-chart'], ['Charts', 'Several views', 'switchable-chart text-and-chart split']
 ].forEach(function (s) { s[2].split(' ').forEach(function (n) { var t = T[n]; delete T[n]; t.group = s[0]; t.set = s[1]; T[n] = t; }); });
 
 /* ------------------------------------------------------------------ mount */

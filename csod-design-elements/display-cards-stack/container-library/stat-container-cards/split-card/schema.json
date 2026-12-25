@@ -1,0 +1,287 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "split-card/schema.json",
+  "title": "Split card",
+  "description": "Divides one container into two equal panels, each holding text or any approved chart. It suits two views that are only complete together, such as a result beside its cause or one state beside another.",
+  "use_when": "Dividing a single container into two balanced side-by-side panels to juxtapose two complementary views, datasets, or states.",
+  "avoid_when": "More than two items need equal horizontal space or content requires full-width readability.",
+  "data_constraints": [
+    "Exactly 2 panels. Each type is text or one of the listed cards.",
+    "Panel data must pass that card's own schema.",
+    "A text panel needs a title, statement, body or points.",
+    "Each panel gets half the width and has its own heading, so the card has none.",
+    "The scripts of the cards used must be loaded as well."
+  ],
+  "required_fields": [
+    "left_panel{type, data}",
+    "right_panel{type, data}"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "left_panel",
+    "right_panel"
+  ],
+  "properties": {
+    "left_panel": {
+      "description": "The left half.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "data"
+          ],
+          "properties": {
+            "type": {
+              "const": "text",
+              "description": "A written panel."
+            },
+            "data": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [],
+              "properties": {
+                "kicker": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 28,
+                  "description": "Small label above the text."
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "description": "Panel heading."
+                },
+                "statement": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 140,
+                  "description": "One large sentence. Wrap the key words in **double asterisks**."
+                },
+                "body": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 320,
+                  "description": "A short paragraph."
+                },
+                "points": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 5,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 90,
+                    "description": "One point."
+                  },
+                  "description": "Numbered points."
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 110,
+                  "description": "Source or assumption."
+                }
+              },
+              "description": "At least one of title, statement, body or points."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "data"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "pie-chart-card",
+                "donut-chart-card",
+                "waffle-chart-card",
+                "column-chart-card",
+                "clustered-column-chart-card",
+                "stacked-column-card",
+                "horizontal-bar-chart-card",
+                "line-chart-card",
+                "multi-line-chart-card",
+                "bullet-graph-card",
+                "funnel-card",
+                "funding-bar-card"
+              ],
+              "description": "Which stat card to draw. Choose it by that card's own use_when."
+            },
+            "data": {
+              "type": "object",
+              "description": "The data for that card, following its own schema.json."
+            }
+          }
+        }
+      ]
+    },
+    "right_panel": {
+      "description": "The right half.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "data"
+          ],
+          "properties": {
+            "type": {
+              "const": "text",
+              "description": "A written panel."
+            },
+            "data": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [],
+              "properties": {
+                "kicker": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 28,
+                  "description": "Small label above the text."
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "description": "Panel heading."
+                },
+                "statement": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 140,
+                  "description": "One large sentence. Wrap the key words in **double asterisks**."
+                },
+                "body": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 320,
+                  "description": "A short paragraph."
+                },
+                "points": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 5,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 90,
+                    "description": "One point."
+                  },
+                  "description": "Numbered points."
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 110,
+                  "description": "Source or assumption."
+                }
+              },
+              "description": "At least one of title, statement, body or points."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "data"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "pie-chart-card",
+                "donut-chart-card",
+                "waffle-chart-card",
+                "column-chart-card",
+                "clustered-column-chart-card",
+                "stacked-column-card",
+                "horizontal-bar-chart-card",
+                "line-chart-card",
+                "multi-line-chart-card",
+                "bullet-graph-card",
+                "funnel-card",
+                "funding-bar-card"
+              ],
+              "description": "Which stat card to draw. Choose it by that card's own use_when."
+            },
+            "data": {
+              "type": "object",
+              "description": "The data for that card, following its own schema.json."
+            }
+          }
+        }
+      ]
+    }
+  },
+  "examples": [
+    {
+      "left_panel": {
+        "type": "text",
+        "data": {
+          "kicker": "Return",
+          "statement": "Savings cover the cost **3.5 times over**.",
+          "source": "Illustrative planning model"
+        }
+      },
+      "right_panel": {
+        "type": "line-chart-card",
+        "data": {
+          "title": "Paid back in month 4",
+          "subtitle": "Cumulative savings against year-one cost",
+          "unit": "money",
+          "time_labels": [
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8",
+            "M9",
+            "M10",
+            "M11",
+            "M12"
+          ],
+          "series": [
+            {
+              "name": "Cumulative savings",
+              "values": [
+                38333,
+                76667,
+                115000,
+                153333,
+                191667,
+                230000,
+                268333,
+                306667,
+                345000,
+                383333,
+                421667,
+                460000
+              ]
+            }
+          ],
+          "reference_line": {
+            "label": "Year-one cost",
+            "value": 132500
+          },
+          "note": "Assumes savings arrive evenly through the year. Illustrative planning model."
+        }
+      }
+    }
+  ]
+}
