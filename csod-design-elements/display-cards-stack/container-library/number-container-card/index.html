@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Number container cards</title>
+<link rel="stylesheet" href="../../../design/brand-tokens.css">
+<link rel="stylesheet" href="../../../dynamic-background/csod-logo-ninja/logomark-field.css">
+<link rel="stylesheet" href="../../../dynamic-ui-displays/navigation-bar-ui/navigation-bar-ui.css">
+<link rel="stylesheet" href="../../../dynamic-ui-displays/navigation-bar-ui/csod-product-ui/csod-product-ui.css">
+<link rel="stylesheet" href="../../../dynamic-ui-displays/navigation-bar-ui/csod-roadmap-ui/csod-roadmap.css">
+<link rel="stylesheet" href="../liquid-controls.css">
+<link rel="stylesheet" href="../container-library.css">
+<style>
+:root{--top:0px}
+body{margin:0;color:#111318;font:16px/1.5 "Inter Library",-apple-system,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+#bg{position:fixed;inset:0;z-index:-1;background:#e9ecf4 center/cover}
+#bar{position:fixed;inset:0 0 auto;z-index:100;display:flex;flex-wrap:wrap;align-items:end;gap:10px 12px;padding:10px 18px;background:#fff;border-bottom:1px solid rgb(17 19 24/.1)}
+#bar label{display:grid;gap:3px;font-size:12px;color:#4b5563;flex:0 1 auto;min-width:0}
+#bar select,#bar button{font:inherit;font-size:14px;height:36px;padding:0 10px;border-radius:9px;border:1px solid rgb(17 19 24/.2);background:#fff;color:#111318;max-width:190px;min-width:0}#bar label{flex:1 1 0;max-width:180px}#bar select{width:100%;text-overflow:ellipsis}#bar button{flex:none;white-space:nowrap}
+#bar button{padding:0 14px;font-weight:500;cursor:pointer}#bar button:hover{background:#f3f4f6}#bar .sp{flex:0 1 auto;margin-left:auto}@media(min-width:1000px){#bar{flex-wrap:nowrap;gap:10px}}@media(max-width:999px){#bar label{flex:1 1 150px}}
+#ui{position:fixed;inset:var(--top) 0 0;z-index:50;pointer-events:none}#ui>*{pointer-events:auto}
+.nav-host{position:absolute;top:18px;right:22px;max-width:calc(100% - 44px)}.nav-host.tree{right:auto;left:22px;top:84px}
+.prod-host{position:fixed;z-index:60;top:calc(var(--top) + 18px);left:50%;transform:translateX(-50%)}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;margin:0 auto;padding:calc(var(--top) + var(--clear,40px)) max(2.4vw,18px) 80px var(--left,max(2.4vw,18px))}
+section[hidden]{display:none}.about{max-width:1148px;box-sizing:border-box;margin:0 auto 14px;padding:14px 20px;border-radius:18px;background:rgb(255 255 255/.82);font-size:15px;color:#4b5563}
+.about h2{margin:0 0 4px;font-size:20px;font-weight:600;color:#111318}.about p{margin:0}.about b{font-weight:600;color:#111318}[data-notes=hide] .about{display:none}
+.sets{flex:none;display:flex;height:36px;box-sizing:border-box;padding:3px;border-radius:9px;background:#eef0f3}.sets a{display:grid;place-items:center;padding:0 13px;border-radius:7px;font-size:14px;font-weight:500;color:#4b5563;text-decoration:none}.sets a:hover{color:#111318}.sets a[aria-current]{background:#fff;color:#0b5c3b;box-shadow:0 1px 3px rgb(17 19 24/.18)}.sets a:focus-visible{outline:2px solid #0f7a4f;outline-offset:1px}
+.full #bar{display:none}
+.about{padding:18px 22px}.about>p{max-width:88ch;color:#374151}.about dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px;margin:14px 0 0;padding-top:14px;border-top:1px solid rgb(17 19 24/.12)}.about dt{font-size:13px;font-weight:600;color:#111318}.about dd{margin:2px 0 0;font-size:14px;color:#4b5563}.about code{display:block;font:13px/1.6 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}@media(max-width:760px){.about dl{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div id="bar" role="toolbar" aria-label="Preview options"><nav class="sets" aria-label="Card set"><a href="../text-container-card/index.html">Text</a><a href="../stat-container-cards/index.html">Stat</a><a href="index.html" aria-current="page">Number</a></nav><label>Card<select id="card"><option value="all">All number cards</option></select></label><label>Glass<select id="look"><option value="light">Light liquid glass</option><option value="dark">Dark liquid glass</option><option value="clean">Clean white</option></select></label><label>Background<select id="bgm"><option value="csod-galaxy">csod-galaxy</option><option value="csod-logo-ninja">csod-logo-ninja</option><option value="csod-step-&amp;-repeat">csod-step-&amp;-repeat</option><option value="field">v8 logomark field</option><option value="approved-dark">Approved, deep blue</option><option value="approved-light">Approved, soft pastel</option><option value="coral">Silk, coral</option><option value="violet">Silk, violet</option><option value="mint">Silk, mint</option><option value="amber">Silk, amber</option><option value="rose">Silk, rose</option><option value="plain">Plain grey</option></select></label><label>Navigation bar<select id="nav"><option value="pill">pill-bar-ui</option><option value="rounded-rectangle">rounded-rectangle-bar-ui</option><option value="directory-tree">directory-tree-ui</option><option value="none">None</option></select></label><label>Product<select id="prod"><option value="on">csod-product-ui</option><option value="none">None</option></select></label><label>Roadmap<select id="road"><option value="pill">Pill</option><option value="rounded-rectangle">Rounded rectangle</option><option value="none">None</option></select></label><label>Use case<select id="notes"><option value="show">Shown</option><option value="hide">Hidden</option></select></label><label>Width<select id="w"><option value="0">Full</option><option value="1024">Laptop, 1024</option><option value="768">Tablet, 768</option><option value="390">Phone, 390</option></select></label><span class="sp"></span><button type="button" id="copy">Copy link</button><button type="button" id="full">Full view (H)</button></div>
+<div id="bg" aria-hidden="true"></div>
+<main id="all"></main>
+<div id="ui"></div>
+<script src="../../../dynamic-background/csod-logo-ninja/logomark-field.js"></script>
+<script src="../../../dynamic-ui-displays/navigation-bar-ui/navigation-bar-ui.js"></script>
+<script src="../../../dynamic-ui-displays/navigation-bar-ui/csod-product-ui/csod-product-ui.js"></script>
+<script src="../../../dynamic-ui-displays/navigation-bar-ui/csod-roadmap-ui/csod-roadmap.js"></script>
+<script src="../liquid-controls.js"></script>
+<script src="../container-library.js"></script>
+<script src="schemas.js"></script>
+<script src="../stat-container-cards/stat-container-cards.js"></script>
+<script src="../stat-container-cards/card-background.js"></script>
+<script src="number-container-card.js"></script>
+<script src="detail-sheet-card/detail-sheet-card.js"></script>
+<script>
+(function () {
+var $ = function (i) { return document.getElementById(i); }, M = function (k) { return $(k === 'bg' ? 'bgm' : k); }, KEYS = 'card look bg nav prod road notes w'.split(' '), cards = {}, env = {}, SAVE = 'csod-number-cards-gallery';
+var FLAT = { 'approved-light': `linear-gradient(118deg,transparent 46%,rgb(255 255 255/.75) 46.3% 47%,transparent 47.3%),linear-gradient(118deg,transparent 63%,rgb(255 255 255/.5) 63.2% 66%,transparent 66.3%),radial-gradient(48% 62% at 8% 14%,#9cc3ff,transparent),radial-gradient(46% 60% at 94% 10%,#ffc9ad,transparent),radial-gradient(56% 62% at 84% 92%,#bdb0ff,transparent),radial-gradient(50% 56% at 12% 96%,#a5e6e3,transparent),#dfe6f5`, plain: '#e9ecf4' }, WALL = { 'approved-dark': 'indigo' }, SUIT = { 'approved-dark': 'dark', plain: 'clean' };
+var CARDS = ['detail-sheet-card'];
+function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }
+CARDS.forEach(function (n) {
+  var s = csod.numberCards.schemas[n], q = el('section'), a = el('div', 'about'), dl = el('dl'), c = el('div');
+  q.id = n; a.append(el('h2', '', s.title), el('p', '', s.description));
+  [['Use when', s.use_when], ['Avoid when', s.avoid_when], ['Needs', null]].forEach(function (r) {
+    var d = el('div'), v = el('dd', '', r[1]); if (!r[1]) s.required_fields.forEach(function (f) { v.append(el('code', '', f)); });
+    d.append(el('dt', '', r[0]), v); dl.append(d); });
+  a.append(dl); q.append(a, c); $('all').append(q); cards[n] = csod.numberCards.mount(c, n, s.examples[0], { look: 'light' }); $('card').add(new Option(s.title, n));
+});
+var back = csod.cardBackground($('bg'));
+function drop(k) { if (env[k]) { if (env[k].api && env[k].api.destroy) env[k].api.destroy(); env[k].host.remove(); env[k] = null; } }
+function host(cls, to) { var d = document.createElement('div'); d.className = cls; to.append(d); return d; }
+var apply = {
+  card: function (v) { Object.keys(cards).forEach(function (n) { $(n).hidden = !(v === 'all' || v === n); }); scrollTo(0, 0); },
+  look: function (v) { Object.keys(cards).forEach(function (n) { cards[n].setLook(v); }); },
+  bg: function (v) {
+    var dyn = csod.cardBackground.names.indexOf(v) > 0; drop('field'); $('bg').style.background = dyn || v === 'field' ? '' : FLAT[v] || 'url(../backend-infa-code/vendor/liquid-glass/wallpapers/' + (WALL[v] || v) + '.svg) center/cover';
+    back.set(dyn ? v : 'approved'); if (v === 'field') { var h = host('', $('bg')); h.style.cssText = 'position:absolute;inset:0'; env.field = { host: h, api: csod.mountLogomarkField(h) }; }
+  },
+  nav: function (v) { drop('nav'); if (v !== 'none') { var h = host('nav-host' + (v === 'directory-tree' ? ' tree' : ''), $('ui')); env.nav = { host: h, api: csod.mountNavBar(h, { layout: v }) }; } },
+  prod: function (v) { drop('prod'); if (v !== 'none') { var h = host('prod-host', document.body); env.prod = { host: h, api: csod.mountProductPill(h) }; } },
+  road: function (v) { drop('road'); if (v !== 'none') { var h = host('road-host', $('ui')); env.road = { host: h, api: csod.mountRoadmap(h, { layout: v, position: 'absolute', top: 18, left: 22 }) }; } },
+  notes: function (v) { document.body.dataset.notes = v; },
+  w: function (v) { $('all').style.maxWidth = +v ? v + 'px' : ''; $('all').style.boxSizing = 'border-box'; }
+};
+/* keeps the bars clear of each other: a navigation bar that would touch the product pill or roadmap button drops to its own row */
+function place() {
+  var st = document.documentElement.style, tree = $('nav').value === 'directory-tree', nav = env.nav && env.nav.host, low = 0;
+  st.setProperty('--top', document.body.classList.contains('full') ? '0px' : $('bar').offsetHeight + 'px');
+  if (nav && !tree) { nav.style.top = ''; var r = nav.getBoundingClientRect(), hit = ['prod', 'road'].some(function (k) { if (!env[k]) return false; var e = k === 'road' ? env[k].host.firstElementChild || env[k].host : env[k].host, b = e.getBoundingClientRect(); return b.right + 12 > r.left && b.left < r.right + 12; }); if (hit) nav.style.top = '84px'; low = (hit ? 84 : 18) + r.height; }
+  if (env.prod || env.road) low = Math.max(low, 72);
+  var side = tree && innerWidth > 900; if (tree && !side && nav) low = Math.max(low, 84 + nav.offsetHeight);
+  st.setProperty('--clear', (low ? low + 28 : 40) + 'px'); st.setProperty('--left', side ? nav.offsetWidth + 50 + 'px' : 'max(2.4vw,18px)');
+}
+function state() { var o = {}; KEYS.forEach(function (k) { o[k] = M(k).value; }); return o; }
+function keep() { try { localStorage.setItem(SAVE, JSON.stringify(state())); } catch (e) {} }
+var old = {}; try { old = JSON.parse(localStorage.getItem(SAVE)) || {}; } catch (e) {}
+/* a link can carry any of the choices, such as ?card=detail-sheet-card&look=dark&bg=approved-dark */
+var ask = new URLSearchParams(location.search); if (ask.toString()) old = Object.fromEntries(ask); if (old.bg === 'approved') old.bg = old.look === 'light' ? 'approved-light' : old.look === 'clean' ? 'plain' : 'approved-dark'; if (old.bg && !old.look) old.look = SUIT[old.bg] || 'light';
+KEYS.forEach(function (k) {
+  if ([].some.call(M(k).options, function (o) { return o.value === old[k]; })) M(k).value = old[k];
+  apply[k](M(k).value);
+  M(k).onchange = function () {
+    apply[k](M(k).value);
+    /* dark glass turns grey on a pale background, so each background starts on the glass that suits it */
+    if (k === 'bg') { var l = SUIT[$('bgm').value] || 'light'; if ($('look').value !== l) { $('look').value = l; apply.look(l); } }
+    place(); keep();
+  };
+});
+place(); addEventListener('resize', place); if (document.fonts) document.fonts.ready.then(place);
+function full() { document.body.classList.toggle('full'); place(); }
+$('full').onclick = full;
+addEventListener('keydown', function (e) { if (/^h$/i.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) full(); });
+/* the other sets open with the same glass, background and bars */
+document.querySelectorAll('.sets a:not([aria-current])').forEach(function (a) { a.onclick = function () { var u = new URL(this.getAttribute('href'), location.href), o = state(); o.card = 'all'; KEYS.forEach(function (k) { u.searchParams.set(k, o[k]); }); this.href = u.href; }; });
+$('copy').onclick = function () {
+  var u = new URL(location.href), o = state(); u.search = ''; KEYS.forEach(function (k) { u.searchParams.set(k, o[k]); });
+  var t = u.href, b = $('copy'), say = function (m) { b.textContent = m; setTimeout(function () { b.textContent = 'Copy link'; }, 1600); };
+  navigator.clipboard ? navigator.clipboard.writeText(t).then(function () { say('Copied'); }, function () { prompt('Copy this link', t); }) : prompt('Copy this link', t);
+};
+})();
+</script>
+</body>
+</html>

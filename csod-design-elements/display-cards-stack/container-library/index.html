@@ -281,6 +281,7 @@ details.g>div{padding-bottom:10px}details.g[hidden]{display:none}
   var r = function (x, y, w, h, o, c) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="1.5" fill="' + (c || '#141414') + '" opacity="' + (o || .3) + '"/>'; }, O = '#FA4616', ln = function (d, w) { return '<path d="' + d + '" fill="none" stroke="#FA4616" stroke-width="' + (w || 1.6) + '"/>'; };
   var hd = r(6, 5, 18, 3, .7), B = '#2B6CB0', dot = function (x, y, q) { return '<circle cx="' + x + '" cy="' + y + '" r="' + q + '" fill="#FA4616"/>'; };
   var SK = {
+    'detail-sheet': r(6, 5, 20, 2.4, .5) + r(6, 10, 26, 2) + '<rect x="8" y="14" width="30" height="16" rx="4" fill="#fff" stroke="#FA4616"/>' + r(19, 17, 8, 1.4) + r(12, 21, 20, 2, .6) + r(12, 25, 15, 2),
     'tab-bar-deck': r(6, 5, 12, 5, 1, O) + r(6, 13, 26, 2) + '<rect x="9" y="20" width="28" height="8" rx="4" fill="#141414" opacity=".15"/><rect x="10" y="21" width="9" height="6" rx="3" fill="#FA4616"/>',
     'tabs': r(6, 6, 9, 4, 1, O) + r(17, 6, 9, 4) + r(28, 6, 9, 4) + r(6, 15, 24, 3, .6) + r(6, 21, 32, 2),
     'accordion': r(6, 6, 34, 9, .25, O) + r(6, 18, 34, 3) + r(6, 24, 34, 3),

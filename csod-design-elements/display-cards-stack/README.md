@@ -4,7 +4,7 @@ Proposal display cards. Formerly `home-screen-animations/`.
 
 | Element | Preview | What it does |
 |---|---|---|
-| `container-library/` | https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/display-cards-stack/container-library/stat-container-cards/ | The approved proposal containers. Holds `stat-container-cards/`: 22 chart cards in liquid glass, each with a schema (`use_when`, `avoid_when`, `data_constraints`, `required_fields`), plus a `manifest.json` an agent can choose from. Also holds `text-container-card/`: 10 written cards with the same kind of schemas (https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/display-cards-stack/container-library/text-container-card/). Slider preview: https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/display-cards-stack/container-library/ |
+| `container-library/` | https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/display-cards-stack/container-library/stat-container-cards/ | The approved proposal containers. Holds `stat-container-cards/`: 22 chart cards in liquid glass, each with a schema (`use_when`, `avoid_when`, `data_constraints`, `required_fields`), plus a `manifest.json` an agent can choose from. Also holds `text-container-card/`: 10 written cards with the same kind of schemas (https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/display-cards-stack/container-library/text-container-card/), and `number-container-card/`: 1 number card, the detail sheet (https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/display-cards-stack/container-library/number-container-card/). Slider preview: https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/display-cards-stack/container-library/ |
 
 ## Preview the cards
 
@@ -87,6 +87,18 @@ Choose a set to open it. Each picture links to the live card, where the menus ch
 <tr>
 <td width="50%" valign="top"><a href="https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/display-cards-stack/container-library/stat-container-cards/?card=text-and-chart-card&look=light&bg=approved-light"><img src="container-library/stat-container-cards/text-and-chart-card/preview.webp" alt="Text and chart card with example data"></a><br><b>Text and chart card</b><br><a href="https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/display-cards-stack/container-library/stat-container-cards/?card=text-and-chart-card&look=light&bg=approved-light">Open live</a> &middot; <a href="container-library/stat-container-cards/text-and-chart-card/">Files</a></td>
 <td width="50%" valign="top"><a href="https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/display-cards-stack/container-library/stat-container-cards/?card=split-card&look=light&bg=approved-light"><img src="container-library/stat-container-cards/split-card/preview.webp" alt="Split card with example data"></a><br><b>Split card</b><br><a href="https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/display-cards-stack/container-library/stat-container-cards/?card=split-card&look=light&bg=approved-light">Open live</a> &middot; <a href="container-library/stat-container-cards/split-card/">Files</a></td>
+</tr>
+</table>
+
+</details>
+
+<details name="cards">
+<summary><b>Number cards</b> (1)</summary>
+<br>
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/display-cards-stack/container-library/number-container-card/?card=detail-sheet-card&look=light&bg=approved-light"><img src="container-library/number-container-card/detail-sheet-card/preview.webp" alt="Detail sheet card with example data"></a><br><b>Detail sheet card</b><br><a href="https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/display-cards-stack/container-library/number-container-card/?card=detail-sheet-card&look=light&bg=approved-light">Open live</a> &middot; <a href="container-library/number-container-card/detail-sheet-card/">Files</a></td>
 </tr>
 </table>
 
