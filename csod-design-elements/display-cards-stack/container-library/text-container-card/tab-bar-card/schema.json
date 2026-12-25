@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tab-bar-card/schema.json",
+  "title": "Tab bar card",
+  "description": "Moves through three to five short chapters in one card, each led by a figure, with a glass bar along the bottom to switch between them. The card keeps its height between chapters.",
+  "use_when": "Moving through 3-5 short chapters inside one container with a persistent bar along the bottom.",
+  "avoid_when": "Chapters are long, or readers need to see them side by side.",
+  "data_constraints": [
+    "3 to 5 slides, each with a different label.",
+    "Give a value to every slide or to none.",
+    "Every body is 1 to 2 sentences.",
+    "If a figure is simulated or modelled, say so in note."
+  ],
+  "required_fields": [
+    "title",
+    "slides[{label, title, body}]"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "slides"
+  ],
+  "properties": {
+    "kicker": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 28,
+      "description": "Small label above the title, such as the chapter or topic. Every word is shown with a capital first letter."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "description": "Card title. Problem Identification, Operational Reality, Execution Steps and Four Operational Breakdowns are always shown with capitals; write any other title in sentence case."
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "title",
+          "body"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 14,
+            "description": "The chapter, in one word if possible, shown on the bar."
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10,
+            "description": "The figure that leads the chapter, such as 38%."
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48,
+            "description": "What the figure or chapter is about."
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 170,
+            "description": "The detail, in 1 to 2 sentences."
+          }
+        }
+      },
+      "description": "The chapters, in order."
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 110,
+      "description": "Source or assumption, shown under every chapter."
+    }
+  },
+  "examples": [
+    {
+      "kicker": "Key Figures",
+      "title": "Three pressures on the warehouse floor",
+      "slides": [
+        {
+          "label": "Audit",
+          "value": "5 of 9",
+          "title": "Sites flagged in a surprise audit",
+          "body": "Licences and safety records are held by hand, so gaps appear only when somebody looks."
+        },
+        {
+          "label": "Turnover",
+          "value": "38%",
+          "title": "Annual warehouse turnover",
+          "body": "About 380 people a year join, are enrolled by hand and need to be ready for the floor."
+        },
+        {
+          "label": "Robotics",
+          "value": "400",
+          "title": "Roles change over 18 months",
+          "body": "Robotic picking arrives at three sites, and no pathway yet prepares people for it."
+        }
+      ],
+      "note": "The audit figure is a simulated result."
+    }
+  ]
+}

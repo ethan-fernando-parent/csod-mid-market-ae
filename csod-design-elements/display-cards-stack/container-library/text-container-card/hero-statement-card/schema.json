@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hero-statement-card/schema.json",
+  "title": "Hero statement card",
+  "description": "Opens a proposal or chapter with its subject in large type, a short description directly under it, and two to four figures that size it.",
+  "use_when": "Opening a document or section with one subject, a short description and 2-4 figures that size it.",
+  "avoid_when": "The section needs an argument or comparison, or no sizing figures exist.",
+  "data_constraints": [
+    "One subject, such as a customer or a site, in up to 48 characters.",
+    "A description of 1 to 2 sentences.",
+    "2 to 4 figures, each with a short label.",
+    "Name the source of every figure elsewhere in the section."
+  ],
+  "required_fields": [
+    "title",
+    "body",
+    "stats[{value, label}]"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "body",
+    "stats"
+  ],
+  "properties": {
+    "kicker": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 28,
+      "description": "Small label above the title, such as the chapter or topic. Every word is shown with a capital first letter."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 48,
+      "description": "The subject, such as the customer's name."
+    },
+    "body": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "description": "Who or what the subject is, in 1 to 2 sentences."
+    },
+    "stats": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "value",
+          "label"
+        ],
+        "properties": {
+          "value": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10,
+            "description": "The figure with its unit, such as 1,300 or 38%."
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "description": "What the figure counts."
+          }
+        }
+      },
+      "description": "The figures, most important first."
+    }
+  },
+  "examples": [
+    {
+      "kicker": "Current State",
+      "title": "Bramble Australia",
+      "body": "A growth-driven, family-owned logistics business operating across Victoria and South-East Queensland, evaluating a unified platform to govern safety and training compliance.",
+      "stats": [
+        {
+          "value": "1,300",
+          "label": "FTE"
+        },
+        {
+          "value": "9",
+          "label": "Sites (VIC & SEQ)"
+        },
+        {
+          "value": "3",
+          "label": "Acquisitions"
+        }
+      ]
+    }
+  ]
+}

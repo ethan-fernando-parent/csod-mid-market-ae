@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "accordion-card/schema.json",
+  "title": "Accordion card",
+  "description": "Holds several findings as rows that open one at a time, each with the finding on the left and its impact on the right. The card keeps its height whichever row is open.",
+  "use_when": "Holding 3-8 headed passages where readers need only some of the detail at a time.",
+  "avoid_when": "Everything must be visible at once, printed, or compared across items.",
+  "data_constraints": [
+    "3 to 8 items, each with a different title.",
+    "Every body is 1 to 2 sentences.",
+    "Give a tag to every item or to none, and the same for impact.",
+    "The first item is open when the card loads."
+  ],
+  "required_fields": [
+    "title",
+    "items[{title, body}]"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "items"
+  ],
+  "properties": {
+    "kicker": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 28,
+      "description": "Small label above the title, such as the chapter or topic. Every word is shown with a capital first letter."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "description": "Card title. Problem Identification, Operational Reality, Execution Steps and Four Operational Breakdowns are always shown with capitals; write any other title in sentence case."
+    },
+    "items": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "body"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "description": "The finding, shown on the row."
+          },
+          "tag": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 28,
+            "description": "Short label on the right of the row."
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 170,
+            "description": "The detail, in 1 to 2 sentences."
+          },
+          "impact": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 140,
+            "description": "What the finding leads to, shown beside the detail."
+          }
+        }
+      },
+      "description": "The items, most important first."
+    }
+  },
+  "examples": [
+    {
+      "kicker": "Diagnosis",
+      "title": "Four Operational Breakdowns",
+      "items": [
+        {
+          "title": "Static tracking against live audits",
+          "tag": "Contract exposure",
+          "body": "Spreadsheets and the free LMS record one-off completions, not which licences are current or expiring.",
+          "impact": "Any gap found on an unannounced visit puts the largest retail contract at risk."
+        },
+        {
+          "title": "Manual enrolment across three entities",
+          "tag": "Operational friction",
+          "body": "Each business runs its own role definitions, so moving staff between sites needs manual checks.",
+          "impact": "Rostering, peak cover and transfers slow down."
+        },
+        {
+          "title": "Missing reskilling pathways",
+          "tag": "400-role bottleneck",
+          "body": "No pathway exists to move 400 workers into robotic picking over 18 months.",
+          "impact": "The automation return relies on operators who are not yet prepared for it."
+        },
+        {
+          "title": "High-touch admin at 38% turnover",
+          "tag": "Capacity ceiling",
+          "body": "About 380 new hires a year are keyed in by hand by a two-person team.",
+          "impact": "Little time is left for compliance, retention or planning."
+        }
+      ]
+    }
+  ]
+}

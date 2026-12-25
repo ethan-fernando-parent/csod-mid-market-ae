@@ -1,0 +1,202 @@
+{
+  "description": "Text container cards. Compare the message with use_when and avoid_when, check data_constraints, then fill the fields in the chosen card's schema.",
+  "cards": [
+    {
+      "name": "accordion-card",
+      "title": "Accordion card",
+      "description": "Holds several findings as rows that open one at a time, each with the finding on the left and its impact on the right. The card keeps its height whichever row is open.",
+      "use_when": "Holding 3-8 headed passages where readers need only some of the detail at a time.",
+      "avoid_when": "Everything must be visible at once, printed, or compared across items.",
+      "data_constraints": [
+        "3 to 8 items, each with a different title.",
+        "Every body is 1 to 2 sentences.",
+        "Give a tag to every item or to none, and the same for impact.",
+        "The first item is open when the card loads."
+      ],
+      "required_fields": [
+        "title",
+        "items[{title, body}]"
+      ],
+      "schema": "accordion-card/schema.json",
+      "script": "accordion-card/accordion-card.js",
+      "preview": "accordion-card/index.html"
+    },
+    {
+      "name": "answer-finder-card",
+      "title": "Answer finder card",
+      "description": "Lists questions or requirements beside their answers, with a search field that filters the rows as the reader types. The card keeps its height while the list is filtered.",
+      "use_when": "Letting readers search a list of 5 or more question-and-answer or requirement-and-response pairs.",
+      "avoid_when": "The list is short enough to read in full.",
+      "data_constraints": [
+        "5 to 20 pairs, each with one question and one answer.",
+        "Every q is different.",
+        "Keep each q to one line and each answer to one sentence, so the rows stay even."
+      ],
+      "required_fields": [
+        "title",
+        "items[{q, a}]"
+      ],
+      "schema": "answer-finder-card/schema.json",
+      "script": "answer-finder-card/answer-finder-card.js",
+      "preview": "answer-finder-card/index.html"
+    },
+    {
+      "name": "callout-card",
+      "title": "Callout card",
+      "description": "Gives one conclusion the whole card in large type, with a small label above and its source below. Suits the single sentence a reader should leave with.",
+      "use_when": "Giving one conclusion of 1-2 sentences the whole container, with at most one or two phrases emphasised.",
+      "avoid_when": "More than one message competes for attention, or the statement needs a visual to be believed.",
+      "data_constraints": [
+        "One statement of 1 to 2 sentences, up to 220 characters.",
+        "At most two phrases wrapped in **double asterisks**.",
+        "If the statement rests on a figure or a model, name it in source."
+      ],
+      "required_fields": [
+        "body"
+      ],
+      "schema": "callout-card/schema.json",
+      "script": "callout-card/callout-card.js",
+      "preview": "callout-card/index.html"
+    },
+    {
+      "name": "decision-prompt-card",
+      "title": "Decision prompt card",
+      "description": "Asks one closed question, offers two or three answers as buttons, and shows the response that belongs to the one chosen. The card keeps its height between answers.",
+      "use_when": "Asking one closed question with 2-3 possible answers, each with its own response.",
+      "avoid_when": "The question is open-ended, or the response does not depend on the answer.",
+      "data_constraints": [
+        "2 or 3 choices, each with a different label.",
+        "Every choice has its own response title and body.",
+        "Responses of similar length keep the card balanced.",
+        "The first choice is selected when the card opens."
+      ],
+      "required_fields": [
+        "title",
+        "choices[{label, title, body}]"
+      ],
+      "schema": "decision-prompt-card/schema.json",
+      "script": "decision-prompt-card/decision-prompt-card.js",
+      "preview": "decision-prompt-card/index.html"
+    },
+    {
+      "name": "hero-statement-card",
+      "title": "Hero statement card",
+      "description": "Opens a proposal or chapter with its subject in large type, a short description directly under it, and two to four figures that size it.",
+      "use_when": "Opening a document or section with one subject, a short description and 2-4 figures that size it.",
+      "avoid_when": "The section needs an argument or comparison, or no sizing figures exist.",
+      "data_constraints": [
+        "One subject, such as a customer or a site, in up to 48 characters.",
+        "A description of 1 to 2 sentences.",
+        "2 to 4 figures, each with a short label.",
+        "Name the source of every figure elsewhere in the section."
+      ],
+      "required_fields": [
+        "title",
+        "body",
+        "stats[{value, label}]"
+      ],
+      "schema": "hero-statement-card/schema.json",
+      "script": "hero-statement-card/hero-statement-card.js",
+      "preview": "hero-statement-card/index.html"
+    },
+    {
+      "name": "question-prompt-card",
+      "title": "Question prompt card",
+      "description": "Puts one open question to the reader with a single button to the next step. Suits the end of a section, where the reader's own answer decides what comes next.",
+      "use_when": "Closing a section with one open question and a single link to the next action.",
+      "avoid_when": "The answer should be captured or answered in place (use decision-prompt-card instead).",
+      "data_constraints": [
+        "Exactly one question, ending in a question mark.",
+        "One action. Its label says what opens.",
+        "href is a web address, a mailto link, a page anchor or a relative path."
+      ],
+      "required_fields": [
+        "body",
+        "action",
+        "href"
+      ],
+      "schema": "question-prompt-card/schema.json",
+      "script": "question-prompt-card/question-prompt-card.js",
+      "preview": "question-prompt-card/index.html"
+    },
+    {
+      "name": "split-thesis-card",
+      "title": "Split thesis card",
+      "description": "Sets one question beside the paragraph that answers it, under a section title, with a straight line between the two.",
+      "use_when": "Setting one question beside the short paragraph that answers it, under a section title.",
+      "avoid_when": "The argument needs more than one paragraph, or no question frames it.",
+      "data_constraints": [
+        "One question, ending in a question mark.",
+        "One paragraph of up to 280 characters that answers it.",
+        "At most three phrases wrapped in **double asterisks**."
+      ],
+      "required_fields": [
+        "title",
+        "question",
+        "body"
+      ],
+      "schema": "split-thesis-card/schema.json",
+      "script": "split-thesis-card/split-thesis-card.js",
+      "preview": "split-thesis-card/index.html"
+    },
+    {
+      "name": "tab-bar-card",
+      "title": "Tab bar card",
+      "description": "Moves through three to five short chapters in one card, each led by a figure, with a glass bar along the bottom to switch between them. The card keeps its height between chapters.",
+      "use_when": "Moving through 3-5 short chapters inside one container with a persistent bar along the bottom.",
+      "avoid_when": "Chapters are long, or readers need to see them side by side.",
+      "data_constraints": [
+        "3 to 5 slides, each with a different label.",
+        "Give a value to every slide or to none.",
+        "Every body is 1 to 2 sentences.",
+        "If a figure is simulated or modelled, say so in note."
+      ],
+      "required_fields": [
+        "title",
+        "slides[{label, title, body}]"
+      ],
+      "schema": "tab-bar-card/schema.json",
+      "script": "tab-bar-card/tab-bar-card.js",
+      "preview": "tab-bar-card/index.html"
+    },
+    {
+      "name": "tabs-card",
+      "title": "Tabs card",
+      "description": "Shows one message in a version for each reader, such as each executive, behind a row of tabs along the top. The card keeps its height between tabs.",
+      "use_when": "Showing 2-5 alternate versions of the same message, one per audience or perspective.",
+      "avoid_when": "Readers need to compare the versions side by side.",
+      "data_constraints": [
+        "2 to 5 tabs, each with a different label.",
+        "Every tab has its own title and body.",
+        "Bodies of similar length keep the card balanced.",
+        "The first tab is selected when the card opens."
+      ],
+      "required_fields": [
+        "title",
+        "tabs[{label, title, body}]"
+      ],
+      "schema": "tabs-card/schema.json",
+      "script": "tabs-card/tabs-card.js",
+      "preview": "tabs-card/index.html"
+    },
+    {
+      "name": "text-columns-card",
+      "title": "Text columns card",
+      "description": "Explains two to four related points side by side, each with a short heading, in even columns divided by straight lines.",
+      "use_when": "Presenting 2-4 parallel points of similar length and equal weight, each with a short heading.",
+      "avoid_when": "Points happen in order, differ widely in length, or number more than 4.",
+      "data_constraints": [
+        "2 to 4 columns, each with a different heading.",
+        "Every body is 1 to 2 sentences.",
+        "The longest body is at most twice the length of the shortest, so the columns stay even."
+      ],
+      "required_fields": [
+        "title",
+        "columns[{title, body}]"
+      ],
+      "schema": "text-columns-card/schema.json",
+      "script": "text-columns-card/text-columns-card.js",
+      "preview": "text-columns-card/index.html"
+    }
+  ]
+}

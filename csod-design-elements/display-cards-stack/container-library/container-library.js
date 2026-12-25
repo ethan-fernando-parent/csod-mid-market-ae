@@ -1,4 +1,4 @@
-/* container-library: the engine for the approved proposal cards in liquid glass (see stat-container-cards/ and text-container-cards/).
+/* container-library: the engine for the approved proposal cards in liquid glass (see stat-container-cards/ and text-container-card/).
    Load liquid-controls.js first: the container is its GlassCard and the sliders, switches, tabs, menus and sheets are its
    components. With design.controls set to 'flat' the controls are plain. csod.containerLooks holds whole looks: clean (the default), glass, site, dark, cornerstone.
 
@@ -87,6 +87,7 @@ function fmt(v, f) {
   return neg + n(1);
 }
 
+function count(v) { return '<span class="cl-fig" data-count>' + esc(v) + '</span>'; }
 function head(d, tag) {
   if (!d.kicker && !d.title && !d.sub) return '';
   tag = tag || 'h2';
@@ -95,7 +96,16 @@ function head(d, tag) {
 }
 /* text containers share one layout: a header, then columns, halves or rows that all sit on the same grid (see .cl-tx) */
 function halves(l, r, cls, a) { return '<div class="cl-half' + (cls ? ' ' + cls : '') + '"' + (a === false ? '' : ' data-a') + '><div>' + l + '</div><div>' + r + '</div></div>'; }
-
+function evenly(list, tag) { var n = list.length; tag = tag || 'div'; return '<' + tag + ' class="cl-even" style="--n:' + (n > 4 ? Math.ceil(n / 2) : n) + '">' + list.map(function (h) { return '<' + (tag === 'ol' ? 'li' : 'div') + ' data-a>' + h + '</' + (tag === 'ol' ? 'li' : 'div') + '>'; }).join('') + '</' + tag + '>'; }
+/* a row split by one straight line: lead on the left, detail on the right, both starting on the same line */
+function sides(l, r, a) { return '<div class="cl-side"' + (a === false ? '' : ' data-a') + '><div>' + l + '</div><div>' + r + '</div></div>'; }
+/* locked text formatting. Headers (the small label) always start each word with a capital; only the sub-headers listed here do the same */
+var SUBHEADS = ['Problem Identification', 'Operational Reality', 'Execution Steps', 'Four Operational Breakdowns'];
+function initials(v) { return String(v == null ? '' : v).replace(/(^|\s)(\S)/g, function (m, a, b) { return a + b.toUpperCase(); }); }
+function locked(d) {
+  var k = String(d.title == null ? '' : d.title).trim().toLowerCase(), f = SUBHEADS.filter(function (h) { return h.toLowerCase() === k; })[0], o = Object.assign({}, d);
+  if (d.kicker) o.kicker = initials(d.kicker); if (f) o.title = f; return o;
+}
 function kick(d) { return d.kicker ? '<p class="cl-kick" data-a>' + esc(d.kicker) + '</p>' : ''; }
 function note(d) { return d.note ? '<p class="cl-note" data-a>' + md(d.note) + '</p>' : ''; }
 function table(cols, rows, cap) {
@@ -181,12 +191,34 @@ function segBar(parts, marker, f) {
 var T = {};
 function def(name, group, label, use, data, render, wire) { T[name] = { name: name, group: group, label: label, use: use, data: data, render: render, wire: wire }; }
 
+/* ---- Text */
+def('hero-statement', 'Text', 'Hero statement', 'Open a proposal or chapter: who the customer is and the figures that size them.', {
+  kicker: 'Current State', title: 'Bramble Australia',
+  body: 'A growth-driven, family-owned logistics business operating across Victoria and South-East Queensland, evaluating a unified platform to govern safety and training compliance.',
+  stats: [{ value: '1,300', label: 'FTE' }, { value: '9', label: 'Sites (VIC & SEQ)' }, { value: '3', label: 'Acquisitions' }]
+}, function (d) {
+  return '<div class="cl-open">' + kick(d) + '<h1 class="cl-l" data-a>' + md(d.title) + '</h1>' + (d.body ? '<p class="cl-lead" data-a>' + md(d.body) + '</p>' : '') + '</div>' +
+    (arr(d.stats).length ? evenly(arr(d.stats).map(function (s) { return count(s.value) + '<p>' + esc(s.label) + '</p>'; })) : '');
+});
+
+def('split-thesis', 'Text', 'Split thesis', 'Head a chapter: the question on the left, the argument on the right, with a straight line between them.', {
+  kicker: 'Problem', title: 'Problem Identification', sub: 'What does the current infrastructure mean downstream?',
+  body: 'Bramble has scaled to **1,300 staff** through M&A, but spreadsheets and a free LMS were built for static course storage, not for governing live compliance, harmonising **three acquisitions** or reskilling **400 workers**.'
+}, function (d) { return head({ kicker: d.kicker, title: d.title }) + (d.sub ? sides('<h3 class="cl-h3">' + md(d.sub) + '</h3>', '<p>' + md(d.body) + '</p>') : '<p class="cl-lead" data-a>' + md(d.body) + '</p>'); });
+
+def('text-columns', 'Text', 'Text columns', 'Explain two to four related points in short paragraphs, side by side.', {
+  kicker: 'Current State', title: 'Operational Reality', columns: [
+    { title: 'Three acquired businesses', body: 'Each one runs its own role structures, training programs and pay frameworks.' },
+    { title: 'Nine warehouse sites', body: 'There is no single, consolidated view of employee licences and certifications.' },
+    { title: 'Floor-promoted supervisors', body: 'Leaders move up from the warehouse floor without formal leadership training.' }]
+}, function (d) { return head(d) + evenly(arr(d.columns).map(function (c) { return '<h3 class="cl-h3">' + md(c.title) + '</h3><p>' + md(c.body) + '</p>'; })); });
+
 def('callout', 'Text', 'Callout', 'Give one conclusion the whole container, such as a break-even point.', {
   kicker: 'Break-even', body: 'Retaining just **22 warehouse workers a year** covers the entire annual platform subscription, before counting robotics hiring savings or retail audit protection.', source: 'Illustrative planning model'
 }, function (d) { return '<div class="cl-open">' + kick(d) + '<p class="cl-l" data-a>' + md(d.body) + '</p></div>' + (d.source ? '<p class="cl-note" data-a>' + esc(d.source) + '</p>' : ''); });
 
 def('question-prompt', 'Text', 'Question prompt', 'Close a chapter with a discovery question and one next step.', {
-  kicker: 'Diagnostic check', body: 'Where is the sharpest operational friction today: protecting the retail audit, absorbing 38% turnover, or preparing 400 roles for robotics?', action: 'Open the ROI calculator', href: '#'
+  kicker: 'Diagnostic Check', body: 'Where is the sharpest operational friction today: protecting the retail audit, absorbing 38% turnover, or preparing 400 roles for robotics?', action: 'Open the ROI calculator', href: '#'
 }, function (d) {
   var h = /^(https?:|mailto:|#|\.{0,2}\/)/i.test(d.href || '') ? d.href : '#';
   return '<div class="cl-open">' + kick(d) + '<p class="cl-h" data-a>' + md(d.body) + '</p></div>' + (d.action ? '<a class="cl-btn" data-a href="' + esc(h) + '">' + esc(d.action) + '</a>' : '');
@@ -549,6 +581,36 @@ def('funding-bar', 'Charts', 'Funding bar', 'Show savings stacked against the co
   return '<div class="cl-headrow">' + head(d) + (d.badge ? '<span class="cl-pill" data-a>' + esc(d.badge) + '</span>' : '') + '</div>' + plot(segBar(arr(d.parts), d.marker, d.format), table(['Source', 'Value'], arr(d.parts).map(function (p) { return [p.label, fmt(p.value, d.format)]; }).concat(d.marker ? [[d.marker.label, fmt(d.marker.value, d.format)]] : []), d.title)) + note(d);
 });
 
+/* ---- Interactive */
+def('accordion', 'Interactive', 'Accordion', 'Hold several findings in one container; open one at a time.', {
+  kicker: 'Diagnosis', title: 'Four Operational Breakdowns', items: [
+    { title: 'Static tracking against live audits', tag: 'Contract exposure', body: 'Spreadsheets and the free LMS record one-off completions, not which licences are current or expiring.', impact: 'Any gap found on an unannounced visit puts the largest retail contract at risk.' },
+    { title: 'Manual enrolment across three entities', tag: 'Operational friction', body: 'Each business runs its own role definitions, so moving staff between sites needs manual checks.', impact: 'Rostering, peak cover and transfers slow down.' },
+    { title: 'Missing reskilling pathways', tag: '400-role bottleneck', body: 'No pathway exists to move 400 workers into robotic picking over 18 months.', impact: 'The automation return relies on operators who are not yet prepared for it.' },
+    { title: 'High-touch admin at 38% turnover', tag: 'Capacity ceiling', body: 'About 380 new hires a year are keyed in by hand by a two-person team.', impact: 'Little time is left for compliance, retention or planning.' }]
+}, function (d) {
+  var id = 'acc' + (++uid);
+  return head(d) + '<div class="cl-acc">' + arr(d.items).map(function (p, i) { return '<div class="it line" data-a><h3><button type="button" aria-expanded="false" aria-controls="' + id + i + '"><span class="t">' + md(p.title) + '</span>' + (p.tag ? '<span class="cl-tag">' + esc(p.tag) + '</span>' : '') + '<i aria-hidden="true"></i></button></h3><div class="bd" id="' + id + i + '"><div>' + halves('<p>' + md(p.body) + '</p>', p.impact ? '<p class="imp">' + md(p.impact) + '</p>' : '', 'fill', false) + '</div></div></div>'; }).join('') + '</div>';
+}, function (root, d, x) {
+  var acc = root.querySelector('.cl-acc'), its = $$(acc, '.it'), open = 0;
+  function draw() { its.forEach(function (it, i) { it.classList.toggle('open', i === open); it.querySelector('button').setAttribute('aria-expanded', String(i === open)); it.querySelector('.bd').inert = i !== open; }); }
+  its.forEach(function (it, i) { it.querySelector('button').addEventListener('click', function () { open = open === i ? -1 : i; draw(); }); });
+  draw();
+  reserve(x, acc, function () {
+    var f = $$(acc, '.fill'), m; f.forEach(function (h) { h.style.minHeight = ''; }); m = Math.max.apply(0, f.map(function (h) { return h.offsetHeight; }).concat(0)); f.forEach(function (h) { h.style.minHeight = m + 'px'; });
+    return its.reduce(function (a, it) { return a + it.offsetHeight - it.querySelector('.bd').offsetHeight; }, 0) + (f.length ? f[0].parentNode.scrollHeight : 0);
+  });
+});
+
+def('tabs', 'Interactive', 'Tabs', 'Show the same message for different readers, such as each executive.', {
+  kicker: 'By Role', title: 'What this means for each leader', tabs: [
+    { label: 'CEO', title: 'One gap exposes two priorities', body: 'The retailer relationship and the robotics return both depend on knowing who is trained, licensed and ready.' },
+    { label: 'CFO', title: 'Spend follows value', body: 'Phase one is compliance only, and the case is built on hard savings that pay back inside the first year on our assumptions.' },
+    { label: 'GM People & Culture', title: 'Your team runs it, not builds it', body: 'A vendor-led build, with the managed service provider handling data feeds, for a team of two supporting 1,300 staff.' },
+    { label: 'Operations Director', title: 'Crews ready before each robot arrives', body: 'Operator pathways and readiness tracked by site, ahead of each go-live.' }]
+}, function (d) { return head(d) + tabRow(arr(d.tabs).map(function (t) { return t.label; }), d.title) + pans(arr(d.tabs).map(function (t) { return sides('<h3 class="cl-h3">' + md(t.title) + '</h3>', '<p>' + md(t.body) + '</p>', false); })); },
+function (root, d, x) { deck(root, x); });
+
 /* ---- Liquid glass: one container per component from Liquid Glass for the Web */
 function mixed(V) { return V.some(function (v) { return v.chart && v.chart !== 'column'; }); }
 def('switchable-chart', 'Liquid glass', 'Switchable chart', 'Segmented control: one chart, several measures. Drag or tap to change what the columns show.', {
@@ -594,8 +656,15 @@ def('answer-finder', 'Liquid glass', 'Answer finder', 'Search field: a requireme
   reserve(x, box, function () { var h = li.map(function (l) { return l.hidden; }), m; li.forEach(function (l) { l.hidden = false; }); m = box.firstChild.offsetHeight; li.forEach(function (l, i) { l.hidden = h[i]; }); return m; });
 });
 
+def('tab-bar-deck', 'Liquid glass', 'Tab bar deck', 'Tab bar: several short chapters in one container, with the bar floating along the bottom.', {
+  kicker: 'Key Figures', title: 'Three pressures on the warehouse floor', slides: [{ label: 'Audit', value: '5 of 9', title: 'Sites flagged in a surprise audit', body: 'Licences and safety records are held by hand, so gaps appear only when somebody looks.' },
+    { label: 'Turnover', value: '38%', title: 'Annual warehouse turnover', body: 'About 380 people a year join, are enrolled by hand and need to be ready for the floor.' },
+    { label: 'Robotics', value: '400', title: 'Roles change over 18 months', body: 'Robotic picking arrives at three sites, and no pathway yet prepares people for it.' }], note: 'The audit figure is a simulated result.'
+}, function (d) { var S = arr(d.slides); return head(d) + pans(S.map(function (s) { var h = '<h3 class="cl-h3">' + md(s.title) + '</h3>', p = '<p>' + md(s.body) + '</p>'; return s.value ? sides('<p class="cl-fig">' + esc(s.value) + '</p>', h + p, false) : sides(h, p, false); })) + note(d) + '<div class="cl-dock">' + tabRow(S.map(function (s) { return s.label; }), 'Chapters') + '</div>'; },
+function (root, d, x) { deck(root, x, 'GlassNav'); });
+
 def('decision-prompt', 'Liquid glass', 'Decision prompt', 'Buttons: ask one question, let the customer answer, and respond to the answer.', {
-  kicker: 'Where to start', title: 'Which matters most this quarter?', choices: [
+  kicker: 'Where To Start', title: 'Which matters most this quarter?', choices: [
     { label: 'Protect the audit', title: 'Start with compliance', body: 'Load all 1,300 staff, then turn on 60-day expiry alerts and audit reporting.' },
     { label: 'Reduce turnover', title: 'Start with onboarding', body: 'Give every new starter one path, with first-90-day milestones their supervisor can see.' },
     { label: 'Prepare for robotics', title: 'Start with skills', body: 'Map the 400 changing roles and open operator pathways ahead of the first go-live.' }]
@@ -627,7 +696,7 @@ function inner(s) { var q = sub(s); return '<div class="cl-in" data-type="' + q.
 /* ---- catalog order. T[type].group is the segment, T[type].set the heading inside it */
 [['Charts', 'Compare', 'clustered-column-chart bar-chart column-chart lollipop-chart bullet-graph butterfly-chart slope-dumbbell-chart'], ['Charts', 'Parts of a whole', 'pie-chart donut-chart stacked-column-chart waffle-chart'],
   ['Charts', 'Change over time', 'line-chart multi-line-chart small-multiples sparklines'], ['Charts', 'Build-up and flow', 'waterfall-chart funnel-chart funding-bar sankey-chart'], ['Charts', 'Several views', 'switchable-chart text-and-chart split'],
-  ['Text', 'Written', 'callout question-prompt'], ['Text', 'Interactive', 'answer-finder decision-prompt']
+  ['Text', 'Written', 'hero-statement split-thesis text-columns callout question-prompt'], ['Text', 'Interactive', 'accordion tabs tab-bar-deck answer-finder decision-prompt']
 ].forEach(function (s) { s[2].split(' ').forEach(function (n) { var t = T[n]; delete T[n]; t.group = s[0]; t.set = s[1]; T[n] = t; }); });
 
 /* ------------------------------------------------------------------ mount */
@@ -669,7 +738,7 @@ function mountContainer(el, opts) {
   function kill() { if (x) x.off.forEach(function (f) { f(); }); glass.forEach(function (g) { g.destroy(); }); glass = []; hideTip(); cancelAnimationFrame(raf); }
   function build() {
     kill(); x = ctx();
-    node.innerHTML = '<div class="cl-in' + (t.group === 'Text' ? ' cl-tx' : '') + '" data-type="' + t.name + '">' + t.render(data) + '</div>';
+    node.innerHTML = '<div class="cl-in' + (t.group === 'Text' ? ' cl-tx' : '') + '" data-type="' + t.name + '">' + t.render(t.group === 'Text' ? locked(data) : data) + '</div>';
     $$(node, '[data-a]').forEach(function (a, i) { a.style.setProperty('--i', i); });
     $$(node, '.cl-plot').forEach(function (p) {
       var h = p.previousElementSibling, b = p.querySelector('.cl-tbtn'); if (!h) return; p.tbtn = b;

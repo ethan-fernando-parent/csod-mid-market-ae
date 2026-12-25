@@ -26,7 +26,7 @@
       "type": "string",
       "minLength": 1,
       "maxLength": 28,
-      "description": "Small label above the text, such as the chapter or topic."
+      "description": "Small label above the title, such as the chapter or topic. Every word is shown with a capital first letter."
     },
     "title": {
       "type": "string",
@@ -72,7 +72,7 @@
   },
   "examples": [
     {
-      "kicker": "Where to start",
+      "kicker": "Where To Start",
       "title": "Which matters most this quarter?",
       "choices": [
         {

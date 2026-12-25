@@ -31,7 +31,7 @@ section[hidden]{display:none}.about{max-width:1148px;box-sizing:border-box;margi
 </style>
 </head>
 <body>
-<div id="bar" role="toolbar" aria-label="Preview options"><label>Card<select id="card"><option value="all">All 4 cards</option></select></label><label>Glass<select id="look"><option value="light">Light liquid glass</option><option value="dark">Dark liquid glass</option><option value="clean">Clean white</option></select></label><label>Background<select id="bgm"><option value="csod-galaxy">csod-galaxy</option><option value="csod-logo-ninja">csod-logo-ninja</option><option value="csod-step-&amp;-repeat">csod-step-&amp;-repeat</option><option value="field">v8 logomark field</option><option value="approved-dark">Approved, deep blue</option><option value="approved-light">Approved, soft pastel</option><option value="coral">Silk, coral</option><option value="violet">Silk, violet</option><option value="mint">Silk, mint</option><option value="amber">Silk, amber</option><option value="rose">Silk, rose</option><option value="plain">Plain grey</option></select></label><label>Navigation bar<select id="nav"><option value="pill">pill-bar-ui</option><option value="rounded-rectangle">rounded-rectangle-bar-ui</option><option value="directory-tree">directory-tree-ui</option><option value="none">None</option></select></label><label>Product<select id="prod"><option value="on">csod-product-ui</option><option value="none">None</option></select></label><label>Roadmap<select id="road"><option value="pill">Pill</option><option value="rounded-rectangle">Rounded rectangle</option><option value="none">None</option></select></label><label>Use case<select id="notes"><option value="show">Shown</option><option value="hide">Hidden</option></select></label><label>Width<select id="w"><option value="0">Full</option><option value="1024">Laptop, 1024</option><option value="768">Tablet, 768</option><option value="390">Phone, 390</option></select></label><span class="sp"></span><button type="button" id="copy">Copy link</button><button type="button" id="full">Full view (H)</button></div>
+<div id="bar" role="toolbar" aria-label="Preview options"><label>Card<select id="card"><option value="all">All 10 cards</option></select></label><label>Glass<select id="look"><option value="light">Light liquid glass</option><option value="dark">Dark liquid glass</option><option value="clean">Clean white</option></select></label><label>Background<select id="bgm"><option value="csod-galaxy">csod-galaxy</option><option value="csod-logo-ninja">csod-logo-ninja</option><option value="csod-step-&amp;-repeat">csod-step-&amp;-repeat</option><option value="field">v8 logomark field</option><option value="approved-dark">Approved, deep blue</option><option value="approved-light">Approved, soft pastel</option><option value="coral">Silk, coral</option><option value="violet">Silk, violet</option><option value="mint">Silk, mint</option><option value="amber">Silk, amber</option><option value="rose">Silk, rose</option><option value="plain">Plain grey</option></select></label><label>Navigation bar<select id="nav"><option value="pill">pill-bar-ui</option><option value="rounded-rectangle">rounded-rectangle-bar-ui</option><option value="directory-tree">directory-tree-ui</option><option value="none">None</option></select></label><label>Product<select id="prod"><option value="on">csod-product-ui</option><option value="none">None</option></select></label><label>Roadmap<select id="road"><option value="pill">Pill</option><option value="rounded-rectangle">Rounded rectangle</option><option value="none">None</option></select></label><label>Use case<select id="notes"><option value="show">Shown</option><option value="hide">Hidden</option></select></label><label>Width<select id="w"><option value="0">Full</option><option value="1024">Laptop, 1024</option><option value="768">Tablet, 768</option><option value="390">Phone, 390</option></select></label><span class="sp"></span><button type="button" id="copy">Copy link</button><button type="button" id="full">Full view (H)</button></div>
 <div id="bg" aria-hidden="true"></div>
 <main id="all"></main>
 <div id="ui"></div>
@@ -44,16 +44,22 @@ section[hidden]{display:none}.about{max-width:1148px;box-sizing:border-box;margi
 <script src="schemas.js"></script>
 <script src="../stat-container-cards/stat-container-cards.js"></script>
 <script src="../stat-container-cards/card-background.js"></script>
-<script src="text-container-cards.js"></script>
+<script src="text-container-card.js"></script>
+<script src="hero-statement-card/hero-statement-card.js"></script>
+<script src="split-thesis-card/split-thesis-card.js"></script>
+<script src="text-columns-card/text-columns-card.js"></script>
 <script src="callout-card/callout-card.js"></script>
 <script src="question-prompt-card/question-prompt-card.js"></script>
-<script src="answer-finder-card/answer-finder-card.js"></script>
+<script src="accordion-card/accordion-card.js"></script>
+<script src="tabs-card/tabs-card.js"></script>
+<script src="tab-bar-card/tab-bar-card.js"></script>
 <script src="decision-prompt-card/decision-prompt-card.js"></script>
+<script src="answer-finder-card/answer-finder-card.js"></script>
 <script>
 (function () {
 var $ = function (i) { return document.getElementById(i); }, M = function (k) { return $(k === 'bg' ? 'bgm' : k); }, KEYS = 'card look bg nav prod road notes w'.split(' '), cards = {}, env = {}, SAVE = 'csod-text-cards-gallery';
 var FLAT = { 'approved-light': `linear-gradient(118deg,transparent 46%,rgb(255 255 255/.75) 46.3% 47%,transparent 47.3%),linear-gradient(118deg,transparent 63%,rgb(255 255 255/.5) 63.2% 66%,transparent 66.3%),radial-gradient(48% 62% at 8% 14%,#9cc3ff,transparent),radial-gradient(46% 60% at 94% 10%,#ffc9ad,transparent),radial-gradient(56% 62% at 84% 92%,#bdb0ff,transparent),radial-gradient(50% 56% at 12% 96%,#a5e6e3,transparent),#dfe6f5`, plain: '#e9ecf4' }, WALL = { 'approved-dark': 'indigo' }, SUIT = { 'approved-dark': 'dark', plain: 'clean' };
-var CARDS = ['callout-card', 'question-prompt-card', 'answer-finder-card', 'decision-prompt-card'];
+var CARDS = ['hero-statement-card', 'split-thesis-card', 'text-columns-card', 'callout-card', 'question-prompt-card', 'accordion-card', 'tabs-card', 'tab-bar-card', 'decision-prompt-card', 'answer-finder-card'];
 function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }
 CARDS.forEach(function (n) {
   var s = csod.textCards.schemas[n], q = el('section'), a = el('div', 'about'), dl = el('dl'), c = el('div');

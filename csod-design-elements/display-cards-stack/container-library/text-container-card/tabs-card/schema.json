@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tabs-card/schema.json",
+  "title": "Tabs card",
+  "description": "Shows one message in a version for each reader, such as each executive, behind a row of tabs along the top. The card keeps its height between tabs.",
+  "use_when": "Showing 2-5 alternate versions of the same message, one per audience or perspective.",
+  "avoid_when": "Readers need to compare the versions side by side.",
+  "data_constraints": [
+    "2 to 5 tabs, each with a different label.",
+    "Every tab has its own title and body.",
+    "Bodies of similar length keep the card balanced.",
+    "The first tab is selected when the card opens."
+  ],
+  "required_fields": [
+    "title",
+    "tabs[{label, title, body}]"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "tabs"
+  ],
+  "properties": {
+    "kicker": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 28,
+      "description": "Small label above the title, such as the chapter or topic. Every word is shown with a capital first letter."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "description": "Card title. Problem Identification, Operational Reality, Execution Steps and Four Operational Breakdowns are always shown with capitals; write any other title in sentence case."
+    },
+    "tabs": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "title",
+          "body"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 22,
+            "description": "The audience or perspective, shown on the tab."
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48,
+            "description": "The message for this reader."
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 170,
+            "description": "The detail, in 1 to 2 sentences."
+          }
+        }
+      },
+      "description": "The versions, in the order the tabs appear."
+    }
+  },
+  "examples": [
+    {
+      "kicker": "By Role",
+      "title": "What this means for each leader",
+      "tabs": [
+        {
+          "label": "CEO",
+          "title": "One gap exposes two priorities",
+          "body": "The retailer relationship and the robotics return both depend on knowing who is trained, licensed and ready."
+        },
+        {
+          "label": "CFO",
+          "title": "Spend follows value",
+          "body": "Phase one is compliance only, and the case is built on hard savings that pay back inside the first year on our assumptions."
+        },
+        {
+          "label": "GM People & Culture",
+          "title": "Your team runs it, not builds it",
+          "body": "A vendor-led build, with the managed service provider handling data feeds, for a team of two supporting 1,300 staff."
+        },
+        {
+          "label": "Operations Director",
+          "title": "Crews ready before each robot arrives",
+          "body": "Operator pathways and readiness tracked by site, ahead of each go-live."
+        }
+      ]
+    }
+  ]
+}
