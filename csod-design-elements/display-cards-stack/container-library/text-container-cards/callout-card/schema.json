@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "callout-card/schema.json",
+  "title": "Callout card",
+  "description": "Gives one conclusion the whole card in large type, with a small label above and its source below. Suits the single sentence a reader should leave with.",
+  "use_when": "Giving one conclusion of 1-2 sentences the whole container, with at most one or two phrases emphasised.",
+  "avoid_when": "More than one message competes for attention, or the statement needs a visual to be believed.",
+  "data_constraints": [
+    "One statement of 1 to 2 sentences, up to 220 characters.",
+    "At most two phrases wrapped in **double asterisks**.",
+    "If the statement rests on a figure or a model, name it in source."
+  ],
+  "required_fields": [
+    "body"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "body"
+  ],
+  "properties": {
+    "kicker": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 28,
+      "description": "Small label above the text, such as the chapter or topic."
+    },
+    "body": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 220,
+      "description": "The conclusion, in 1 to 2 sentences. Wrap the key phrase in **double asterisks**."
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 110,
+      "description": "Source or assumption, shown under the statement. Say so if the figures are illustrative."
+    }
+  },
+  "examples": [
+    {
+      "kicker": "Break-even",
+      "body": "Retaining just **22 warehouse workers a year** covers the entire annual platform subscription, before counting robotics hiring savings or retail audit protection.",
+      "source": "Illustrative planning model"
+    }
+  ]
+}

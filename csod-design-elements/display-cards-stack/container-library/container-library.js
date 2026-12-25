@@ -1,11 +1,10 @@
-/* container-library: the engine for the approved proposal cards in liquid glass (see stat-container-cards/).
+/* container-library: the engine for the approved proposal cards in liquid glass (see stat-container-cards/ and text-container-cards/).
    Load liquid-controls.js first: the container is its GlassCard and the sliders, switches, tabs, menus and sheets are its
-   components. With design.controls set to 'flat' the controls are plain. standard-container-card.js is only needed for
-   design.shell 'standard'. csod.containerLooks holds whole looks: clean (the default), glass, site, dark, cornerstone.
+   components. With design.controls set to 'flat' the controls are plain. csod.containerLooks holds whole looks: clean (the default), glass, site, dark, cornerstone.
 
-     const c = csod.mountContainer(el, { type: 'column-chart', data: {...}, design: {...}, card: {...} });
-     c.set({ data, design, card }); c.replay(); c.options(); c.destroy();
-     csod.containerDefaults({ design: {...}, card: {...} });   // shared by every container mounted afterwards
+     const c = csod.mountContainer(el, { type: 'column-chart', data: {...}, design: {...} });
+     c.set({ data, design }); c.replay(); c.options(); c.destroy();
+     csod.containerDefaults({ design: {...} });   // shared by every container mounted afterwards
      csod.containerTypes                                        // the catalog: name, group, set, when to use it, sample data
 
    data is plain JSON. Text is escaped; **double asterisks** mark emphasis. The glass never changes size while something
@@ -18,14 +17,14 @@ var uid = 0;
 
 /* ------------------------------------------------------------------ design tokens */
 var BASE = {
-  /* the container itself. 'liquid' is GlassCard from Liquid Glass for the Web; 'standard' is the approved standard-container-card */
-  shell: 'liquid', theme: 'light', shellOpacity: .62, shellBlur: 28, shellSaturate: 1.9, shellBrightness: 1.04, shellRefraction: 5, shellBevel: 1, shellRadius: 32, shellPadding: 36,
+  /* the container itself: GlassCard from Liquid Glass for the Web */
+  theme: 'light', shellOpacity: .62, shellBlur: 28, shellSaturate: 1.9, shellBrightness: 1.04, shellRefraction: 5, shellBevel: 1, shellRadius: 32, shellPadding: 36,
   shellTint: '#ffffff', shellTintOpacity: 0, shellShadow: .08, shellWidth: 1148,
   /* type */ font: 'system', kickerSize: 15, titleSize: 52, headingSize: 32, bodySize: 17, labelSize: 13, figureSize: 52,
   titleWeight: 600, figureWeight: 600, valueWeight: 600, lineHeight: 1.47, titleTracking: -.6, bodyTracking: -.25, measure: 64,
   /* layout */ align: 'left', valign: 'center', gap: 28, itemGap: 14, itemPadding: 18, splitRatio: .5,
   /* inner surface */ inner: 'hairline', innerOpacity: .5, innerTint: 0, tableRow: 13, tableButtonFill: .5, tableButtonLift: 3, tableButtonGrow: 1.07, innerRadius: 18, lineOpacity: .1, innerShadow: .06,
-  /* colour */ ink: '#1d1d1f', muted: '#3a3a3c', figureColor: '#1d1d1f', accent: '#0088ff', accentText: '#00408a', switchColor: '#34c759',
+  /* colour */ ink: '#1d1d1f', muted: '#3a3a3c', figureColor: '#1d1d1f', accent: '#0088ff', accentText: '#00408a', buttonColor: '#0071e3', switchColor: '#34c759',
   series1: '#0088ff', series2: '#e8590c', series3: '#8a5cc2', series4: '#1f9d55', series5: '#c94fa0',
   /* charts */ chartHeight: 280, barSize: 28, barRadius: 6, lineWidth: 2.5, pointSize: 10, areaOpacity: .3, gridOpacity: .1, lineSmooth: 1,
   valueLabels: true, legend: true, tableToggle: true,
@@ -41,37 +40,36 @@ var BASE = {
   /* waterfall, variance */ gainColor: '#0088ff', lossColor: '#e8590c', totalColor: '#6e6e73', bridgeOpacity: .45, flyLabel: 190,
   /* sankey */ sankeyHeight: 400, ribbonOpacity: .34, ribbonHover: .72, ribbonCurve: .5, flowNodeWidth: 16, flowNodeGap: 20, flowColor: '#6e6e73',
   /* controls */ controls: 'liquid', glassIntensity: 5, glassThickness: 1, controlOpacity: .66, controlBlur: 6, controlText: 15, controlShadow: 1, segmentHeight: 36, tabHeight: 44,
-  blockHeight: 60, sheetOpacity: .92, sheetBlur: 28, tileBlur: 6, glassQuality: 'auto', trackSize: 6, thumbSize: 24,
+  buttonVariant: 'filled', buttonSize: 'lg', blockHeight: 60, sheetOpacity: .92, sheetBlur: 28, tileBlur: 6, glassQuality: 'auto', trackSize: 6, thumbSize: 24,
   /* motion */ reveal: true, revealShift: 16, revealTime: .6, stagger: 70, countUp: true, countTime: 1.2, openTime: .45, hoverLift: 2
 };
 /* whole looks: each lists only what differs from the defaults above */
 var LOOKS = {
   site: {},
   dark: { theme: 'dark', ink: '#f5f5f7', muted: '#c7c7cc', figureColor: '#f5f5f7', accent: '#0091ff', accentText: '#6cb8ff', switchColor: '#30d158', series1: '#0091ff', series3: '#a06cd5', shellBrightness: .96, shellSaturate: 1.6, innerOpacity: .4, lineOpacity: .18, gridOpacity: .18, gainColor: '#0091ff', totalColor: '#aeaeb2', flowColor: '#aeaeb2', beforeColor: '#aeaeb2', markShine: .35, markEdge: .45, recessDepth: .4, railOpacity: .14, controlOpacity: .5, controlBlur: 8 },
-  cornerstone: { shell: 'standard', font: 'brand', titleSize: 44, headingSize: 28, bodySize: 18, labelSize: 14, figureSize: 48, titleWeight: 700, figureWeight: 700, valueWeight: 700, lineHeight: 1.5, titleTracking: 0, bodyTracking: 0, innerRadius: 16, lineOpacity: .16, innerShadow: .08,
-    ink: '#141414', muted: '#4a4643', figureColor: '#FA4616', accent: '#FA4616', accentText: '#B83200', switchColor: '#FA4616', series1: '#FA4616', series2: '#2B6CB0', series3: '#0F9D8A', series4: '#8A5CC2', series5: '#C98A00',
+  cornerstone: { font: 'brand', titleSize: 44, headingSize: 28, bodySize: 18, labelSize: 14, figureSize: 48, titleWeight: 700, figureWeight: 700, valueWeight: 700, lineHeight: 1.5, titleTracking: 0, bodyTracking: 0, innerRadius: 16, lineOpacity: .16, innerShadow: .08,
+    ink: '#141414', muted: '#4a4643', figureColor: '#FA4616', accent: '#FA4616', accentText: '#B83200', buttonColor: '#B83200', switchColor: '#FA4616', series1: '#FA4616', series2: '#2B6CB0', series3: '#0F9D8A', series4: '#8A5CC2', series5: '#C98A00',
     barSize: 24, barRadius: 4, lineWidth: 2, pointSize: 9, areaOpacity: .24, gridOpacity: .12, gainColor: '#2B6CB0', lossColor: '#FA4616', totalColor: '#6b6560', flowColor: '#6b6560', beforeColor: '#8b847e', segmentHeight: 40, tabHeight: 48, blockHeight: 64, trackSize: 8 }
 };
 var CLEAN = {
   shellOpacity: .94, shellBlur: 24, shellSaturate: 1.3, shellBrightness: 1.02, shellRefraction: 3, shellRadius: 24, shellPadding: 40, shellShadow: .05,
   font: 'inter', kickerSize: 14, titleSize: 44, headingSize: 24, bodySize: 16, labelSize: 13, figureSize: 40, figureWeight: 400, valueWeight: 500, lineHeight: 1.5, titleTracking: -.35, bodyTracking: -.1,
-  gap: 26, innerTint: .04, controlText: 14, segmentHeight: 28, tabHeight: 40, controlShadow: .4, innerRadius: 14, lineOpacity: .09, innerShadow: 0,
-  ink: '#111318', muted: '#6b7280', figureColor: '#111318', accent: '#1fa971', accentText: '#0f7a4f', switchColor: '#1fa971', series1: '#1fa971', series2: '#8b63f7', series3: '#f0485c', series4: '#e08600', series5: '#2b8fe0',
+  gap: 26, innerTint: .04, controlText: 14, segmentHeight: 28, tabHeight: 40, buttonSize: 'md', controlShadow: .4, innerRadius: 14, lineOpacity: .09, innerShadow: 0,
+  ink: '#111318', muted: '#6b7280', figureColor: '#111318', accent: '#1fa971', accentText: '#0f7a4f', buttonColor: '#0f7a4f', buttonVariant: 'glass', switchColor: '#1fa971', series1: '#1fa971', series2: '#8b63f7', series3: '#f0485c', series4: '#e08600', series5: '#2b8fe0',
   barSize: 14, barRadius: 7, barCaps: 'round', lineWidth: 2.5, pointSize: 10, areaOpacity: .16, gridOpacity: .2, gridStyle: 'dashed', legendPos: 'bottom', outlineOpacity: .18,
   markOpacity: 1, markShine: 0, markEdge: 0, markGlow: 0, sliceGap: 3, sliceLift: 5, donutThickness: 26, recessDepth: 0, recessOpacity: 0, clusterGap: 6, railOpacity: .06, pillOpacity: 1, pillTint: .1,
   nodeSize: 18, nodeRing: 3, nodeGlow: 0, stemWidth: 2, beforeColor: '#b3b8c2', waffleRadius: 6, bulletHeight: 26, rangeStrength: .16, gainColor: '#1fa971', lossColor: '#e08600', totalColor: '#9aa1ad', bridgeOpacity: .3, ribbonOpacity: .22, ribbonHover: .6, flowNodeWidth: 10, flowColor: '#9aa1ad'
 };
 (function () { var old = {}; Object.keys(CLEAN).forEach(function (k) { old[k] = BASE[k]; }); Object.keys(LOOKS).forEach(function (n) { LOOKS[n] = Object.assign({}, old, LOOKS[n]); }); Object.assign(BASE, CLEAN); })();
 LOOKS = Object.assign({ clean: {}, glass: { theme: 'dark', shellOpacity: .42, shellBlur: 18, shellSaturate: 1.4, shellBrightness: .82, shellRadius: 18, shellPadding: 32, titleWeight: 700, figureWeight: 700, valueWeight: 600,
-  ink: '#ffffff', muted: '#d3d9e6', figureColor: '#ffffff', accent: '#4f9cf5', accentText: '#a9cdff', switchColor: '#2fae66', series1: '#4f9cf5', series2: '#c88f00', series3: '#b57bf0', series4: '#2fae66', series5: '#dd5fc0', lineOpacity: .2, innerOpacity: .35, innerTint: 0, controlOpacity: .3, controlBlur: 10,
+  ink: '#ffffff', muted: '#d3d9e6', figureColor: '#ffffff', accent: '#4f9cf5', accentText: '#a9cdff', buttonColor: '#2f6fd6', switchColor: '#2fae66', series1: '#4f9cf5', series2: '#c88f00', series3: '#b57bf0', series4: '#2fae66', series5: '#dd5fc0', lineOpacity: .2, innerOpacity: .35, innerTint: 0, controlOpacity: .3, controlBlur: 10,
   gridOpacity: .2, gridStyle: 'solid', outlineOpacity: .4, sliceGap: 1.5, donutThickness: 48, areaOpacity: .3, railOpacity: .16, pillOpacity: .35, pillTint: .2, rangeStrength: .34, beforeColor: '#c3cad8', gainColor: '#2fae66', lossColor: '#c88f00', totalColor: '#aeb7c8', flowColor: '#aeb7c8', ribbonOpacity: .4, ribbonHover: .85 } }, LOOKS);
 var FONTS = { inter: "'Inter Library','Inter Variable',Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif", system: "-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,'Segoe UI','Helvetica Neue',Arial,sans-serif", brand: "'Salesforce Sans',Arial,Helvetica,sans-serif" };
-var SHELL = { minHeight: 0, padding: 40 };
-var shared = { design: {}, card: {} };
+var shared = { design: {} };
 var PX = { tableRow: 1, tableButtonLift: 1, kickerSize: 1, titleSize: 1, headingSize: 1, bodySize: 1, labelSize: 1, figureSize: 1, gap: 1, itemGap: 1, itemPadding: 1,
   innerRadius: 1, chartHeight: 1, barSize: 1, barRadius: 1, lineWidth: 1, pointSize: 1, trackSize: 1, thumbSize: 1, controlBlur: 1, controlText: 1, segmentHeight: 1, tabHeight: 1, blockHeight: 1, sheetBlur: 1, tileBlur: 1, revealShift: 1, hoverLift: 1, titleTracking: 1, bodyTracking: 1, shellBlur: 1, shellRadius: 1, shellPadding: 1, shellWidth: 1, sliceGap: 1, sliceLift: 1, donutThickness: 1, clusterGap: 1, stackGap: 1, pillRadius: 1, nodeSize: 1, stemWidth: 1, waffleSize: 1, waffleGap: 1, waffleRadius: 1, bulletHeight: 1, targetWidth: 1, sparkWidth: 1, sparkHeight: 1, multipleHeight: 1, flyLabel: 1, sankeyHeight: 1, nodeRing: 1 };
 var UNIT = { measure: 'ch', revealTime: 's', openTime: 's', stagger: 'ms' };
-var ATTR = { barCaps: 1, gridStyle: 1, legendPos: 1, shell: 1, theme: 1, font: 1, controls: 1, align: 1, valign: 1, inner: 1, valueLabels: 1, legend: 1, tableToggle: 1, reveal: 1 };
+var ATTR = { barCaps: 1, gridStyle: 1, legendPos: 1, theme: 1, font: 1, controls: 1, align: 1, valign: 1, inner: 1, valueLabels: 1, legend: 1, tableToggle: 1, reveal: 1 };
 
 /* ------------------------------------------------------------------ helpers */
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -95,6 +93,10 @@ function head(d, tag) {
   return '<header class="cl-head" data-a>' + (d.kicker ? '<p class="cl-kick">' + esc(d.kicker) + '</p>' : '') +
     (d.title ? '<' + tag + ' class="cl-h">' + md(d.title) + '</' + tag + '>' : '') + (d.sub ? '<p class="cl-sub">' + md(d.sub) + '</p>' : '') + '</header>';
 }
+/* text containers share one layout: a header, then columns, halves or rows that all sit on the same grid (see .cl-tx) */
+function halves(l, r, cls, a) { return '<div class="cl-half' + (cls ? ' ' + cls : '') + '"' + (a === false ? '' : ' data-a') + '><div>' + l + '</div><div>' + r + '</div></div>'; }
+
+function kick(d) { return d.kicker ? '<p class="cl-kick" data-a>' + esc(d.kicker) + '</p>' : ''; }
 function note(d) { return d.note ? '<p class="cl-note" data-a>' + md(d.note) + '</p>' : ''; }
 function table(cols, rows, cap) {
   return '<table class="cl-table"><caption class="cl-sr">' + esc(cap || 'Data') + '</caption><thead><tr>' + cols.map(function (c) { return '<th scope="col">' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
@@ -116,7 +118,11 @@ function ticks(max) { var m = max / Math.pow(10, Math.floor(Math.log10(max))), n
 /* small arithmetic parser for the calculator: numbers, input names, + - * / and brackets. No eval. */
 
 /* hold a node at the tallest height any of its states needs */
-
+function reserve(x, node, measure) {
+  var last = 0;
+  function go() { var w = node.clientWidth; if (!w || w === last) return; last = w; node.style.minHeight = ''; node.style.minHeight = Math.ceil(measure()) + 'px'; }
+  x.watch(node, go); x.redraw.push(function () { last = 0; go(); });
+}
 function select(list, i, attr) { list.forEach(function (b, j) { b.setAttribute(attr, String(i === j)); if (attr === 'aria-selected') b.tabIndex = i === j ? 0 : -1; }); }
 function panels(list, i) { list.forEach(function (p, j) { p.classList.toggle('on', i === j); p.inert = i !== j; }); }
 function arrows(list, pick) {
@@ -153,6 +159,7 @@ function segs(x, flat, labels, i, pick, name) {
   return { set: function (n) { g.set(nav ? { activeIndex: n } : { value: n }); } };
 }
 
+function btnLook(D) { return { variant: D.buttonVariant, size: D.buttonSize, thickness: D.glassThickness, tint: /^(filled|tinted)/.test(D.buttonVariant) ? 'var(--cl-buttonColor)' : undefined }; }
 /* tabs of any kind driving a stack of panels */
 function deck(root, x, name, then) {
   var flat = root.querySelector('.cl-tabs'), b = $$(flat, '[role=tab]'), p = $$(root, '.cl-pan'), g;
@@ -173,6 +180,20 @@ function segBar(parts, marker, f) {
 /* ------------------------------------------------------------------ the catalog */
 var T = {};
 function def(name, group, label, use, data, render, wire) { T[name] = { name: name, group: group, label: label, use: use, data: data, render: render, wire: wire }; }
+
+def('callout', 'Text', 'Callout', 'Give one conclusion the whole container, such as a break-even point.', {
+  kicker: 'Break-even', body: 'Retaining just **22 warehouse workers a year** covers the entire annual platform subscription, before counting robotics hiring savings or retail audit protection.', source: 'Illustrative planning model'
+}, function (d) { return '<div class="cl-open">' + kick(d) + '<p class="cl-l" data-a>' + md(d.body) + '</p></div>' + (d.source ? '<p class="cl-note" data-a>' + esc(d.source) + '</p>' : ''); });
+
+def('question-prompt', 'Text', 'Question prompt', 'Close a chapter with a discovery question and one next step.', {
+  kicker: 'Diagnostic check', body: 'Where is the sharpest operational friction today: protecting the retail audit, absorbing 38% turnover, or preparing 400 roles for robotics?', action: 'Open the ROI calculator', href: '#'
+}, function (d) {
+  var h = /^(https?:|mailto:|#|\.{0,2}\/)/i.test(d.href || '') ? d.href : '#';
+  return '<div class="cl-open">' + kick(d) + '<p class="cl-h" data-a>' + md(d.body) + '</p></div>' + (d.action ? '<a class="cl-btn" data-a href="' + esc(h) + '">' + esc(d.action) + '</a>' : '');
+}, function (root, d, x) {
+  var a = root.querySelector('.cl-btn'); if (!a || !liq(x)) return;
+  a.classList.add('off'); place(x, a, 'GlassButton', { href: a.getAttribute('href'), children: String(d.action) }, btnLook);
+});
 
 /* ---- Charts: shared glass marks. Every mark is a translucent body, a specular layer and a crisp edge, each on its own slider */
 function sv(i) { return 'var(--s' + (i % 5 + 1) + ')'; }
@@ -528,6 +549,7 @@ def('funding-bar', 'Charts', 'Funding bar', 'Show savings stacked against the co
   return '<div class="cl-headrow">' + head(d) + (d.badge ? '<span class="cl-pill" data-a>' + esc(d.badge) + '</span>' : '') + '</div>' + plot(segBar(arr(d.parts), d.marker, d.format), table(['Source', 'Value'], arr(d.parts).map(function (p) { return [p.label, fmt(p.value, d.format)]; }).concat(d.marker ? [[d.marker.label, fmt(d.marker.value, d.format)]] : []), d.title)) + note(d);
 });
 
+/* ---- Liquid glass: one container per component from Liquid Glass for the Web */
 function mixed(V) { return V.some(function (v) { return v.chart && v.chart !== 'column'; }); }
 def('switchable-chart', 'Liquid glass', 'Switchable chart', 'Segmented control: one chart, several measures. Drag or tap to change what the columns show.', {
   title: 'What builds up over the first year', sub: 'Cumulative by quarter', views: [
@@ -558,6 +580,34 @@ def('switchable-chart', 'Liquid glass', 'Switchable chart', 'Segmented control: 
   g = segs(x, flat, V.map(function (v) { return v.label; }), 0, pick); arrows(b, pick); pick(0);
 });
 
+def('answer-finder', 'Liquid glass', 'Answer finder', 'Search field: a requirements or question list the customer can filter as they type.', {
+  kicker: 'Requirements', title: 'Your requirements, answered', placeholder: 'Search requirements', empty: 'No requirement matches that search.', items: [
+    { q: 'Know which licences expire next', a: 'Alerts go out 60 days before each expiry, by role and site.' }, { q: 'Pass an unannounced retail audit', a: 'Evidence for every site is ready on request.' },
+    { q: 'Onboard about 380 people a year', a: 'One onboarding path assigned automatically from the HRIS.' }, { q: 'Bring three acquired businesses together', a: 'Common role definitions across all three.' }, { q: 'Prepare 400 roles for robotics', a: 'Operator pathways, with readiness tracked before each go-live.' }]
+}, function (d) {
+  return '<div class="cl-half cl-top">' + head(d) + '<input type="search" class="cl-search" data-a placeholder="' + esc(d.placeholder) + '" aria-label="' + esc(d.placeholder) + '"></div><div class="cl-find cl-stack"><ul>' + arr(d.items).map(function (p) { return '<li class="line" data-a>' + halves('<h3 class="cl-h3">' + md(p.q) + '</h3>', '<p>' + md(p.a) + '</p>', '', false) + '</li>'; }).join('') + '</ul><p class="none" role="status"></p></div>';
+}, function (root, d, x) {
+  var e = root.querySelector('.cl-search'), box = root.querySelector('.cl-find'), li = $$(box, 'li'), none = box.querySelector('.none'), g;
+  function run(q) { var w = q.toLowerCase().split(/\s+/).filter(Boolean), n = 0; li.forEach(function (l) { var t = l.textContent.toLowerCase(), ok = w.every(function (k) { return t.indexOf(k) >= 0; }); l.hidden = !ok; if (ok) n++; }); none.textContent = n ? '' : d.empty; }
+  e.addEventListener('input', function () { run(e.value); });
+  if (liq(x)) { e.classList.add('off'); g = place(x, e, 'GlassInput', { type: 'search', icon: '', placeholder: String(d.placeholder), 'aria-label': String(d.placeholder), value: '', tint: 'var(--cl-accent)', onChange: function (v) { v = v.target.value; g.set({ value: v }); run(v); } }); }
+  reserve(x, box, function () { var h = li.map(function (l) { return l.hidden; }), m; li.forEach(function (l) { l.hidden = false; }); m = box.firstChild.offsetHeight; li.forEach(function (l, i) { l.hidden = h[i]; }); return m; });
+});
+
+def('decision-prompt', 'Liquid glass', 'Decision prompt', 'Buttons: ask one question, let the customer answer, and respond to the answer.', {
+  kicker: 'Where to start', title: 'Which matters most this quarter?', choices: [
+    { label: 'Protect the audit', title: 'Start with compliance', body: 'Load all 1,300 staff, then turn on 60-day expiry alerts and audit reporting.' },
+    { label: 'Reduce turnover', title: 'Start with onboarding', body: 'Give every new starter one path, with first-90-day milestones their supervisor can see.' },
+    { label: 'Prepare for robotics', title: 'Start with skills', body: 'Map the 400 changing roles and open operator pathways ahead of the first go-live.' }]
+}, function (d) { return head(d) + '<div class="cl-choose" role="group" aria-label="' + esc(d.title) + '" data-a>' + arr(d.choices).map(function (c) { return '<button type="button" class="cl-btn">' + esc(c.label) + '</button>'; }).join('') + '</div>' + pans(arr(d.choices).map(function (c) { return halves('<h3 class="cl-h">' + md(c.title) + '</h3>', '<p>' + md(c.body) + '</p>', '', false); })); },
+function (root, d, x) {
+  var b = $$(root, '.cl-choose>.cl-btn'), p = $$(root, '.cl-pan'), at = 0, L = liq(x), g = [];
+  function look(i) { return function (D) { var on = i === at; return { variant: on ? 'filled' : 'glass', tint: on ? 'var(--cl-buttonColor)' : undefined, 'aria-pressed': on, size: D.buttonSize, thickness: D.glassThickness }; }; }
+  function pick(i) { at = i; panels(p, i); b.forEach(function (e, j) { e.setAttribute('aria-pressed', String(i === j)); if (g[j]) g[j].set(look(j)(x.design())); }); }
+  b.forEach(function (e, i) { e.addEventListener('click', function () { pick(i); }); if (L) { e.classList.add('off'); g[i] = place(x, e, 'GlassButton', { children: e.textContent, onClick: function () { pick(i); } }, look(i)); } });
+  pick(0);
+});
+
 /* ---- Combined: any two containers side by side in one shell */
 def('split', 'Combined', 'Split', 'Put any two containers side by side in one shell: text with a chart, a chart with a calculator.', {
   left: { type: 'text', data: { kicker: 'Return', statement: 'Savings cover the cost **3.5 times over**.', source: 'Illustrative planning model' } }, right: { type: 'line-chart' }
@@ -576,16 +626,17 @@ function inner(s) { var q = sub(s); return '<div class="cl-in" data-type="' + q.
 
 /* ---- catalog order. T[type].group is the segment, T[type].set the heading inside it */
 [['Charts', 'Compare', 'clustered-column-chart bar-chart column-chart lollipop-chart bullet-graph butterfly-chart slope-dumbbell-chart'], ['Charts', 'Parts of a whole', 'pie-chart donut-chart stacked-column-chart waffle-chart'],
-  ['Charts', 'Change over time', 'line-chart multi-line-chart small-multiples sparklines'], ['Charts', 'Build-up and flow', 'waterfall-chart funnel-chart funding-bar sankey-chart'], ['Charts', 'Several views', 'switchable-chart text-and-chart split']
+  ['Charts', 'Change over time', 'line-chart multi-line-chart small-multiples sparklines'], ['Charts', 'Build-up and flow', 'waterfall-chart funnel-chart funding-bar sankey-chart'], ['Charts', 'Several views', 'switchable-chart text-and-chart split'],
+  ['Text', 'Written', 'callout question-prompt'], ['Text', 'Interactive', 'answer-finder decision-prompt']
 ].forEach(function (s) { s[2].split(' ').forEach(function (n) { var t = T[n]; delete T[n]; t.group = s[0]; t.set = s[1]; T[n] = t; }); });
 
 /* ------------------------------------------------------------------ mount */
-/* GlassCard as the container, with the same small API as mountDyCard */
+/* GlassCard as the container */
 function glassShell(el, D) {
   var own = el.innerHTML, box = document.createElement('div'), slot = document.createElement('div'), g = null;
   box.className = 'cl-shell'; slot.className = 'dy-slot'; box.appendChild(slot); el.replaceChildren(box); el.classList.add('cl-host');
   function look(d) {
-    D = d; for (var k in d) if (/^shell/.test(k) && k !== 'shell') el.style.setProperty('--cl-' + k, d[k] + (PX[k] ? 'px' : ''));
+    D = d; for (var k in d) if (/^shell/.test(k)) el.style.setProperty('--cl-' + k, d[k] + (PX[k] ? 'px' : ''));
     var o = { intensity: d.shellRefraction, thickness: d.shellBevel };
     if (C.liquidGlass) { if (g) g.set(o); else g = C.liquidGlass.attach(box, o); }
     box.dataset.theme = d.theme;
@@ -602,13 +653,7 @@ function mountContainer(el, opts) {
   var node = document.createElement('div'); node.className = 'cl';
   var tipEl = document.createElement('div'); tipEl.className = 'cl-tip'; tipEl.setAttribute('role', 'status');
   var x = null, played = false, io = null, raf = 0, settle = 0, glass = [];
-  /* the shell hugs its content and keeps text clear of the lit rim; every other value is the approved standard-container-card spec */
-  var cardOpts = Object.assign({}, opts.card), card = shell();
-  function shell() {
-    if (D.shell !== 'standard') return glassShell(el, D);
-    if (!C.mountDyCard) throw new Error("csod.mountContainer: shell 'standard' needs standard-container-card.js");
-    return C.mountDyCard(el, Object.assign({}, SHELL, shared.card, cardOpts));
-  }
+  var card = glassShell(el, D);
 
   function ctx() {
     var ros = [];
@@ -624,7 +669,7 @@ function mountContainer(el, opts) {
   function kill() { if (x) x.off.forEach(function (f) { f(); }); glass.forEach(function (g) { g.destroy(); }); glass = []; hideTip(); cancelAnimationFrame(raf); }
   function build() {
     kill(); x = ctx();
-    node.innerHTML = '<div class="cl-in" data-type="' + t.name + '">' + t.render(data) + '</div>';
+    node.innerHTML = '<div class="cl-in' + (t.group === 'Text' ? ' cl-tx' : '') + '" data-type="' + t.name + '">' + t.render(data) + '</div>';
     $$(node, '[data-a]').forEach(function (a, i) { a.style.setProperty('--i', i); });
     $$(node, '.cl-plot').forEach(function (p) {
       var h = p.previousElementSibling, b = p.querySelector('.cl-tbtn'); if (!h) return; p.tbtn = b;
@@ -692,13 +737,11 @@ function mountContainer(el, opts) {
     options: function () { return { type: t.name, data: data, design: Object.assign({}, D), card: card.options() }; },
     set: function (n) {
       n = n || {};
-      var was = D.controls, shellWas = D.shell;
+      var was = D.controls;
       if (n.design) Object.assign(own, n.design);
-      if (n.card) { Object.assign(cardOpts, n.card); card.set(n.card); }
       if (n.data) data = Object.assign({}, data, n.data);
       D = Object.assign({}, BASE, shared.design, own);
       var again = n.data || D.controls !== was;
-      if (D.shell !== shellWas) { card.destroy(); card = shell(); card.setContent(node); }
       if (again) build();
       vars();
       if (again && played) node.classList.add('play');
@@ -711,5 +754,5 @@ function mountContainer(el, opts) {
 C.mountContainer = mountContainer;
 C.containerTypes = T;
 C.containerLooks = LOOKS;
-C.containerDefaults = function (n) { if (n) { Object.assign(shared.design, n.design); Object.assign(shared.card, n.card); } return { design: Object.assign({}, BASE, shared.design), card: Object.assign(C.mountDyCard ? C.mountDyCard.defaults() : {}, SHELL, shared.card) }; };
+C.containerDefaults = function (n) { if (n) Object.assign(shared.design, n.design); return { design: Object.assign({}, BASE, shared.design) }; };
 })();

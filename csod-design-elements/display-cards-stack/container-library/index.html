@@ -13,7 +13,6 @@
 <link rel="stylesheet" href="../../dynamic-ui-displays/navigation-bar-ui/navigation-bar-ui.css">
 <link rel="stylesheet" href="../../dynamic-ui-displays/navigation-bar-ui/csod-product-ui/csod-product-ui.css">
 <link rel="stylesheet" href="../../dynamic-ui-displays/navigation-bar-ui/csod-roadmap-ui/csod-roadmap.css">
-<link rel="stylesheet" href="../../display-cards-stack/standard-container-card/standard-container-card.css">
 <link rel="stylesheet" href="liquid-controls.css">
 <link rel="stylesheet" href="container-library.css">
 <style>
@@ -107,7 +106,6 @@ details.g>div{padding-bottom:10px}details.g[hidden]{display:none}
   <label class="pick">Navigation bar<select id="o-nav"><option value="none">None</option><option value="pill">pill-bar-ui</option><option value="rounded-rectangle">rounded-rectangle-bar-ui</option><option value="directory-tree">directory-tree-ui</option></select></label>
   <label class="pick">Product<select id="o-prod"><option value="none">None</option><option value="on">csod-product-ui</option></select></label>
   <label class="pick">Roadmap<select id="o-road"><option value="none">None</option><option value="pill">Pill</option><option value="rounded-rectangle">Rounded rectangle</option></select></label>
-  <label class="pick" id="l-glass">Shell glass<select id="o-glass"><option value="">Custom</option><option value="approved">Approved shell</option><option value="reading">Reading, light tint</option><option value="panel">Panel document white</option><option value="frost">Frosted</option><option value="clear">Clear lens</option><option value="lgregular">Liquid Glass, regular</option><option value="lgclear">Liquid Glass, clear</option></select></label>
   <label class="pick">Controls<select id="o-ctl"><option value="liquid">Liquid glass</option><option value="flat">Flat</option></select></label>
   <label class="pick">Inner surface<select id="o-inner"><option value="hairline">Hairline</option><option value="open">Open</option><option value="tile">Tile</option><option value="glass">Refracting glass</option></select></label>
   <label class="pick">Width<select id="o-w"><option value="0">Full</option><option value="1024">Laptop, 1024</option><option value="768">Tablet, 768</option><option value="390">Phone, 390</option></select></label>
@@ -130,11 +128,10 @@ details.g>div{padding-bottom:10px}details.g[hidden]{display:none}
 <aside class="tune ui" aria-label="Tune">
   <header>
     <div class="seg" role="group" aria-label="Apply edits to"><button type="button" data-s="all">All containers</button><button type="button" data-s="one">Only <span id="cur"></span></button></div>
-    <div class="seg" role="group" aria-label="Panel"><button type="button" data-p="design">Design</button><button type="button" data-p="glass">Standard card</button><button type="button" data-p="content">Content</button><button type="button" data-p="code">Code</button></div>
+    <div class="seg" role="group" aria-label="Panel"><button type="button" data-p="design">Design</button><button type="button" data-p="content">Content</button><button type="button" data-p="code">Code</button></div>
     <p id="hint"></p>
   </header>
   <div class="bd" id="p-design"></div>
-  <div class="bd" id="p-glass" hidden></div>
   <div class="bd" id="p-content" hidden><p class="msg">Replace the sample text and numbers. Wrap words in **double asterisks** to emphasise them.</p><textarea id="json" spellcheck="false" aria-label="Content as JSON"></textarea><p class="msg" id="jm" role="status"></p><button type="button" class="b" id="jr">Restore sample content</button></div>
   <div class="bd" id="p-code" hidden><pre id="code"></pre></div>
   <footer><button type="button" class="b" id="reset">Reset</button><button type="button" class="b p" id="copy">Copy code</button></footer>
@@ -149,7 +146,6 @@ details.g>div{padding-bottom:10px}details.g[hidden]{display:none}
 <script src="../../dynamic-ui-displays/navigation-bar-ui/navigation-bar-ui.js"></script>
 <script src="../../dynamic-ui-displays/navigation-bar-ui/csod-product-ui/csod-product-ui.js"></script>
 <script src="../../dynamic-ui-displays/navigation-bar-ui/csod-roadmap-ui/csod-roadmap.js"></script>
-<script src="../../display-cards-stack/standard-container-card/standard-container-card.js"></script>
 <script src="liquid-controls.js"></script>
 <script src="container-library.js"></script>
 <script>
@@ -159,6 +155,7 @@ details.g>div{padding-bottom:10px}details.g[hidden]{display:none}
   var S = { shared: { design: {}, card: {} }, per: {}, picked: [], view: 'one', type: NAMES[0], scope: 'all', panel: 'design', env: { bg: 'soft', nav: 'none', prod: 'none', road: 'none', w: '0' } };
   try { var old = JSON.parse(localStorage.getItem(KEY)); if (old) { if (!T[old.type]) old.type = NAMES[0]; S = Object.assign(S, old); S.picked = S.picked.filter(function (n) { return T[n]; }); } } catch (e) {}
   if (!S.v3) { S.v3 = 1; S.type = NAMES[0]; S.view = 'group'; S.panel = 'design'; }
+  if (S.panel === 'glass') S.panel = 'design';
   /* the clean look is a new starting point: picks and content stay, earlier styling is set aside under its own key */
   if (!S.v4) { try { if (localStorage.getItem(KEY)) localStorage.setItem(KEY + '-before-clean', localStorage.getItem(KEY)); } catch (e) {} S.v4 = 1; S.shared = { design: {}, card: {} }; Object.keys(S.per).forEach(function (t) { S.per[t].design = {}; S.per[t].card = {}; }); S.env.bg = 'soft'; }
   var ONLY = /[?&]picked\b/.test(location.search); /* review page: shows the picked set, never writes to the saved state */
@@ -184,7 +181,7 @@ details.g>div{padding-bottom:10px}details.g[hidden]{display:none}
     ['Sankey', [['sankeyHeight', 'Height', 'r', 240, 720, 4], ['ribbonOpacity', 'Ribbon opacity', 'r', .05, 1, .01], ['ribbonHover', 'Followed path', 'r', .1, 1, .01], ['ribbonCurve', 'Ribbon curve', 'r', 0, 1, .01], ['flowNodeWidth', 'Block width', 'r', 4, 48, 1], ['flowNodeGap', 'Block gap', 'r', 4, 60, 1], ['flowColor', 'Later stages', 'c']], 'sankey-chart'],
     ['Chart glass', [['markOpacity', 'Glass opacity', 'r', .1, 1, .01], ['markShine', 'Specular shine', 'r', 0, 1, .01], ['markEdge', 'Edge highlight', 'r', 0, 1, .01], ['markGlow', 'Coloured shadow', 'r', 0, 1, .01], ['dimOpacity', 'Quiet on hover', 'r', 0, 1, .01]], ALLC.join(' ')],
     ['Lines', [['lineWidth', 'Line width', 'r', 1, 8, .25], ['lineSmooth', 'Smoothing', 'r', 0, 1, .01], ['areaOpacity', 'Area fill', 'r', 0, 1, .01], ['pointSize', 'Point size', 'r', 4, 20, .5]], LINES],
-    ['Container glass', [['shell', 'Container', 's', ['liquid', 'standard']], ['theme', 'Theme', 's', ['light', 'dark']], ['shellOpacity', 'Fill opacity', 'r', 0, 1, .01], ['shellBlur', 'Blur', 'r', 0, 60, .5], ['shellSaturate', 'Saturation', 'r', .5, 3, .05], ['shellBrightness', 'Brightness', 'r', .6, 1.4, .01], ['shellRefraction', 'Refraction', 'r', 1, 10, .5], ['shellBevel', 'Rim bevel', 'r', 1, 4, .1], ['shellRadius', 'Corner radius', 'r', 0, 60, 1], ['shellPadding', 'Padding', 'r', 8, 90, 1], ['shellWidth', 'Max width', 'r', 320, 1600, 4], ['shellTint', 'Tint', 'c'], ['shellTintOpacity', 'Tint strength', 'r', 0, 1, .01], ['shellShadow', 'Shadow', 'r', 0, .5, .01]]],
+    ['Container glass', [['theme', 'Theme', 's', ['light', 'dark']], ['shellOpacity', 'Fill opacity', 'r', 0, 1, .01], ['shellBlur', 'Blur', 'r', 0, 60, .5], ['shellSaturate', 'Saturation', 'r', .5, 3, .05], ['shellBrightness', 'Brightness', 'r', .6, 1.4, .01], ['shellRefraction', 'Refraction', 'r', 1, 10, .5], ['shellBevel', 'Rim bevel', 'r', 1, 4, .1], ['shellRadius', 'Corner radius', 'r', 0, 60, 1], ['shellPadding', 'Padding', 'r', 8, 90, 1], ['shellWidth', 'Max width', 'r', 320, 1600, 4], ['shellTint', 'Tint', 'c'], ['shellTintOpacity', 'Tint strength', 'r', 0, 1, .01], ['shellShadow', 'Shadow', 'r', 0, .5, .01]]],
     ['Type', [['font', 'Font', 's', ['inter', 'system', 'brand']], ['titleSize', 'Hero title', 'r', 20, 96, 1], ['headingSize', 'Heading', 'r', 16, 60, 1], ['bodySize', 'Body', 'r', 12, 28, .5], ['kickerSize', 'Kicker', 'r', 10, 24, .5], ['labelSize', 'Labels and notes', 'r', 11, 22, .5], ['figureSize', 'Figures', 'r', 20, 120, 1], ['titleWeight', 'Title weight', 's', [400, 500, 600, 700]], ['figureWeight', 'Figure weight', 's', [400, 500, 600, 700]], ['valueWeight', 'Value weight', 's', [400, 500, 600, 700]], ['titleTracking', 'Title tracking', 'r', -3, 3, .1], ['bodyTracking', 'Body tracking', 'r', -1, 1, .05], ['lineHeight', 'Line height', 'r', 1.1, 2, .01], ['measure', 'Line length (ch)', 'r', 30, 110, 1]]],
     ['Layout', [['align', 'Heading align', 's', ['left', 'center']], ['valign', 'Vertical align', 's', ['top', 'center', 'bottom']], ['gap', 'Section gap', 'r', 0, 80, 1], ['itemGap', 'Item gap', 'r', 0, 48, 1], ['itemPadding', 'Item padding', 'r', 0, 48, 1], ['splitRatio', 'Split ratio', 'r', .25, .75, .01, 'split']]],
     ['Inner surface', [['inner', 'Style', 's', ['open', 'hairline', 'tile', 'glass']], ['tileBlur', 'Glass tile blur', 'r', 0, 40, .5], ['lineOpacity', 'Line strength', 'r', 0, .6, .01], ['innerOpacity', 'Tile opacity', 'r', 0, 1, .01], ['innerTint', 'Tile tint', 'r', 0, .3, .005], ['innerRadius', 'Tile radius', 'r', 0, 45, 1], ['innerShadow', 'Tile shadow', 'r', 0, .4, .01]]],
@@ -192,19 +189,8 @@ details.g>div{padding-bottom:10px}details.g[hidden]{display:none}
     ['Chart basics', [['chartHeight', 'Height', 'r', 120, 560, 2], ['barSize', 'Bar thickness', 'r', 6, 60, 1], ['barRadius', 'Bar radius', 'r', 0, 20, 1], ['barCaps', 'Bar ends', 's', ['round', 'flat']], ['gridStyle', 'Grid lines', 's', ['dashed', 'solid']], ['gridOpacity', 'Grid strength', 'r', 0, .5, .01], ['legendPos', 'Legend place', 's', ['bottom', 'top']], ['outlineOpacity', 'Button outline', 'r', 0, 1, .01], ['valueLabels', 'Value labels', 'b'], ['legend', 'Legend', 'b'], ['tableToggle', 'Table switch', 'b'], ['tableRow', 'Table row space', 'r', 4, 28, 1], ['tableButtonFill', 'Button glass fill', 'r', 0, 1, .01], ['tableButtonLift', 'Button hover rise', 'r', 0, 10, .5], ['tableButtonGrow', 'Button hover expansion', 'r', 1, 1.25, .01]]],
     ['Liquid controls', [['controls', 'Style', 's', ['liquid', 'flat']], ['glassIntensity', 'Refraction', 'r', 1, 10, .5], ['glassThickness', 'Rim bevel', 'r', 1, 4, .1], ['controlOpacity', 'Fill opacity', 'r', 0, 1, .01], ['controlBlur', 'Blur', 'r', 0, 30, .5], ['controlText', 'Text size', 'r', 12, 22, .5], ['controlShadow', 'Shadow', 'r', 0, 2, .05], ['segmentHeight', 'Segment height', 'r', 28, 64, 1], ['tabHeight', 'Tab bar height', 'r', 36, 72, 1], ['buttonVariant', 'Button style', 's', ['filled', 'glass', 'clear', 'tinted', 'tinted-filled']], ['buttonSize', 'Button size', 's', ['sm', 'md', 'lg']], ['blockHeight', 'Block slider', 'r', 40, 120, 1], ['menuWidth', 'Menu width', 'r', 160, 420, 2], ['sheetOpacity', 'Sheet opacity', 'r', 0, 1, .01], ['sheetBlur', 'Sheet blur', 'r', 0, 60, 1], ['trackSize', 'Slider track', 'r', 2, 24, 1], ['thumbSize', 'Thumb (flat only)', 'r', 14, 44, 1], ['glassQuality', 'Quality', 's', ['auto', 'high', 'low']]]],
     ['Motion', [['reveal', 'Reveal on scroll', 'b'], ['revealShift', 'Rise distance', 'r', 0, 60, 1], ['revealTime', 'Reveal time (s)', 'r', .1, 2, .05], ['stagger', 'Stagger (ms)', 'r', 0, 300, 5], ['countUp', 'Count up figures', 'b'], ['countTime', 'Count time (s)', 'r', .2, 4, .1], ['openTime', 'Open time (s)', 'r', .1, 1.5, .05], ['hoverLift', 'Hover lift', 'r', 0, 12, .5]]]
-  ].map(function (g) { g[1] = g[1].filter(function (c) { return c[0] in DEF.design; }); return g; }).filter(function (g) { return g[1].length; }), GLASS = [
-    ['Size', [['minHeight', 'Min height', 'r', 0, 800, 2], ['maxWidth', 'Max width', 'r', 320, 1600, 10], ['padding', 'Padding', 'r', 0, 90, 1]]],
-    ['Shape', [['container', 'Component', 's', ['shape', 'block']], ['shape', 'Shape', 's', ['squircle', 'superellipse', 'rect', 'pill']], ['radius', 'Corner radius', 'r', 0, 80, 1], ['exponent', 'Exponent', 'r', 2, 12, .1]]],
-    ['Material', [['tintColor', 'Tint', 'c'], ['opacity', 'Opacity', 'r', 0, 1, .01], ['refraction', 'Refraction', 'r', -1, 2, .01], ['blur', 'Blur', 'r', 0, 24, .5], ['reflection', 'Reflection', 'r', 0, 1, .01], ['glowIntensity', 'Glow', 'r', 0, 1, .01], ['glowColor', 'Glow colour', 'c']]],
-    ['Optics', [['lightAngle', 'Light angle', 'r', -180, 180, 1], ['bevelWidth', 'Bevel (0 = auto)', 'r', 0, 160, 1], ['dispersion', 'Dispersion', 'r', 0, 1, .01], ['sheen', 'Pointer sheen', 'b'], ['renderMode', 'Render mode', 's', ['auto', 'svg', 'css']]]],
-    ['Shadow', [['shadow', 'Shadow', 'b'], ['shadowBlur', 'Blur (0 = auto)', 'r', 0, 160, 1], ['shadowY', 'Offset (0 = auto)', 'r', 0, 80, 1], ['shadowOpacity', 'Opacity (0 = auto)', 'r', 0, 1, .01], ['shadowColor', 'Colour', 'c']]],
-    ['Springs', [['stiffness', 'Stiffness', 'r', 40, 1000, 5], ['damping', 'Damping', 'r', 2, 80, .5], ['elasticity', 'Elasticity', 'r', 0, 1, .01], ['pressable', 'Press to lift', 'b']]],
-    ['Contrast (block only)', [['contrast', 'Contrast', 's', ['auto', 'light', 'dark']], ['legibility', 'Legibility', 'r', 0, 1, .01]]],
-    ['Shine', [['shineTrigger', 'Trigger', 's', ['hover', 'loop', 'both', 'off']], ['shine', 'Strength', 'r', 0, 1, .01], ['shineWidth', 'Band width', 'r', .04, .6, .01], ['shineAngle', 'Angle', 'r', -60, 60, 1], ['shineDuration', 'Sweep time (s)', 'r', .3, 4, .05], ['shineInterval', 'Loop every (s)', 'r', 1, 20, .5], ['shineColor', 'Colour', 'c']]],
-    ['Hover', [['hoverLift', 'Lift', 'r', 0, 16, .5], ['hoverScale', 'Scale', 'r', 1, 1.05, .001], ['hoverGlow', 'Glow', 'r', 0, 1, .01], ['hoverGlowColor', 'Glow colour', 'c']]],
-    ['Entrance', [['entrance', 'Rise on load', 'b'], ['rise', 'Rise distance', 'r', 0, 60, 1], ['riseTime', 'Time (s)', 'r', .1, 2, .05]]]
-  ];
-  var inputs = { design: {}, card: {} };
+  ].map(function (g) { g[1] = g[1].filter(function (c) { return c[0] in DEF.design; }); return g; }).filter(function (g) { return g[1].length; });
+  var inputs = { design: {} };
   function build(host, groups, k) {
     groups.forEach(function (g, gi) {
       var d = document.createElement('details'); d.className = 'g'; d.open = !!g[2] || /^(Container glass|Size|Shape)$/.test(g[0]); if (g[2]) d.dataset.f = g[2]; d.innerHTML = '<summary>' + g[0] + '<small></small></summary><div></div>';
@@ -223,7 +209,7 @@ details.g>div{padding-bottom:10px}details.g[hidden]{display:none}
       host.append(d);
     });
   }
-  build($('p-design'), DESIGN, 'design'); build($('p-glass'), GLASS, 'card');
+  build($('p-design'), DESIGN, 'design');
 
   /* ---- editing */
   var live = {}, q = {}, raf = 0;
@@ -240,7 +226,7 @@ details.g>div{padding-bottom:10px}details.g[hidden]{display:none}
     save();
   }
   function sync() {
-    ['design', 'card'].forEach(function (k) {
+    ['design'].forEach(function (k) {
       var e = S.scope === 'all' ? Object.assign({}, DEF[k], S.shared[k]) : eff(S.type, k), base = S.scope === 'all' ? S.shared[k] : per(S.type)[k];
       Object.keys(inputs[k]).forEach(function (x) {
         var I = inputs[k][x], v = e[x]; if (I.t === 'b') I.a.checked = !!v; else I.a.value = v;
@@ -254,23 +240,13 @@ details.g>div{padding-bottom:10px}details.g[hidden]{display:none}
     qa('[data-s]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.s === S.scope)); });
     qa('[data-p]', document.querySelector('.tune header')).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.p === S.panel)); });
     qa('[data-v]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === S.view)); });
-    ['design', 'glass', 'content', 'code'].forEach(function (p) { $('p-' + p).hidden = p !== S.panel; });
-    glassNow(); $('hint').textContent = S.panel === 'content' ? 'Editing the content of ' + T[S.type].label.toLowerCase() + '.' : S.panel === 'code' ? (S.picked.length ? 'Shared settings and your ' + S.picked.length + ' picked containers.' : 'Shared settings and the selected container. Tick containers in the catalog to export a set.') : S.panel === 'glass' && $('l-glass').hidden ? 'These only apply when Container is set to standard. For liquid glass use Design, Container glass.' : 'Orange labels are changed. Click one to undo it.';
+    ['design', 'content', 'code'].forEach(function (p) { $('p-' + p).hidden = p !== S.panel; });
+    glassNow(); $('hint').textContent = S.panel === 'content' ? 'Editing the content of ' + T[S.type].label.toLowerCase() + '.' : S.panel === 'code' ? (S.picked.length ? 'Shared settings and your ' + S.picked.length + ' picked containers.' : 'Shared settings and the selected container. Tick containers in the catalog to export a set.') : 'Orange labels are changed. Click one to undo it.';
     $('np').textContent = S.picked.length ? '(' + S.picked.length + ')' : '';
     code();
   }
 
   /* ---- glass presets, applied to the current scope */
-  var PRE = {
-    approved: { tintColor: '#ffffff', opacity: 0, refraction: .5, blur: 5, reflection: .65, glowIntensity: .5, shadowOpacity: 0 },
-    reading: { tintColor: '#ffffff', opacity: .45, refraction: .5, blur: 6, reflection: .65, glowIntensity: .3, shadowOpacity: .1 },
-    panel: { tintColor: '#ffffff', opacity: .7, refraction: .5, blur: 6, reflection: .7, glowIntensity: .15, shadowOpacity: .1 },
-    frost: { tintColor: '#ffffff', opacity: .45, refraction: .35, blur: 14, reflection: .6, glowIntensity: .15, shadowOpacity: 0 },
-    clear: { tintColor: '#ffffff', opacity: .08, refraction: 1.1, blur: .5, reflection: .8, glowIntensity: .25, shadowOpacity: 0 },
-    lgregular: { tintColor: '#ffffff', opacity: .62, refraction: 1, blur: 24, reflection: .8, glowIntensity: .2, shadowOpacity: .08 },
-    lgclear: { tintColor: '#ffffff', opacity: .23, refraction: 1, blur: 2, reflection: .8, glowIntensity: .2, shadowOpacity: .08 }
-  };
-  $('o-glass').onchange = function (e) { var p = PRE[e.target.value]; if (p) Object.keys(p).forEach(function (k) { edit('card', k, p[k]); }); };
   var LOOK = csod.containerLooks;
   function lookNow() { var z = S.scope === 'all' ? Object.assign({}, DEF.design, S.shared.design) : eff(S.type, 'design'); return Object.keys(LOOK).filter(function (n) { var l = Object.assign({}, DEF.design, LOOK[n]); return Object.keys(l).every(function (k) { return l[k] === z[k]; }); })[0] || ''; }
   $('o-look').onchange = function (e) {
@@ -282,12 +258,12 @@ details.g>div{padding-bottom:10px}details.g[hidden]{display:none}
   };
   $('o-ctl').onchange = function (e) { edit('design', 'controls', e.target.value); };
   $('o-inner').onchange = function (e) { edit('design', 'inner', e.target.value); };
-  function glassNow() { var z = S.scope === 'all' ? Object.assign({}, DEF.design, S.shared.design) : eff(S.type, 'design'); $('o-ctl').value = z.controls; $('o-look').value = lookNow(); $('l-glass').hidden = z.shell !== 'standard'; $('o-inner').value = z.inner; var e = S.scope === 'all' ? Object.assign({}, DEF.card, S.shared.card) : eff(S.type, 'card'); $('o-glass').value = Object.keys(PRE).filter(function (n) { return Object.keys(PRE[n]).every(function (k) { return PRE[n][k] === e[k]; }); })[0] || ''; }
+  function glassNow() { var z = S.scope === 'all' ? Object.assign({}, DEF.design, S.shared.design) : eff(S.type, 'design'); $('o-ctl').value = z.controls; $('o-look').value = lookNow(); $('o-inner').value = z.inner; }
 
   /* ---- code */
   function lit(v) { return JSON.stringify(v, null, 2).replace(/"([A-Za-z_]\w*)":/g, '$1:'); }
   function flat(o) { return '{ ' + Object.keys(o).map(function (k) { return k + ': ' + (typeof o[k] === 'string' ? "'" + o[k] + "'" : o[k]); }).join(', ') + ' }'; }
-  function bits(o) { return ['design', 'card'].filter(function (k) { return Object.keys(o[k]).length; }).map(function (k) { return k + ': ' + flat(o[k]); }); }
+  function bits(o) { return ['design'].filter(function (k) { return Object.keys(o[k]).length; }).map(function (k) { return k + ': ' + flat(o[k]); }); }
   function code() {
     var sh = bits(S.shared), l = S.picked.length ? S.picked : [S.type], e = S.env, s = '// container-library spec\n';
     s += sh.length ? 'csod.containerDefaults({ ' + sh.join(', ') + ' });\n\n' : '// shared settings: library defaults\n\n';
@@ -305,6 +281,10 @@ details.g>div{padding-bottom:10px}details.g[hidden]{display:none}
   var r = function (x, y, w, h, o, c) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="1.5" fill="' + (c || '#141414') + '" opacity="' + (o || .3) + '"/>'; }, O = '#FA4616', ln = function (d, w) { return '<path d="' + d + '" fill="none" stroke="#FA4616" stroke-width="' + (w || 1.6) + '"/>'; };
   var hd = r(6, 5, 18, 3, .7), B = '#2B6CB0', dot = function (x, y, q) { return '<circle cx="' + x + '" cy="' + y + '" r="' + q + '" fill="#FA4616"/>'; };
   var SK = {
+    'decision-prompt': r(6, 5, 22, 3, .7) + [6, 18, 30].map(function (x, i) { return '<rect x="' + x + '" y="12" width="10" height="6" rx="3" fill="' + (i ? '#fff' : O) + '" stroke="#FA4616"/>'; }).join('') + r(6, 23, 28, 2),
+    'answer-finder': '<rect x="6" y="4" width="34" height="7" rx="3.5" fill="#fff" stroke="#FA4616"/>' + [15, 20, 25].map(function (y) { return r(6, y, 12, 2, .6) + r(22, y, 18, 2); }).join(''),
+    'question-prompt': r(6, 12, 20, 2.4, .6) + r(6, 17, 15, 2.4, .6) + r(30, 11, 11, 9, 1, O),
+    'callout': r(6, 7, 9, 2, 1, O) + r(6, 12, 34, 4, .7) + r(6, 19, 26, 4, .7),
     'bar-chart': [[7, 24], [14, 17], [21, 9]].map(function (q) { return r(6, q[0], q[1], 4.5, 1, O) + r(34, q[0], 7, 4.5, .25); }).join(''),
     'pie-chart': '<circle cx="23" cy="16" r="11" fill="#2B6CB0"/><path d="M23 16V5a11 11 0 1 1-10.5 14.3Z" fill="#FA4616" stroke="#fff"/>', 'clustered-column-chart': [8, 21, 34].map(function (x, i) { return r(x, 17 - i * 2, 4, 10 + i * 2, 1, B) + r(x + 5, 10 - i * 2, 4, 17 + i * 2, 1, O); }).join(''),
     'multi-line-chart': ln('M6 24L16 17L27 11L40 7', 2) + '<path d="M6 27L16 24L27 17L40 14" fill="none" stroke="#2B6CB0" stroke-width="2"/><path d="M6 21L16 21L27 22L40 20" fill="none" stroke="#8A5CC2" stroke-width="2"/>', 'stacked-column-chart': [8, 18, 28, 37].map(function (x, i) { return r(x, 20 - i * 2, 5, 7 + i * 2, 1, O) + r(x, 13 - i * 3, 5, 6 + i, 1, B); }).join(''),
@@ -352,7 +332,7 @@ details.g>div{padding-bottom:10px}details.g[hidden]{display:none}
     l.forEach(function (n) {
       var s = document.createElement('section'); s.dataset.c = n; s.innerHTML = '<p class="lab"><b></b> </p><div></div>'; s.querySelector('b').textContent = T[n].label; s.firstChild.append('\u00b7 ' + T[n].use);
       s.addEventListener('pointerdown', function () { if (S.type !== n) choose(n); });
-      $('stk').append(s); live[n] = csod.mountContainer(s.lastChild, { type: n, data: per(n).data || {}, design: eff(n, 'design'), card: eff(n, 'card') });
+      $('stk').append(s); live[n] = csod.mountContainer(s.lastChild, { type: n, data: per(n).data || {}, design: eff(n, 'design') });
     });
     $('stage').scrollTop = 0; marks(); sync();
   }
@@ -399,7 +379,7 @@ details.g>div{padding-bottom:10px}details.g[hidden]{display:none}
   $('reset').onclick = function () {
     var all = S.scope === 'all'; if (!confirm(all ? 'Reset the shared design and glass settings to the library defaults?' : 'Reset the design and glass settings of ' + T[S.type].label.toLowerCase() + '?')) return;
     if (all) S.shared = { design: {}, card: {} }; else { per(S.type).design = {}; per(S.type).card = {}; }
-    Object.keys(live).forEach(function (t) { live[t].set({ design: eff(t, 'design'), card: eff(t, 'card') }); }); sync(); save();
+    Object.keys(live).forEach(function (t) { live[t].set({ design: eff(t, 'design') }); }); sync(); save();
   };
   $('copy').onclick = function () {
     code(); var t = $('code').textContent;
