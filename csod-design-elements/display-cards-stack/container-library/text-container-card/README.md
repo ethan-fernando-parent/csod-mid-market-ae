@@ -19,7 +19,7 @@
 
 ## Previews
 
-**Showing: Text cards** &nbsp;|&nbsp; [Switch to stat cards](../stat-container-cards/README.md#previews)
+**Showing: Text cards** &nbsp;|&nbsp; [Switch to stat cards](../stat-container-cards/README.md#previews) &nbsp;|&nbsp; [Switch to number cards](../number-container-card/README.md#previews)
 
 Open a card to see it with its example data, or [view all 10 live](https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/display-cards-stack/container-library/text-container-card/).
 
@@ -187,7 +187,7 @@ The engine applies these, however the text is typed:
 - `<card>/index.html`: the card on its own, with its example data.
 - `<card>/preview.webp`: the picture in this README, light glass on the approved pastel background.
 - `manifest.json`, `schemas.js`: generated from the schemas. Run `node build.mjs` after editing one.
-- `index.html`: all 10 cards on one page, each with its use case, a switch to the other set, and menus for the glass, background, navigation bar, product and roadmap.
+- `index.html`: all 10 cards on one page, each with its use case, a switch to the other sets, and menus for the glass, background, navigation bar, product and roadmap.
 
 ```html
 <link rel="stylesheet" href="container-library/liquid-controls.css">

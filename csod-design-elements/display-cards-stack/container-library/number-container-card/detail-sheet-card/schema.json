@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "detail-sheet-card/schema.json",
+  "title": "Detail sheet card",
+  "description": "Lists two to four figures, each with a short summary and a button. The button raises a sheet over the card with the step-by-step working behind that figure.",
+  "use_when": "Keeping a short summary visible while the full breakdown opens over it on request.",
+  "avoid_when": "The detail is brief enough to show inline.",
+  "data_constraints": [
+    "2 to 4 items, each with its own figure.",
+    "Each item has 2 to 5 detail steps, in the order the figure is worked out. The last step should arrive at the figure shown.",
+    "Write value exactly as it should appear, with its currency sign or unit.",
+    "The detail is hidden until someone opens it, so keep anything every reader must see in body or note."
+  ],
+  "required_fields": [
+    "title",
+    "items[{title, value, detail[]}]"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "items"
+  ],
+  "properties": {
+    "kicker": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 28,
+      "description": "Small label above the title, such as the chapter or topic. Every word is shown with a capital first letter."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "description": "Card heading."
+    },
+    "button": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24,
+      "description": "Label on every row's button. Default: See the working."
+    },
+    "items": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "description": "The figures, most important first.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "value",
+          "detail"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48,
+            "description": "What the figure counts."
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 12,
+            "description": "The figure as displayed, such as $140,000 or 28%."
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "One line of context under the item's title."
+          },
+          "detail": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 5,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 110,
+              "description": "One step. Double asterisks mark emphasis."
+            },
+            "description": "The working behind the figure, shown as numbered steps in the sheet."
+          }
+        }
+      }
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "Small line under the rows, such as a source or caveat."
+    }
+  },
+  "examples": [
+    {
+      "kicker": "Savings",
+      "title": "Where the savings come from",
+      "button": "See the working",
+      "items": [
+        {
+          "title": "Fewer leavers to replace",
+          "value": "$140,000",
+          "body": "A 10% reduction in warehouse turnover.",
+          "detail": [
+            "1,000 floor staff at **28% turnover** is 280 leavers a year",
+            "A **10% reduction** keeps 28 of them",
+            "At **$5,000** to replace each worker, that saves $140,000 a year"
+          ]
+        },
+        {
+          "title": "Fewer external robotics hires",
+          "value": "$320,000",
+          "body": "Changing roles filled from within.",
+          "detail": [
+            "**400 roles** change over 18 months",
+            "Moving **15%** from external to internal hires avoids 60 of them",
+            "At **$8,000** a hire over 18 months, that saves $320,000 a year"
+          ]
+        }
+      ],
+      "note": "Illustrative planning model."
+    }
+  ]
+}

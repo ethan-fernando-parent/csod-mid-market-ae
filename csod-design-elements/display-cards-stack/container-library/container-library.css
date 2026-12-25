@@ -237,6 +237,19 @@
 .cl-dock{display:flex;justify-content:center}
 .cl .cl-btn{color:#fff}.cl-choose{display:flex;flex-wrap:wrap;gap:12px}.cl-choose>.cl-btn{border:0}.cl .cl-choose>.cl-btn[aria-pressed=false]{background:rgb(var(--w)/.7);color:var(--cl-ink)}
 
+/* detail sheet: the breakdown rises over the card, which stays the same size */
+.cl .cl-h2{font-size:min(var(--cl-headingSize),8cqi);font-weight:var(--cl-titleWeight);line-height:1.2;letter-spacing:var(--cl-titleTracking);text-wrap:balance}
+.cl .cl-sheethost{position:absolute;width:auto;inset:calc(var(--cl-pad)*-1);border-radius:var(--cl-shell);overflow:hidden;pointer-events:none;z-index:7}.cl .cl-sheethost.open{pointer-events:auto}
+.cl .cl-sheethost .ag-sheet{width:min(680px,calc(100% - 16px));max-height:calc(100% - 24px);border-radius:calc(var(--cl-shell) - 8px);color:var(--cl-ink);line-height:var(--cl-lineHeight)}
+.cl-sheet{display:grid;gap:14px;padding:4px 8px}.cl-sheet .cl-fig{font-size:min(calc(var(--cl-figureSize)*.62),9cqi)}.cl-sheet .cl-h2{font-size:min(calc(var(--cl-headingSize)*.85),7cqi)}
+.cl-sheethost.flat>div{position:absolute;left:8px;right:8px;bottom:8px;max-height:calc(100% - 24px);overflow:auto;margin:auto;max-width:680px;padding:20px 24px;border-radius:calc(var(--cl-shell) - 8px);background:#fff;box-shadow:0 8px 28px rgba(26,32,44,.2);transform:translateY(calc(100% + 24px));visibility:hidden;transition:transform var(--cl-openTime) var(--ease),visibility 0s var(--cl-openTime)}
+.cl-sheethost.flat.open>div{transform:none;visibility:visible;transition-delay:0s}
+/* the sheet's Close matches the View table pill */
+.cl .cl-sheet>.cl-tbtn{padding:8px 18px;border-radius:99px;background:rgb(var(--w)/var(--cl-tableButtonFill));color:var(--cl-ink)!important;font-weight:500;text-decoration:none;box-shadow:0 0 0 1px rgb(17 19 24/.06),0 4px 14px rgb(17 19 24/.1);cursor:pointer;transition:transform .2s}
+.cl[data-theme=dark] .cl-sheet>.cl-tbtn{box-shadow:inset 0 0 0 1px rgb(255 255 255/.22),0 4px 14px rgb(0 0 0/.22)}
+.cl .cl-sheet>.cl-tbtn:focus-visible{outline:2px solid var(--cl-accent);outline-offset:3px}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.cl .cl-sheet>.cl-tbtn:hover{transform:translateY(calc(var(--cl-tableButtonLift)*-1)) scale(var(--cl-tableButtonGrow))}}
+
 /* tooltip */
 .cl-tip{position:fixed;z-index:9999;pointer-events:none;opacity:0;transition:opacity .15s;padding:9px 13px;border-radius:12px;background:#fff;color:#141414;box-shadow:0 8px 28px rgba(26,32,44,.2);font:13px/1.45 "Inter Library",-apple-system,Arial,sans-serif;max-width:280px}
 .cl-tip.on{opacity:1}.cl-tip em{display:block;font-style:normal;color:#4a4643}.cl-tip div{display:flex;align-items:center;gap:8px}.cl-tip i{width:12px;height:3px;border-radius:2px}.cl-tip i[style*=transparent]{display:none}.cl-tip span{color:#4a4643}
@@ -311,10 +324,15 @@
 .cl .cl-tx .cl-side>div>.cl-fig:first-child{margin-top:calc(var(--u)*-.4)}
 .cl .cl-tx .cl-lead{max-width:calc((100% - var(--gut)*2)/3*2 + var(--gut))}
 .cl .cl-tx .cl-dock .cl-liq{width:100%}.cl .cl-tx .cl-dock :is(.ag-track--tabbar,.cl-tabs){width:100%}.cl .cl-tx .cl-dock :is(.ag-track__item,.cl-tabs button){flex:1 1 0}
+/* number rows: label, figure and button on the text cards' two-column grid */
+.cl .cl-tx :is(.cl-row,.cl-sheet) .cl-fig{white-space:nowrap;font-variant-numeric:tabular-nums}
+.cl-tx .cl-lns .w{display:grid;gap:var(--u);align-content:center}.cl .cl-tx .cl-lns .w>h3{font-weight:var(--cl-titleWeight)}.cl .cl-tx .cl-lns .w>:not(h3){color:var(--cl-muted);font-weight:400}
+.cl .cl-tx .cl-row{display:grid;grid-template-columns:calc(50% - var(--gut)/2) minmax(0,1fr) auto;column-gap:0;align-items:center;font-size:var(--cl-bodySize);line-height:calc(var(--u)*3);border-radius:0}
+.cl .cl-tx .cl-lns .cl-fig{padding-left:var(--gut)}
 /* rows: the first starts straight under the header and the last ends on the card's padding, so top and bottom match */
 .cl-tx .cl-acc{gap:0}
 .cl-tx .line{padding:calc(var(--u)*2) 0;border-top:1px solid var(--line)}
-.cl-tx :is(.cl-acc,.cl-find ul)>.line:first-child{padding-top:0;border-top:0}.cl-tx .line:last-child{padding-bottom:0}
+.cl-tx :is(.cl-acc,.cl-lns,.cl-find ul)>.line:first-child{padding-top:0;border-top:0}.cl-tx .line:last-child{padding-bottom:0}
 .cl .cl-tx .cl-find li{display:block;padding:calc(var(--u)*2) 0}.cl .cl-tx .cl-find li:first-child{padding-top:0}.cl .cl-tx .cl-find li:last-child{padding-bottom:0}.cl .cl-tx .cl-find li[hidden]{display:none}
 .cl-tx .cl-half>div{position:relative}
 .cl .cl-tx .cl-acc button{padding:0;gap:var(--gut);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;position:relative}
@@ -329,6 +347,8 @@
 .cl-tx>:is(.cl-btn,.cl-GlassButton){align-self:flex-start}
 @container (max-width:680px){
   .cl .cl-tx .cl-dock .ag-track--tabbar{--ag-item-w:0px}.cl .cl-tx .cl-dock .ag-track__item{min-width:0;padding-inline:4px}
+  .cl .cl-tx .cl-row .cl-fig{--fs:min(var(--cl-figureSize),7.5cqi)}
+  .cl .cl-tx .cl-row{grid-template-columns:minmax(0,1fr) auto;gap:var(--u) calc(var(--u)*2)}.cl .cl-tx .cl-lns .w{grid-column:1/-1}.cl .cl-tx .cl-lns .cl-fig{grid-column:1;grid-row:2;padding-left:0}.cl .cl-tx .cl-row>:is(.cl-btn,.cl-liq){grid-column:2;grid-row:2}
   .cl .cl-tx .cl-side{grid-template-columns:minmax(0,1fr);align-content:start}.cl-tx .cl-side::before{display:none}.cl .cl-tx .cl-lead{max-width:none}
   .cl-tx .cl-side>div+div{border-top:1px solid var(--line);margin-top:calc(var(--u)*2);padding-top:calc(var(--u)*2)}
   .cl .cl-tx :is(.cl-half,.cl-even){grid-template-columns:minmax(0,1fr);row-gap:var(--u)}

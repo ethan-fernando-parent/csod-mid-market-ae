@@ -6,6 +6,7 @@ The approved liquid-glass containers for proposals. A container is added here on
 |---|---|---|
 | [`stat-container-cards/`](stat-container-cards/) | https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/display-cards-stack/container-library/stat-container-cards/ | 22 chart cards, each with a schema that says when to use it and what data it needs. `manifest.json` lists them all for agents |
 | [`text-container-card/`](text-container-card/) | https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/display-cards-stack/container-library/text-container-card/ | 10 written cards (hero statement, split thesis, text columns, callout, question prompt, accordion, tabs, tab bar, decision prompt, answer finder), with the same kind of schemas and `manifest.json` |
+| [`number-container-card/`](number-container-card/) | https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/display-cards-stack/container-library/number-container-card/ | 1 number card (detail sheet), with the same kind of schema and `manifest.json` |
 
 ## Preview the cards
 
@@ -93,11 +94,23 @@ Choose a set to open it. Each picture links to the live card, where the menus ch
 
 </details>
 
-**Slider preview:** https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/display-cards-stack/container-library/ (the same 32 containers, with every design value on a slider and a Copy code button)
+<details name="cards">
+<summary><b>Number cards</b> (1)</summary>
+<br>
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/display-cards-stack/container-library/number-container-card/?card=detail-sheet-card&look=light&bg=approved-light"><img src="number-container-card/detail-sheet-card/preview.webp" alt="Detail sheet card with example data"></a><br><b>Detail sheet card</b><br><a href="https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/display-cards-stack/container-library/number-container-card/?card=detail-sheet-card&look=light&bg=approved-light">Open live</a> &middot; <a href="number-container-card/detail-sheet-card/">Files</a></td>
+</tr>
+</table>
+
+</details>
+
+**Slider preview:** https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/display-cards-stack/container-library/ (the same 33 containers, with every design value on a slider and a Copy code button)
 
 Shared by every card:
 
-- `container-library.js`, `container-library.css`: draws the 32 containers
+- `container-library.js`, `container-library.css`: draws the 33 containers
 - `liquid-controls.js`, `liquid-controls.css`: the glass surface and controls, built from `backend-infa-code/src/` and `backend-infa-code/vendor/liquid-glass/` with `node build.mjs`
 - `backend-infa-code/vendor/liquid-glass/`: Liquid Glass for the Web 4.0.3 by Zaki Sheriff (MIT)
 - `backend-infa-code/vendor/inter/`: the Inter typeface (SIL Open Font License 1.1)

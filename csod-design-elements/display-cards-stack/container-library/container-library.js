@@ -1,4 +1,4 @@
-/* container-library: the engine for the approved proposal cards in liquid glass (see stat-container-cards/ and text-container-card/).
+/* container-library: the engine for the approved proposal cards in liquid glass (see stat-container-cards/, text-container-card/ and number-container-card/).
    Load liquid-controls.js first: the container is its GlassCard and the sliders, switches, tabs, menus and sheets are its
    components. With design.controls set to 'flat' the controls are plain. csod.containerLooks holds whole looks: clean (the default), glass, site, dark, cornerstone.
 
@@ -656,6 +656,33 @@ def('answer-finder', 'Liquid glass', 'Answer finder', 'Search field: a requireme
   reserve(x, box, function () { var h = li.map(function (l) { return l.hidden; }), m; li.forEach(function (l) { l.hidden = false; }); m = box.firstChild.offsetHeight; li.forEach(function (l, i) { l.hidden = h[i]; }); return m; });
 });
 
+def('detail-sheet', 'Liquid glass', 'Detail sheet', 'Sheet: keep the page to the summary and raise the full detail over it on request.', {
+  kicker: 'Savings', title: 'Where the savings come from', button: 'See the working', items: [
+    { title: 'Fewer leavers to replace', value: '$140,000', body: 'A 10% reduction in warehouse turnover.', detail: ['1,000 floor staff at **28% turnover** is 280 leavers a year', 'A **10% reduction** keeps 28 of them', 'At **$5,000** to replace each worker, that saves $140,000 a year'] },
+    { title: 'Fewer external robotics hires', value: '$320,000', body: 'Changing roles filled from within.', detail: ['**400 roles** change over 18 months', 'Moving **15%** from external to internal hires avoids 60 of them', 'At **$8,000** a hire over 18 months, that saves $320,000 a year'] }], note: 'Illustrative planning model.'
+}, function (d) {
+  return head(d) + '<div class="cl-lns">' + arr(d.items).map(function (p) { return '<div class="cl-row line" data-a><div class="w"><h3 class="cl-h3">' + md(p.title) + '</h3>' + (p.body ? '<p>' + md(p.body) + '</p>' : '') + '</div><span class="cl-fig">' + esc(p.value) + '</span><button type="button" class="cl-btn" aria-haspopup="dialog">' + esc(d.button) + '<span class="cl-sr">: ' + esc(p.title) + '</span></button></div>'; }).join('') + '</div>' + note(d) + '<div class="cl-sheethost cl-liq" data-theme="light"></div>';
+}, function (root, d, x) {
+  var P = arr(d.items), host = root.querySelector('.cl-sheethost'), body = document.createElement('div'), from = null, L = liq(x), g, btn = $$(root, '.cl-row .cl-btn');
+  function page(on) { [].forEach.call(root.querySelectorAll('.cl-in>*'), function (n) { if (n !== host) n.inert = on; }); host.classList.toggle('open', on); }
+  function close() { page(false); if (g) g.set({ open: false }); if (from) from.focus({ preventScroll: true }); from = null; }
+  function open(i, b) {
+    var p = P[i]; from = b;
+    body.innerHTML = '<div class="cl-sheet"><div class="cl-headrow"><h3 class="cl-h2">' + md(p.title) + '</h3><span class="cl-fig">' + esc(p.value) + '</span></div><ol class="cl-steps">' + arr(p.detail).map(function (t, j) { return '<li class="cl-item"><span class="cl-n">' + (j + 1) + '</span><span>' + md(t) + '</span></li>'; }).join('') + '</ol><button type="button" class="cl-tbtn">Close</button></div>';
+    body.querySelector('.cl-tbtn').addEventListener('click', close); page(true);
+    if (g) g.set({ open: true, 'aria-label': String(p.title) }); else body.querySelector('.cl-tbtn').focus({ preventScroll: true });
+  }
+  if (L) {
+    var slot = document.createElement('div'); slot.hidden = true; host.after(slot);
+    g = C.liquidGlass.mount(slot, 'GlassSheet', { open: false, container: host, content: body, onClose: close, intensity: x.design().glassIntensity }); x.off.push(g.destroy);
+    x.redraw.push(function () { g.set({ intensity: x.design().glassIntensity }); });
+  } else { host.classList.add('flat'); host.appendChild(body); host.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); }); }
+  btn.forEach(function (b, i) {
+    if (!L) { b.addEventListener('click', function () { open(i, b); }); return; }
+    b.classList.add('off'); var q = place(x, b, 'GlassButton', { children: String(d.button), 'aria-haspopup': 'dialog', 'aria-label': d.button + ': ' + P[i].title, onClick: function () { open(i, q.el.firstElementChild); } }, function (D) { return Object.assign(btnLook(D), { size: 'md', variant: D.buttonVariant === 'filled' ? 'glass' : D.buttonVariant, tint: /^tinted/.test(D.buttonVariant) ? 'var(--cl-buttonColor)' : undefined }); });
+  });
+});
+
 def('tab-bar-deck', 'Liquid glass', 'Tab bar deck', 'Tab bar: several short chapters in one container, with the bar floating along the bottom.', {
   kicker: 'Key Figures', title: 'Three pressures on the warehouse floor', slides: [{ label: 'Audit', value: '5 of 9', title: 'Sites flagged in a surprise audit', body: 'Licences and safety records are held by hand, so gaps appear only when somebody looks.' },
     { label: 'Turnover', value: '38%', title: 'Annual warehouse turnover', body: 'About 380 people a year join, are enrolled by hand and need to be ready for the floor.' },
@@ -696,7 +723,8 @@ function inner(s) { var q = sub(s); return '<div class="cl-in" data-type="' + q.
 /* ---- catalog order. T[type].group is the segment, T[type].set the heading inside it */
 [['Charts', 'Compare', 'clustered-column-chart bar-chart column-chart lollipop-chart bullet-graph butterfly-chart slope-dumbbell-chart'], ['Charts', 'Parts of a whole', 'pie-chart donut-chart stacked-column-chart waffle-chart'],
   ['Charts', 'Change over time', 'line-chart multi-line-chart small-multiples sparklines'], ['Charts', 'Build-up and flow', 'waterfall-chart funnel-chart funding-bar sankey-chart'], ['Charts', 'Several views', 'switchable-chart text-and-chart split'],
-  ['Text', 'Written', 'hero-statement split-thesis text-columns callout question-prompt'], ['Text', 'Interactive', 'accordion tabs tab-bar-deck answer-finder decision-prompt']
+  ['Text', 'Written', 'hero-statement split-thesis text-columns callout question-prompt'], ['Text', 'Interactive', 'accordion tabs tab-bar-deck answer-finder decision-prompt'],
+  ['Numbers', 'Calculators', 'detail-sheet']
 ].forEach(function (s) { s[2].split(' ').forEach(function (n) { var t = T[n]; delete T[n]; t.group = s[0]; t.set = s[1]; T[n] = t; }); });
 
 /* ------------------------------------------------------------------ mount */
@@ -714,6 +742,8 @@ function glassShell(el, D) {
   return { el: el, look: look, options: function () { return { padding: D.shellPadding, radius: D.shellRadius }; }, set: function () {}, setContent: function (n) { slot.replaceChildren(n); }, replay: function () {}, shine: function () {},
     destroy: function () { if (g) g.destroy(); el.classList.remove('cl-host'); el.removeAttribute('style'); el.innerHTML = own; } };
 }
+/* text and number containers share one layout and the locked capitals */
+function grid(t) { return t.group === 'Text' || t.group === 'Numbers'; }
 function mountContainer(el, opts) {
   if (!el) throw new Error('csod.mountContainer: no element');
     opts = opts || {};
@@ -738,7 +768,7 @@ function mountContainer(el, opts) {
   function kill() { if (x) x.off.forEach(function (f) { f(); }); glass.forEach(function (g) { g.destroy(); }); glass = []; hideTip(); cancelAnimationFrame(raf); }
   function build() {
     kill(); x = ctx();
-    node.innerHTML = '<div class="cl-in' + (t.group === 'Text' ? ' cl-tx' : '') + '" data-type="' + t.name + '">' + t.render(t.group === 'Text' ? locked(data) : data) + '</div>';
+    node.innerHTML = '<div class="cl-in' + (grid(t) ? ' cl-tx' : '') + '" data-type="' + t.name + '">' + t.render(grid(t) ? locked(data) : data) + '</div>';
     $$(node, '[data-a]').forEach(function (a, i) { a.style.setProperty('--i', i); });
     $$(node, '.cl-plot').forEach(function (p) {
       var h = p.previousElementSibling, b = p.querySelector('.cl-tbtn'); if (!h) return; p.tbtn = b;

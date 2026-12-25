@@ -29,7 +29,7 @@
 
 ## Previews
 
-**Showing: Stat cards** &nbsp;|&nbsp; [Switch to text cards](../text-container-card/README.md#previews)
+**Showing: Stat cards** &nbsp;|&nbsp; [Switch to text cards](../text-container-card/README.md#previews) &nbsp;|&nbsp; [Switch to number cards](../number-container-card/README.md#previews)
 
 Open a card to see it with its example data, or [view all 22 live](https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/display-cards-stack/container-library/stat-container-cards/).
 
@@ -344,7 +344,7 @@ The previews open on the approved background. `card-background.js` can put any e
 - `<card>/preview.webp`: the picture in this README, light glass on the approved pastel background.
 - `manifest.json`, `schemas.js`: generated from the schemas. Run `node build.mjs` after editing one.
 - `card-background.js`: the optional dynamic backgrounds.
-- `index.html`: all 22 cards on one page, each with its use case, a switch to the other set, and menus for the glass, background, navigation bar, product and roadmap.
+- `index.html`: all 22 cards on one page, each with its use case, a switch to the other sets, and menus for the glass, background, navigation bar, product and roadmap.
 
 The charts are drawn by the `container-library` folder this one sits in.
 

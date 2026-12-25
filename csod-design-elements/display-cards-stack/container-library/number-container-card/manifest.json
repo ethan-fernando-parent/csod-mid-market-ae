@@ -1,0 +1,25 @@
+{
+  "description": "Number container cards. Compare the message with use_when and avoid_when, check data_constraints, then fill the fields in the chosen card's schema.",
+  "cards": [
+    {
+      "name": "detail-sheet-card",
+      "title": "Detail sheet card",
+      "description": "Lists two to four figures, each with a short summary and a button. The button raises a sheet over the card with the step-by-step working behind that figure.",
+      "use_when": "Keeping a short summary visible while the full breakdown opens over it on request.",
+      "avoid_when": "The detail is brief enough to show inline.",
+      "data_constraints": [
+        "2 to 4 items, each with its own figure.",
+        "Each item has 2 to 5 detail steps, in the order the figure is worked out. The last step should arrive at the figure shown.",
+        "Write value exactly as it should appear, with its currency sign or unit.",
+        "The detail is hidden until someone opens it, so keep anything every reader must see in body or note."
+      ],
+      "required_fields": [
+        "title",
+        "items[{title, value, detail[]}]"
+      ],
+      "schema": "detail-sheet-card/schema.json",
+      "script": "detail-sheet-card/detail-sheet-card.js",
+      "preview": "detail-sheet-card/index.html"
+    }
+  ]
+}
