@@ -134,19 +134,8 @@ SPECS = [
      "Warm blob field with rising, swaying logomark bubbles (+ dormant cool layer)."),
     ("logo-INT/csod-parent-home/logo-preloader.css", r"^#(intro|wipe|skip)\b", None,
      "Logo preloader overlay, orange circular wipe and skip button."),
-    ("interactive-elements/interactive/segmented-control/segmented-control.css", r"^\.seg\b|^\.tab\b|^\.tab\[|^\.tab:", r"^\.tabs",
+    ("dynamic-ui-displays/liquid-glass-ui/reference/segmented-control.css", r"^\.seg\b|^\.tab\b|^\.tab\[|^\.tab:", r"^\.tabs",
      "Glass chapter switcher with a sliding, squashing thumb."),
-    ("interactive-elements/interactive/expanding-cards/expanding-cards.css",
-     r"^\.reality|^\.rc\b|^::view-transition|^\.opr\b", None,
-     "Hover-to-expand glass cards using the View Transitions API."),
-    ("interactive-elements/interactive/value-pipeline/value-pipeline.css",
-     r"^(#s2 )?\.(sl-pipe|sl-link|stg|badge|exs|bas|ba|bf|af|ar|cols|rail|fh|am2|vs)\b|^#s2 \.glass", r"^#s3|\.rz-",
-     "3-phase pipeline: 3D-tilting glass stages that expand, joined by animated flow links."),
-    ("interactive-elements/interactive/glass-toggle/glass-toggle.css", r"^\.pb-tg|^\.pb-sw|^\.rz-tg", None,
-     "Glass switch with an orange lit track (and compact .rz-tg size)."),
-    ("interactive-elements/interactive/glass-range-slider/glass-range-slider.css",
-     r"^input\[type=range\]$|^\.rs\b|^\.rr\b|^\.hb\b|^#rzSl", None,
-     "Glass range slider with gradient fill (--fill) and squash-on-drag thumb."),
 ]
 
 ICON_NAMES = ["people", "warehouse", "acquisitions"]

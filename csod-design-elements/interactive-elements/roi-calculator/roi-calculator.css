@@ -1,0 +1,27 @@
+/* roi-calculator: bold numbers, the two navigation bars and the seamless diagrams. Load after interactive-elements.css and navigation-bar-ui.css */
+.ie-roi-calculator{--ie-neg:#c2410c}.ie-roi-calculator:has(.cl[data-theme=dark]){--ie-neg:#ffb08a}
+/* numbers: bold, except the four supporting figures under the main one. Stand-out figures are coloured */
+.ie-roi-calculator .cl .cl-tx .ie-fig .cl-fig,.ie-roi-calculator .ie-range output,.ie-roi-calculator .cl-table td,.ie-roi-calculator b.num{font-weight:var(--ie-numberWeight)}
+.ie-roi-calculator .cl .cl-tx .ie-fig:not(.hero) .cl-fig{font-weight:var(--ie-supportWeight)}
+/* the table: labels in the Working column regular, values bold */
+.ie-roi-calculator .cl .cl-table tr>th:first-child{font-weight:400}
+.ie-roi-calculator .ie-range output{color:var(--cl-ink)}.ie-roi-calculator .hot .ie-range output,.ie-roi-calculator .cl .cl-tx .ie-fig.hot .cl-fig{color:var(--cl-hot)}
+.ie-roi-calculator .cl .cl-tx .ie-fig.hot.neg .cl-fig{color:var(--ie-neg)}
+.ie-roi-calculator b.num{color:var(--cl-ink)}.ie-roi-calculator .cl-table tbody tr:last-child td{color:var(--cl-hot)}.ie-roi-calculator .cl .cl-tview.neg .cl-table tbody tr:last-child td{color:var(--ie-neg)}
+/* navigation bars fill their column; the lens may glow past the edge */
+.ie-nav{min-width:0;position:relative;z-index:1}.ie-nav .nv{display:block;user-select:none;-webkit-user-select:none;font-family:inherit}
+.ie-nav .nv-content,.ie-nav .nv-list{width:100%}.ie-nav .nv-list>li{flex:1 1 0;min-width:0}.ie-nav .nv-item{width:100%;justify-content:center}
+.cl .ie-nav .nv-item{color:var(--nv-c)}
+.ie-nav[data-theme=dark] .nv-thumb{background:rgb(255 255 255/.16);box-shadow:inset 0 1px 0 rgb(255 255 255/.35),0 4px 14px rgb(0 0 0/.18)}
+.cl .cl-tx .roi-years{gap:6px}
+/* diagrams */
+.roi-chart{height:var(--cl-chartHeight);position:relative}.roi-chart svg{display:block;overflow:visible;touch-action:pan-y}
+.roi-chart .ln{fill:none;stroke-width:calc(var(--cl-lineWidth)*1.25);stroke-linejoin:round;stroke-linecap:round}.roi-chart .inv{stroke:var(--cl-totalColor);stroke-width:var(--cl-lineWidth)}
+.roi-chart .base,.roi-chart .join{stroke:var(--cl-ink);stroke-opacity:var(--cl-gridOpacity)}.roi-chart .drop{stroke:var(--cl-ink);stroke-opacity:.4;stroke-dasharray:2 4;stroke-linecap:round}
+.roi-chart .end,.roi-chart .pay,.roi-chart .xh circle{stroke:#fff;stroke-width:2}.roi-chart .pay{fill:var(--cl-ink)}.roi-chart .halo{fill:var(--s1);opacity:.2}
+.roi-chart .xh line{stroke:var(--cl-muted)}.roi-chart .xh{pointer-events:none}
+.roi-chart text{font-size:13px;fill:var(--cl-muted)}.roi-chart .v{font-size:15px;font-weight:var(--ie-numberWeight);fill:var(--cl-ink);font-variant-numeric:tabular-nums}.roi-chart .hot{fill:var(--cl-hot)}.roi-chart .neg{fill:var(--ie-neg)}
+.roi-chart .o{paint-order:stroke;stroke:rgb(var(--w)/.7);stroke-width:3px;stroke-linejoin:round}
+.roi-chart .rib2{opacity:var(--cl-ribbonOpacity)}
+@container (max-width:680px){.ie-nav .nv-list>li{flex:1 1 auto}.ie-nav .nv-item{padding-inline:4px;font-size:min(1em,4.6cqi)}}
+.cl[data-theme=dark] .roi-chart .o{stroke:none}

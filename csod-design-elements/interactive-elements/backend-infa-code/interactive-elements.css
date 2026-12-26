@@ -1,0 +1,45 @@
+/* interactive-elements: shared layouts for the elements, on the approved container-library glass and .cl-tx text grid.
+   --cl-* values come from the engine, --ie-* from interactive-elements.js. Both are design options. */
+.ie-host .cl-tx{--rule:1px solid var(--line)}
+.ie-host .cl-liq{width:auto}
+.ie-host .cl :is(.ag-track--segmented,.cl-GlassSegmented){width:100%}
+.ie-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gut);align-items:end}
+.ie-ctl{display:grid;gap:var(--u)}
+.ie-lab{color:var(--cl-muted)}
+.cl .cl-tx .ie-fig .cl-fig{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cl .cl-tx .ie-fig.hero .cl-fig{--fs:min(var(--ie-heroSize),15cqi);line-height:1.1}
+.cl .cl-tx .ie-fig.good .cl-fig{color:var(--cl-hot)}
+.cl .cl-tx .ie-fig:not(.hero) .cl-fig{--fs:min(calc(var(--cl-figureSize)*.6),7cqi);line-height:calc(var(--u)*4)}
+.ie-figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--u)*2) calc(var(--u)*4)}
+.cl .cl-tx .ie-res>div{gap:calc(var(--u)*3)}
+.cl .cl-tx .ie-res>div:last-child{gap:calc(var(--u)*1.5)}
+.ie-rule{border-top:var(--rule);padding-top:calc(var(--u)*4)}
+.cl .cl-tx .ie-sub{font-weight:var(--cl-titleWeight)}
+/* sliders */
+.ie-range{display:grid;grid-template-columns:minmax(0,1fr);gap:0}.ie-range p>span{min-width:0}.ie-range output{flex:none}.ie-range p{display:flex;justify-content:space-between;gap:calc(var(--u)*2)}
+.ie-range output,.ie-val{font-weight:var(--cl-titleWeight);color:var(--cl-accentText);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ie-host .cl .ie-range .cl-liq{width:100%}
+.cl .cl-tx .ie-set{row-gap:0}.cl .cl-tx .ie-set>div{gap:var(--ie-rowGap)}
+.ie-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px calc(var(--u)*2);align-items:center}
+.ie-line .w{display:grid}.ie-line .w span{color:var(--cl-muted)}
+.ie-dotk{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:10px;background:var(--c)}
+/* month chart */
+.ie-chart{height:calc(var(--ie-chartHeight)*1px);position:relative}.ie-chart .halo{paint-order:stroke;stroke:rgb(var(--w)/.8);stroke-width:4px;stroke-linejoin:round}
+.cl .ie-chart .reft{font-size:13px}.cl .ie-chart .reft.ink{fill:var(--cl-ink)}
+.ie-host .cl-tview{max-height:none}
+.ie-chart.drag{cursor:ew-resize}.ie-chart.drag svg{touch-action:pan-y}.ie-now{stroke:var(--cl-ink);stroke-width:1.5}.ie-knob{fill:#fff;stroke:var(--cl-ink);stroke-width:1.5}
+.ie-dot circle{fill:rgb(var(--w));stroke:var(--cl-muted);stroke-width:2;transition:fill .25s}.ie-dot.on circle{fill:var(--cl-ink);stroke:#fff}.ie-dot .hit,.ie-dot.on .hit{fill:transparent;stroke:none}
+.ie-keys{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:var(--cl-kickerSize);line-height:calc(var(--u)*3);color:var(--cl-muted)}.ie-keys i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:8px;vertical-align:middle;background:var(--c)}
+/* glass tiles. The outline keeps an edge on pale backgrounds, where glass has little to bend */
+.cl[data-theme=light] .ie-tile:not(:focus-visible){outline:1px solid color-mix(in srgb,var(--cl-ink) 11%,transparent);outline-offset:-1px}
+.ie-tile{position:relative;padding:var(--ie-tilePadding);border-radius:var(--ie-tileRadius);background:rgb(var(--w)/var(--ie-tileOpacity));box-shadow:inset 0 0 0 1px rgb(255 255 255/.45)}
+.cl .ie-tile.ag-glass{--ag-glass-fill:rgb(var(--w)/var(--ie-tileOpacity));--ag-glass-blur:var(--cl-tileBlur);--ag-shadow:0 6px 18px rgb(26 32 44/calc(var(--cl-innerShadow)*2));border-radius:var(--ie-tileRadius);color:inherit;font:inherit}
+.ie-tick{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--cl-ink) 45%,transparent);transition:background .25s,border-color .25s}
+.ie-tick svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .2s}
+.on>.ie-tick{background:var(--cl-buttonColor);border-color:var(--cl-buttonColor)}.on>.ie-tick svg{opacity:1}
+.cl .ie-host-in .cl-pan{align-content:start}
+@container (max-width:680px){
+  .ie-top{grid-template-columns:minmax(0,1fr);row-gap:calc(var(--u)*2)}
+  .cl .cl-tx .ie-set>div+div{margin-top:calc(var(--u)*3);padding-top:calc(var(--u)*3)}
+  .cl .cl-tx .ie-fig.hero .cl-fig{--fs:min(var(--ie-heroSize),17cqi)}
+}
