@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>ROI Calculator Preview</title>
+<link rel="stylesheet" href="../../display-cards-stack/container-library/liquid-controls.css">
+<link rel="stylesheet" href="../../display-cards-stack/container-library/container-library.css">
+<link rel="stylesheet" href="../backend-infa-code/interactive-elements.css">
+<link rel="stylesheet" href="../../dynamic-ui-displays/navigation-bar-ui/navigation-bar-ui.css">
+<link rel="stylesheet" href="roi-calculator.css">
+<style>
+:root{--pw:372px}
+body{margin:0;color:#111318;font:15px/1.5 "Inter Library",-apple-system,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+#bg{position:fixed;inset:0;z-index:-1;background:#e9ecf4 center/cover}
+main{box-sizing:border-box;min-height:100vh;padding:40px max(2.4vw,18px) 64px;margin-right:var(--pw)}.full main{margin-right:0}
+#panel{position:fixed;inset:0 0 0 auto;width:var(--pw);box-sizing:border-box;z-index:100;background:#fff;border-left:1px solid rgb(17 19 24/.12);display:grid;grid-template-rows:auto minmax(0,1fr) auto}.full #panel{display:none}
+#panel :is(select,button,input){font:inherit;font-size:14px}
+#panel button,#show{height:36px;border-radius:9px;border:1px solid rgb(17 19 24/.2);background:#fff;color:#111318;font-weight:500;cursor:pointer}#show{padding:0 14px}#panel button:hover,#show:hover{background:#f3f4f6}
+#panel :focus-visible,#show:focus-visible{outline:2px solid #0f7a4f;outline-offset:2px}
+#top,#foot{padding:16px 18px;display:grid;gap:10px}#top{border-bottom:1px solid rgb(17 19 24/.1)}#foot{border-top:1px solid rgb(17 19 24/.1);grid-template-columns:1fr 1fr 1fr}
+.pick{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;font-size:14px;color:#4b5563}.pick select{height:36px;padding:0 8px;border-radius:9px;border:1px solid rgb(17 19 24/.2);background:#fff;color:#111318;min-width:0}
+#groups{overflow:auto;padding:4px 18px 18px}
+details{border-bottom:1px solid rgb(17 19 24/.1)}summary{padding:13px 0;font-weight:600;cursor:pointer}details[open]{padding-bottom:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:5px 0;font-size:14px}.row output{font-variant-numeric:tabular-nums;font-weight:600}.row input[type=range]{grid-column:1/-1;width:100%;margin:2px 0 0;accent-color:#0f7a4f;height:20px}.row.changed>span{font-weight:600;color:#0b5c3b}.row input[type=color]{width:46px;height:26px;padding:2px;border:1px solid rgb(17 19 24/.2);border-radius:7px;background:#fff}
+#panel input:is([type=checkbox],[type=radio]){width:17px;height:17px;margin:0;accent-color:#0f7a4f}
+.pages{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px}.pages :is(th,td){padding:6px 0;text-align:center;font-weight:400;border-bottom:1px solid rgb(17 19 24/.08)}.pages :is(th,td):first-child{text-align:left}.pages thead th{font-size:12.5px;color:#4b5563}.pages thead th:first-child{font-weight:600;color:#111318;font-size:14px}.pages input{vertical-align:middle}
+.pages tr.off th{color:#6b7280}
+#code{margin:0;padding:12px;border-radius:9px;background:#f3f4f6;font:12.5px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#show{position:fixed;right:18px;top:18px;z-index:100;display:none}.full #show{display:block}.clean #show{display:none!important}
+@media(max-width:900px){:root{--pw:100vw}main{margin-right:0;padding-bottom:58vh}#panel{inset:auto 0 0;height:52vh}.full main{padding-bottom:60px}}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<main><div id="element"></div></main>
+<button id="show" type="button">Show Controls</button>
+<aside id="panel" aria-label="Design controls">
+  <div id="top">
+    <label class="pick">Graph<select id="chart"><option value="area">Seamless area</option><option value="waterfall">Waterfall</option><option value="flow">Sankey flow</option></select></label>
+    <label class="pick">Glass<select id="look"><option value="light">Light liquid glass</option><option value="dark">Dark liquid glass</option><option value="clean">Clean white</option></select></label>
+    <label class="pick">Background<select id="bgm"><option value="csod-galaxy">csod-galaxy</option><option value="csod-logo-ninja">csod-logo-ninja</option><option value="csod-step-&amp;-repeat">csod-step-&amp;-repeat</option><option value="indigo">Deep blue</option><option value="mint">Mint silk</option><option value="coral">Coral silk</option><option value="plain">Plain</option></select></label>
+  </div>
+  <div id="groups"></div>
+  <div id="foot"><button type="button" id="copy">Copy Code</button><button type="button" id="reset">Reset</button><button type="button" id="hide" title="Press H">Hide Panel</button></div>
+</aside>
+<script src="../../display-cards-stack/container-library/liquid-controls.js"></script>
+<script src="../../display-cards-stack/container-library/container-library.js"></script>
+<script src="../../display-cards-stack/container-library/stat-container-cards/stat-container-cards.js"></script>
+<script src="../../display-cards-stack/container-library/stat-container-cards/card-background.js"></script>
+<script src="../backend-infa-code/interactive-elements.js"></script>
+<script src="../../dynamic-ui-displays/navigation-bar-ui/navigation-bar-ui.js"></script>
+<script src="roi-calculator.js"></script>
+<script>
+/* ?full hides the panel for a clean view; ?fresh ignores saved settings; ?chart= ?look= ?bg= preset the menus */
+(function () {
+var $ = function (i) { return document.getElementById(i); }, E = csod.interactive.elements['roi-calculator'], SAVE = 'csod-roi-calculator', host = $('element');
+var G = [
+  { t: 'Navigation Bar Design', s: [['navShape', 'Shape', [['rounded-rectangle', 'Rounded rectangle'], ['pill', 'Pill']]]], r: [['navRadius', 'Corner Radius', 4, 30, 1], ['navPadding', 'Inner Padding', 0, 12, 1], ['navGap', 'Gap Between Options', 0, 16, 1], ['navItemPadY', 'Option Height', 3, 20, 1], ['navFontSize', 'Text Size', 11, 20, .5], ['navFontWeight', 'Text Weight', 400, 800, 50], ['navOpacity', 'Glass Opacity', 0, 1, .02], ['navBlur', 'Blur', 0, 40, 1], ['navRefraction', 'Refraction', 0, 2, .05], ['navShadow', 'Shadow', 0, 2, .05], ['navDividerOpacity', 'Divider Strength', 0, .6, .02]] },
+  { t: 'Navigation Bar Hover', r: [['navStiffness', 'Follow Speed', 20, 300, 5], ['navDamping', 'Settle', 6, 40, 1], ['navElasticity', 'Stretch', 0, 1.5, .05], ['navMagnet', 'Lean to Pointer', 0, .6, .01], ['navLabelLag', 'Text Drift', 0, 10, .5], ['navShine', 'Shine', 0, 1, .05]] },
+  { t: 'Intelligence Background', r: [['navIntelFill', 'Gradient Strength', 0, 1, .02], ['navIntelGlow', 'Glow Strength', 0, 1, .05], ['navIntelGlowSize', 'Glow Size', 0, 50, 1], ['navIntelSpeed', 'Gradient Cycle (Seconds)', 1, 16, .5], ['navIntelRing', 'Circling Outline', 0, 1, .05], ['navIntelRingSpeed', 'Outline Lap (Seconds)', .6, 8, .1], ['navIntelRingWidth', 'Outline Width', .5, 4, .1], ['navIntelTwinkle', 'Sparkles', 0, 1, .05]] },
+  { t: 'Numbers', out: 1, r: [['numberWeight', 'Number Weight', 500, 800, 50], ['supportWeight', 'Supporting Figure Weight', 300, 800, 50], ['heroSize', 'Main Figure', 40, 120, 2], ['figureSize', 'Other Figures', 24, 72, 1]], c: [['accentText', 'Stand-Out Colour']] },
+  { t: 'Graph', r: [['chartHeight', 'Graph Height', 200, 420, 4], ['lineWidth', 'Line Width', 1, 6, .25], ['areaOpacity', 'Area Fill', 0, .5, .01], ['ribbonOpacity', 'Flow Ribbon Fill', .05, .8, .01], ['gridOpacity', 'Baseline', 0, .6, .02]], c: [['series1', 'Savings'], ['totalColor', 'Investment']] },
+  { t: 'Glass Container', r: [['shellOpacity', 'Glass Opacity', 0, 1, .02], ['shellBlur', 'Blur', 0, 60, 1], ['shellRefraction', 'Refraction', 0, 30, .5], ['shellBevel', 'Edge Bevel', .5, 4, .1], ['shellSaturate', 'Colour Saturation', .5, 3, .05], ['shellShadow', 'Shadow', 0, .5, .01], ['shellRadius', 'Corner Radius', 0, 60, 1], ['shellPadding', 'Padding', 16, 72, 2], ['shellWidth', 'Maximum Width', 720, 1500, 10]] },
+  { t: 'Sliders and Switch', r: [['glassIntensity', 'Control Refraction', 1, 10, .5], ['controlOpacity', 'Control Opacity', 0, 1, .02], ['trackSize', 'Slider Track', 2, 16, 1], ['rowGap', 'Gap Between Sliders', 6, 40, 1]], c: [['accent', 'Slider Colour'], ['switchColor', 'Switch On']] },
+  { t: 'Type', r: [['headingSize', 'Title', 18, 44, 1], ['bodySize', 'Body and Spacing Unit', 13, 20, 1], ['kickerSize', 'Small Labels', 11, 18, 1], ['titleWeight', 'Title Weight', 400, 800, 50], ['lineOpacity', 'Divider Strength', 0, .6, .02]], c: [['ink', 'Text'], ['muted', 'Secondary Text']] }];
+var OUT = [['roi', 'Return on Investment'], ['savings', 'Savings'], ['investment', 'Investment'], ['net', 'Net Return'], ['paid', 'Paid Back'], ['sliders', 'Slider Values']];
+var st = { look: 'light', bgm: 'csod-galaxy', design: {}, data: {}, tune: {} }, ask = new URLSearchParams(location.search);
+try { if (!ask.has('fresh') && !ask.has('full')) Object.assign(st, JSON.parse(localStorage.getItem(SAVE)) || {}); } catch (e) {}
+if (ask.has('look')) st.look = ask.get('look'); if (ask.has('chart')) st.data.chart = ask.get('chart'); if (ask.has('bg')) st.bgm = ask.get('bg'); else if (ask.has('look') && st.look === 'dark') st.bgm = 'indigo';
+
+function now(k) { return k in st.data ? st.data[k] : E.data[k]; }
+function content() { var o = Object.assign({}, st.data); if (Object.keys(st.tune).length) o.constants = Object.assign({}, E.data.constants, st.tune); return o; }
+var live = window.preview = csod.interactive.mount(host, 'roi-calculator', { look: st.look, data: content(), design: st.design });
+function press(id) { var b = [].filter.call(host.querySelectorAll('.nv-item'), function (q) { return q.dataset.id === id; })[0]; if (b) b.click(); }
+/* new content redraws the card, so put the visitor's current pages back afterwards */
+function refresh(keep) { var p = live.state().page; live.set({ data: Object.assign({}, E.data, content()) }); if (keep !== false) { press(p.assumptions); press(p.years); } save(); }
+function save() { try { localStorage.setItem(SAVE, JSON.stringify(st)); } catch (e) {} if ($('code')) $('code').textContent = text(); }
+var raf = 0; function put(k, v) { st.design[k] = v; cancelAnimationFrame(raf); raf = requestAnimationFrame(function () { live.redesign(st.design); }); save(); }
+function text() { var o = { look: st.look }, c = content(); if (Object.keys(st.design).length) o.design = st.design; if (Object.keys(c).length) o.data = c; return "csod.interactive.mount(el, 'roi-calculator', " + JSON.stringify(o, null, 2) + ');\n// background: ' + st.bgm; }
+
+function el(tag, props, kids) { var n = Object.assign(document.createElement(tag), props); (kids || []).forEach(function (k) { n.append(k); }); return n; }
+function round(v) { return +(+v).toFixed(3); }
+function slider(label, min, max, step, v, was, on) {
+  var o = el('output', { textContent: round(v).toLocaleString('en-AU') }), i = el('input', { type: 'range', min: min, max: max, step: step, value: v }), r = el('label', { className: 'row' + (was ? ' changed' : '') }, [el('span', { textContent: label }), o, i]);
+  i.oninput = function () { o.textContent = round(i.value).toLocaleString('en-AU'); r.classList.add('changed'); on(+i.value); }; return r;
+}
+function select(label, list, v, on) { var s = el('select', {}, list.map(function (q) { return new Option(q[1], q[0]); })); s.value = v; s.onchange = function () { on(s.value); }; return el('label', { className: 'pick' }, [label, s]); }
+var open = { 'Navigation Bar Pages': 1 }, timer = 0;
+function group(t) { var d = el('details', { open: !!open[t] }, [el('summary', { textContent: t })]); d.ontoggle = function () { open[t] = d.open; }; $('groups').append(d); return d; }
+function toggled(k, id, on) { return now(k).filter(function (q) { return q !== id; }).concat(on ? id : []); }
+/* one row per page of a navigation bar: which is selected, whether it shows, and whether it has the intelligence hover */
+function pagesTable(name, key, ids) {
+  var shown = ids.filter(function (s) { return now('hidden').indexOf(s) < 0; }), cur = live.state().page[key];
+  return el('table', { className: 'pages' }, [el('thead', {}, [el('tr', {}, [name, 'Selected', 'Shown', 'Intelligence'].map(function (h) { return el('th', { textContent: h, scope: 'col' }); }))]), el('tbody', {}, ids.map(function (s) {
+    var vis = shown.indexOf(s) >= 0, r = el('input', { type: 'radio', name: key, checked: cur === s, disabled: !vis, ariaLabel: 'Select ' + s }), v = el('input', { type: 'checkbox', checked: vis, disabled: vis && shown.length === 1, ariaLabel: 'Show ' + s }), n = el('input', { type: 'checkbox', checked: now('intelligence').indexOf(s) >= 0, disabled: !vis, ariaLabel: 'Intelligence background on ' + s });
+    r.dataset.page = s;
+    r.onchange = function () { if (key === 'years') st.data.years = parseInt(s, 10); else st.data.preset = s; press(s); save(); };
+    v.onchange = function () { st.data.hidden = toggled('hidden', s, !v.checked); if (!v.checked && live.state().page[key] === s) { var next = shown.filter(function (q) { return q !== s; })[0]; if (key === 'years') st.data.years = parseInt(next, 10); else st.data.preset = next; press(next); } refresh(); panel(); };
+    n.onchange = function () { st.data.intelligence = toggled('intelligence', s, n.checked); refresh(); };
+    return el('tr', { className: vis ? '' : 'off' }, [el('th', { textContent: s, scope: 'row' }), el('td', {}, [r]), el('td', {}, [v]), el('td', {}, [n])]);
+  }))]);
+}
+function panel() {
+  var top = $('groups').scrollTop, D = live.design(); $('groups').replaceChildren();
+  var all = E.pages({ presets: E.data.presets, maxYears: E.data.maxYears }), g = group('Navigation Bar Pages');
+  g.append(pagesTable('Assumptions', 'assumptions', all.assumptions), pagesTable('Time Horizon', 'years', all.years), select('Select a Page', [['click', 'Hover, then click'], ['hover', 'On hover alone']], now('selectOn'), function (v) { st.data.selectOn = v; refresh(); }));
+  G.forEach(function (q) {
+    var d = group(q.t);
+    (q.s || []).forEach(function (c) { d.append(select(c[1], c[2], D[c[0]], function (v) { put(c[0], v); })); });
+    if (q.out) OUT.forEach(function (o) { var i = el('input', { type: 'checkbox', checked: now('standOut').indexOf(o[0]) >= 0 }); i.onchange = function () { st.data.standOut = toggled('standOut', o[0], i.checked); refresh(); }; d.append(el('label', { className: 'row' }, [el('span', { textContent: o[1] + ' in Colour' }), i])); });
+    (q.c || []).forEach(function (c) { var i = el('input', { type: 'color', value: D[c[0]] }), r = el('label', { className: 'row' + (c[0] in st.design ? ' changed' : '') }, [el('span', { textContent: c[1] }), i]); i.oninput = function () { r.classList.add('changed'); put(c[0], i.value); }; d.append(r); });
+    q.r.forEach(function (c) { d.append(slider(c[1], c[2], c[3], c[4], D[c[0]], c[0] in st.design, function (v) { put(c[0], v); })); });
+  });
+  var t = group('Content'); E.tune.forEach(function (c) { var k = c[0].split('.')[1]; t.append(slider(c[1], c[2], c[3], c[4], k in st.tune ? st.tune[k] : E.data.constants[k], k in st.tune, function (v) { st.tune[k] = v; clearTimeout(timer); timer = setTimeout(refresh, 120); })); });
+  group('Code').append(el('pre', { id: 'code', textContent: text() })); $('groups').scrollTop = top;
+}
+/* choosing a page on the card also marks it here */
+host.addEventListener('csod:interactive', function (e) { var p = e.detail.state.page; [].forEach.call(document.querySelectorAll('[data-page]'), function (r) { r.checked = r.dataset.page === p[r.name]; }); });
+
+var back = csod.cardBackground($('bg'));
+function bg() { var v = st.bgm, dyn = csod.cardBackground.names.indexOf(v) > 0; $('bg').style.backgroundImage = dyn || v === 'plain' ? '' : 'url(../../display-cards-stack/container-library/backend-infa-code/vendor/liquid-glass/wallpapers/' + v + '.svg)'; back.set(dyn ? v : 'approved'); }
+function menus() { $('look').value = st.look; $('bgm').value = st.bgm; $('chart').value = now('chart'); }
+$('chart').onchange = function () { st.data.chart = $('chart').value; refresh(); };
+$('bgm').onchange = function () { st.bgm = $('bgm').value; bg(); save(); };
+/* dark glass needs a dark background, light glass a pale one */
+$('look').onchange = function () { st.look = $('look').value; live.setLook(st.look); st.bgm = st.look === 'dark' ? 'indigo' : st.bgm === 'indigo' ? 'csod-galaxy' : st.bgm; menus(); bg(); panel(); save(); };
+$('reset').onclick = function () { st.design = {}; st.data = {}; st.tune = {}; live.redesign({}); refresh(false); menus(); panel(); };
+$('copy').onclick = function () { var b = $('copy'), t = text(); function say() { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy Code'; }, 1500); } navigator.clipboard ? navigator.clipboard.writeText(t).then(say, function () { prompt('Copy this code', t); }) : prompt('Copy this code', t); };
+function full() { document.body.classList.toggle('full'); } $('hide').onclick = $('show').onclick = full;
+addEventListener('keydown', function (e) { if (/^h$/i.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey && !/SELECT|TEXTAREA/.test(e.target.tagName)) full(); });
+if (ask.has('full')) document.body.classList.add('full', 'clean');
+menus(); bg(); panel();
+})();
+</script>
+</body>
+</html>
