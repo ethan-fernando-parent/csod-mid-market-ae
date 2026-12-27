@@ -43,3 +43,10 @@
   .cl .cl-tx .ie-set>div+div{margin-top:calc(var(--u)*3);padding-top:calc(var(--u)*3)}
   .cl .cl-tx .ie-fig.hero .cl-fig{--fs:min(var(--ie-heroSize),17cqi)}
 }
+
+/* navigation bars fill their column; the lens may glow past the edge */
+.cl .ie-nav{min-width:0;position:relative;z-index:1}.cl .ie-nav .nv{display:block;user-select:none;-webkit-user-select:none;font-family:inherit}
+.cl .ie-nav .nv-content,.ie-nav .nv-list{width:100%}.cl .ie-nav .nv-list>li{flex:1 1 0;min-width:0}.cl .ie-nav .nv-item{width:100%;justify-content:center}
+.cl .ie-nav .nv-item{color:var(--nv-c)}
+.cl .ie-nav[data-theme=dark] .nv-thumb{background:rgb(255 255 255/.16);box-shadow:inset 0 1px 0 rgb(255 255 255/.35),0 4px 14px rgb(0 0 0/.18)}
+@container (max-width:680px){.cl .ie-nav .nv-list>li{flex:1 1 auto}.cl .ie-nav .nv-item{padding-inline:4px;font-size:min(1em,4.6cqi)}}

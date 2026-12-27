@@ -5,8 +5,11 @@ Elements a customer can operate inside a proposal, in the same liquid glass as [
 | Element | The customer controls | It answers |
 |---|---|---|
 | [`roi-calculator/`](roi-calculator/) | Eight assumptions, three presets, a 1 to 3 year horizon, and whether admin time counts | Return on Investment, Net Return and Paid Back, with a graph and the working in a table |
+| [`cost-of-inaction/`](cost-of-inaction/) | The months without a decision, which savings count, and five graphs | Savings given up by deciding later, and what is missed by then |
 
-**Preview:** https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/interactive-elements/roi-calculator/ (add `?full` to hide the design panel)
+**Previews** (add `?full` to hide the design panel):
+- https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/interactive-elements/roi-calculator/
+- https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/interactive-elements/cost-of-inaction/
 
 ## roi-calculator
 
@@ -14,7 +17,16 @@ Elements a customer can operate inside a proposal, in the same liquid glass as [
 - **Graph:** `data.chart` is `area` (the default), `waterfall` or `flow`.
 - **Capitals:** headers and labels are set in title case ("Return on Investment") whatever is passed in.
 
-Copy the tags from [`roi-calculator/index.html`](roi-calculator/index.html), then:
+## cost-of-inaction
+
+- **Graphs:** `data.views` lists the ones in the navigation bar: `area`, `bullet` (Against Cost), `columns`, `waterfall` and `flow`. `donut`, `waffle`, `butterfly`, `dumbbell` and `bar` are also built in. `data.view` opens first.
+- **Month bar:** `data.months` sets its length (12) and `data.value` the starting month. Hovering leaves a light tint that builds with each pass and fades: `pipeHover`, `pipeBuild`, `pipeFade` and `pipeHoverColor`.
+- **Size:** `design.display: 'full'` fills the window and scales the whole design in proportion. The default, `'card'`, takes the width of its container.
+- **Events:** items in `data.events` later than the last month are left out.
+
+## Use one
+
+Copy the tags from the element's `index.html`, then:
 
 ```js
 const e = csod.interactive.mount(el, 'roi-calculator', { look: 'light', data: { title: '...' }, design: { heroSize: 80 } });
@@ -22,10 +34,12 @@ e.state();                                                     // the customer's
 el.addEventListener('csod:interactive', ev => ev.detail);      // { name, state } after every change
 ```
 
-`data` is merged over the sample at the top level, so an object such as `constants` must be passed whole. The full sample is in `roi-calculator.js`. Savings are formulas in `data.drivers`, for example `staff*rate/100*cut/100*cost/12`, so a new customer needs new data, not new code.
+`data` is merged over the sample at the top level, so an object such as `constants` must be passed whole. The full sample is in `<element>.js`. Keep the `constants` of `cost-of-inaction` in step with the ROI assumptions. Savings are formulas in `data.drivers`, for example `staff*rate/100*cut/100*cost/12`, so a new customer needs new data, not new code.
 
 ## How the figures work
 
 ROI is (savings − investment) ÷ investment over the horizon. Setup is paid once and the subscription at the start of each year. The payback month is when savings pass the cost and stay past it. Robotics savings stop after the 18-month program.
+
+Cost of inaction counts only the savings a decision would have brought, not the whole cost of turnover.
 
 `backend-infa-code/` holds the shared code. It registers these elements with `container-library`, which must ship beside this folder.
