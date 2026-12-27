@@ -1,0 +1,48 @@
+/* cost-of-inaction. Load after interactive-elements.css and navigation-bar-ui.css */
+/* figures are regular weight, the callout included. Headings keep the display-card title weight */
+.ie-cost-of-inaction .cl .cl-tx .ie-fig.hero .cl-fig{font-weight:var(--ie-calloutWeight);color:var(--ie-calloutColor,var(--cl-ink));margin-left:-.03em}
+.ie-cost-of-inaction .cl .cl-tx .ie-fig:not(.hero) .cl-fig{font-weight:400}.ie-cost-of-inaction .cl .cl-tx .when b.em{font-weight:inherit}.ie-cost-of-inaction .cl-table :is(td,tbody th){font-weight:400!important}
+.cl .cl-tx .when{min-height:calc(var(--u)*6);color:var(--cl-muted)}
+/* navigation bar: top right, as wide as its options */
+.ie-cost-of-inaction .ie-top{grid-template-columns:minmax(0,1fr) auto;align-items:start}.ie-cost-of-inaction .cl .ie-nav .nv-list>li{flex:0 0 auto}
+/* diagrams share the time chart's box, axis type and gridlines */
+.coi-stage{display:grid;height:var(--cl-chartHeight)}.coi-stage>*{grid-area:1/1;height:100%;min-height:0;position:relative}.coi-stage>.hide{visibility:hidden;pointer-events:none}.coi-stage svg{position:absolute;inset:0}
+.coi-chart .join{stroke:var(--cl-ink);stroke-opacity:.3}.coi-chart .mark{stroke:var(--cl-ink);stroke-width:2.5;stroke-linecap:round}.coi-chart .link{stroke-width:5;stroke-linecap:round;opacity:.35}
+.coi-chart .hollow{fill:rgb(var(--w));stroke-width:2.5}.coi-chart .rb{transition:opacity .2s}.coi-chart .rb:hover{opacity:.8!important}
+.coi-chart text{pointer-events:none}.cl .coi-chart .val{font-size:15px;fill:var(--cl-ink);font-variant-numeric:tabular-nums}.cl .coi-chart .mid{font-size:min(38px,9cqi);fill:var(--cl-ink);letter-spacing:-.02em}
+.coi-chart .halo{paint-order:stroke;stroke:rgb(var(--w)/.8);stroke-width:4px;stroke-linejoin:round}.cl[data-theme=dark] .coi-stage .halo{stroke:none}
+/* pipeline: one segment a month, split by short vertical lines */
+.ie-time{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--u)}
+.ie-time .lab{grid-column:1;display:flex;justify-content:space-between;gap:16px}.ie-time output{color:var(--cl-accentText);white-space:nowrap}.ie-time .track{grid-column:1;position:relative}
+.ie-host .cl .ie-time .track .cl-liq{display:block;width:100%}.ie-host .cl .ie-time .ag-slider--block{height:calc(var(--ie-pipeHeight)*1px)}.ie-host .cl .ie-time .ag-slider__block-content{display:none}
+.ie-time .segs{position:absolute;inset:0;z-index:3;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));border-radius:26px;overflow:hidden;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.cl .cl-tx .ie-time .segs span{position:relative;display:grid;place-items:center;font-size:calc(var(--ie-pipeText)*1px);line-height:1;font-weight:500;font-variant-numeric:tabular-nums;color:var(--cl-muted);transition:background .25s,color .25s}.cl .cl-tx .ie-time .segs .on{color:var(--cl-ink)}
+.ie-time .segs span+span::before{content:"";position:absolute;left:calc(var(--ie-pipeLine)*-.5px);top:50%;width:calc(var(--ie-pipeLine)*1px);height:calc(var(--ie-pipeLineHeight)*1%);transform:translateY(-50%);border-radius:2px;background:var(--cl-ink);opacity:var(--ie-pipeLineOpacity)}
+.cl .cl-tx .ie-time .tight .segs span:nth-child(even){font-size:0}
+/* what is counted and what is missed, either side of one line */
+.cl .cl-tx .ie-foot>div{gap:calc(var(--u)*3)}.ie-foot .ie-line{min-height:max(var(--u)*4,28px)}
+.ie-cost-of-inaction .cl .cl-tx .ie-foot::before{border-left:calc(var(--ie-separatorWidth)*1px) solid var(--cl-accent);margin-left:calc(var(--ie-separatorWidth)*-.5px);opacity:var(--ie-separatorOpacity);border-radius:2px}
+.ie-events{display:grid;gap:calc(var(--u)*3)}.ie-cost-of-inaction .ie-events li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;min-height:max(var(--u)*4,28px)}.ie-cost-of-inaction .ie-events .on>.ie-tick{background:var(--ie-missedColor);border-color:var(--ie-missedColor)}
+.ie-events .st{color:var(--cl-muted);font-size:var(--cl-kickerSize);font-variant-numeric:tabular-nums}.ie-events .on .st{color:var(--cl-ink)}.ie-cost-of-inaction .ie-events .uncounted{order:9;visibility:hidden}
+/* full screen: the glass fills the window and the diagram takes any spare height */
+.ie-host:has(.cl[data-display=full]){width:auto;max-width:none;margin:calc(var(--ie-screenMargin)*1px)}
+.ie-host:has(.cl[data-display=full])>.cl-shell{min-height:calc(100svh - var(--ie-screenMargin)*2px);display:flex;flex-direction:column}.ie-host:has(.cl[data-display=full])>.cl-shell>:has(.cl){flex:1 1 auto}.cl[data-display=full]>.cl-in{flex:1 1 auto}
+.ie-host.measure>.cl-shell{min-height:0!important}.ie-host.measure .cl[data-display=full] .ie-res{flex:none!important}
+@container (min-width:681px){
+  .cl[data-display=full] .ie-res{flex:1 1 auto}.cl[data-display=full] .cl-tx .ie-res>div:last-child,.cl[data-display=full] .ie-res>div:last-child{grid-template-rows:auto minmax(0,1fr);align-content:stretch}
+  .cl[data-display=full] :is(.cl-plot,.cl-stack){height:100%;grid-template-rows:minmax(0,1fr)}.cl[data-display=full] .cl-chart{align-self:stretch}.cl[data-display=full] .coi-stage{height:100%;min-height:var(--cl-chartHeight)}
+}
+@container (max-width:680px){
+  .ie-cost-of-inaction .ie-top{grid-template-columns:minmax(0,1fr)}.ie-cost-of-inaction .ie-ctl{order:-1}.ie-cost-of-inaction .cl .ie-nav .nv-list>li{flex:1 1 auto}
+}
+/* the month bar on the middle line: equal halves above and below it, with the same gap on both sides */
+.half{display:flex;flex-direction:column;gap:calc(var(--u)*4);min-width:0}
+/* the space under the month bar comes out of the lower half, so the bar stays on the middle line */
+.ie-time+.half{padding-top:calc(var(--ie-pipeGap)*1px - var(--u)*4)}
+@container (min-width:681px){
+  .ie-cost-of-inaction .cl .cl-in:has(>.half),.ie-cost-of-inaction .cl-in.cl-tx:has(>.half){display:grid;grid-template:1fr auto 1fr/minmax(0,1fr)}
+  .ie-cost-of-inaction .ie-foot .ie-line,.ie-cost-of-inaction .ie-events li{height:max(var(--u)*4,28px)}
+  .half>:is(.ie-res,.ie-foot){flex:1 1 auto}.cl .cl-tx .ie-res>div:first-child{gap:calc(var(--u)*2)}
+}
+@container (max-width:680px){.ie-cost-of-inaction .cl .ie-nav .nv-list>li{flex:1 1 0;min-width:0}.ie-cost-of-inaction .cl .ie-nav .nv-item,.ie-cost-of-inaction .cl .ie-nav .nv-item *{white-space:normal;text-align:center;line-height:1.25}.ie-cost-of-inaction .cl .ie-nav .nv-item{font-size:12px;height:auto;padding-inline:2px}}
+@container (min-width:681px) and (max-width:900px){.ie-cost-of-inaction .ie-top{grid-template-columns:minmax(0,1fr);row-gap:calc(var(--u)*2)}.ie-cost-of-inaction .ie-ctl{order:-1;justify-self:end}}

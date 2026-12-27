@@ -7,31 +7,14 @@
      data.standOut      figures shown in colour as well as bold: roi, savings, investment, net, paid, sliders */
 (function () {
 'use strict';
-var C = window.csod, I = C.interactive, K = I.kit, fmt = K.fmt, esc = K.esc;
+var C = window.csod, I = C.interactive, K = I.kit, fmt = K.fmt, esc = K.esc,
+  T = K.titleCase, mix = K.mix, tx = K.tx, spread = K.spread, NAV = K.NAV, wireNav = K.wireNav, months = K.months;
 if (!C.mountNavBar) throw new Error('roi-calculator.js needs navigation-bar-ui.js first');
 
-/* headers and labels: every main word capitalised, as in "Return on Investment" */
-var SMALL = /^(a|an|and|as|at|but|by|for|from|in|of|on|or|per|the|to|vs|with)$/i;
-function T(s) { var w = String(s == null ? '' : s).split(' '); return w.map(function (q, i) { return i && i < w.length - 1 && SMALL.test(q) ? q.toLowerCase() : q.replace(/^([^A-Za-z0-9]*)([a-z])/, function (m, a, b) { return a + b.toUpperCase(); }); }).join(' '); }
 /* every number inside a sentence in bold. Runs on escaped text, so it leaves entities alone */
 function bold(h) { return h.replace(/&#?\w+;|<[^>]+>|\u2212?\$?\d[\d,]*(?:\.\d+)?[%KM]?/g, function (m) { return /^[&<]/.test(m) ? m : '<b class="num">' + m + '</b>'; }); }
-function mix(a, b, p) {
-  if (typeof b === 'number') return typeof a === 'number' ? a + (b - a) * p : b;
-  if (Array.isArray(b)) return b.map(function (q, i) { return mix(a && a[i], q, p); });
-  if (b && typeof b === 'object') { var o = {}; Object.keys(b).forEach(function (k) { o[k] = mix(a && a[k], b[k], p); }); return o; }
-  return b;
-}
-function tx(x, y, cls, s, end) { return '<text class="' + cls + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '"' + (end ? ' text-anchor="' + end + '"' : '') + '>' + esc(s) + '</text>'; }
 /* the exact figure on hover, through the card's own tooltip */
 function tip(name, v) { return ' data-tipl="' + esc(name) + '" data-tip="' + esc(fmt(v, 'money')) + '"'; }
-/* keep labels at least `gap` apart and inside lo..hi, moving each as little as possible */
-function spread(ys, gap, lo, hi) {
-  var o = ys.map(function (y, i) { return i; }).sort(function (a, b) { return ys[a] - ys[b]; }), r = ys.slice(), i;
-  o.forEach(function (k, n) { r[k] = Math.max(r[k], n ? r[o[n - 1]] + gap : lo); });
-  for (i = o.length - 1; i >= 0; i--) r[o[i]] = Math.min(r[o[i]], i === o.length - 1 ? hi : r[o[i + 1]] - gap);
-  return r;
-}
-
 /* ---------------------------------------------------------------- the three diagrams. Each draws one frame from plain numbers, so a change glides */
 var N = 240, uid = 0, CHARTS = {
   /* one continuous picture: no gridlines or money axis, the lines carry their own values */
@@ -120,22 +103,6 @@ function diagram(x, box, kind) {
   };
 }
 
-/* ---------------------------------------------------------------- navigation bars: the approved navigation-bar-ui, stretched to the column */
-var NAV = { navOpacity: .3, navBlur: 14, navRefraction: .65, navShadow: .5, navRadius: 16, navPadding: 5, navGap: 2, navItemPadX: 10, navItemPadY: 9, navFontSize: 14, navFontWeight: 500, navStiffness: 75, navDamping: 15, navElasticity: .6, navMagnet: .25, navLabelLag: 3, navShine: .85, navDividerOpacity: .22,
-  navIntelFill: .92, navIntelGlow: .75, navIntelGlowSize: 18, navIntelSpeed: 6, navIntelRing: 1, navIntelRingSpeed: 2.4, navIntelRingWidth: 1.6, navIntelTwinkle: .9 };
-function wireNav(x, slot, options, d, label, change) {
-  var el = document.createElement('nav'), timer = 0, last = null; slot.append(el); slot.classList.add('ie-nav');
-  function look() { var D = x.design(), o = { layout: D.navShape === 'pill' ? 'pill' : 'rounded-rectangle', ink: D.ink, accent: D.theme === 'dark' ? D.ink : D.accentText, glow: D.theme === 'dark' ? .15 : .5, tint: D.theme === 'dark' ? '#48484e' : '#ffffff' }; Object.keys(NAV).forEach(function (k) { o[k.charAt(3).toLowerCase() + k.slice(4)] = D[k]; }); slot.dataset.theme = D.theme; return o; }
-  var bar = C.mountNavBar(el, Object.assign(look(), { items: options.map(function (s) { return { id: s, label: s }; }), active: '', title: '', label: label, intelligence: options.filter(function (s) { return K.arr(d.intelligence).indexOf(s) >= 0; }), onSelect: function (id) { clearTimeout(timer); change(id); } }));
-  if (d.selectOn === 'hover') {
-/* only real movement counts, so a page that scrolls or redraws under a still pointer never changes the choice */
-    var over = null; el.addEventListener('pointermove', function (e) { var b = e.pointerType === 'mouse' && (e.movementX || e.movementY) && e.target.closest('.nv-item'); if (!b || b === over) return; over = b; clearTimeout(timer); if (b.dataset.id !== last) timer = setTimeout(function () { change(b.dataset.id); }, 140); });
-    el.addEventListener('pointerleave', function () { over = null; clearTimeout(timer); });
-  }
-  x.off.push(function () { clearTimeout(timer); bar.destroy(); }); x.redraw.push(function () { bar.set(look()); });
-  return { set: function (id) { if (id !== last) { last = id; bar.select(id); } } };
-}
-function months(n) { return n + (n === 1 ? '-Month' : '-Months'); }
 function years(n) { return n + (n === 1 ? ' Year' : ' Years'); }
 function pages(d) { var show = function (s) { return K.arr(d.hidden).indexOf(s) < 0; }, y = []; for (var i = 1; i <= d.maxYears; i++) y.push(years(i)); return { assumptions: Object.keys(d.presets || {}).concat('Custom').filter(show), years: y.filter(show) }; }
 
