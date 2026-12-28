@@ -7,7 +7,7 @@ A floating liquid-glass capsule: the six chapters as text, split by short vertic
 Hover **ROI**, **Value** or **Solution** for the intelligence hover: an orange-amber glow with sparkles and an outline that circles and twinkles.
 
 ```html
-<link rel="stylesheet" href="design/brand-tokens.css">
+<link rel="stylesheet" href="branded-assets/design/brand-tokens.css">
 <link rel="stylesheet" href="dynamic-ui-displays/navigation-bar-ui/navigation-bar-ui.css">
 <nav id="nav"></nav>
 <script src="dynamic-ui-displays/navigation-bar-ui/navigation-bar-ui.js"></script>

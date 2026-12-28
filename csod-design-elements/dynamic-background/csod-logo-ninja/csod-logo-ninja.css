@@ -1,6 +1,6 @@
 /* csod-logo-ninja: metaball colour field, a slow sweep of light, and 3D liquid-glass
    logomarks that turn in 3D and shine on hover. Built by csod-logo-ninja.js; see its header for usage.
-   Needs design/brand-tokens.css for var(--p). */
+   Needs branded-assets/design/brand-tokens.css for var(--p). */
 
 .ln{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:var(--p,#F9F6F4)}
 

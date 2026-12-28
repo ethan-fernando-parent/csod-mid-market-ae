@@ -17,7 +17,7 @@ It is generated from the manifests inside the folders. After changing one of tho
 | Folder | Contents |
 |---|---|
 | [`branded-assets/logo/`](branded-assets/logo/) | Cornerstone logo and logomark (SVG), the exact paths every logo element uses |
-| [`design/`](design/) | Brand tokens, type scale, stat icons |
+| [`branded-assets/design/`](branded-assets/design/) | Brand tokens, type scale, stat icons |
 | [`dynamic-background/`](dynamic-background/) | A full-screen switcher plus three backgrounds: `csod-logo-ninja` (metaballs and 3D logomarks in glass bubbles; also holds the v8 `logomark-field` the demos use), `csod-step-&-repeat` (halftone liquid-glass logomarks, a gentle edge ripple, adjustable via options) and `csod-galaxy` (dichroic glass wave with logomark glimmers and a white logomark watermark, adjustable via options) |
 | [`logo-INT/`](logo-INT/) | Logo preloaders: `csod-parent-home` (mark, wordmark, orange wipe) and `csod-click-to-expand` (liquid-glass orb that spins open into the full logo) |
 | [`display-cards-stack/`](display-cards-stack/) | `container-library`, the approved proposal containers: `stat-container-cards` (22 chart cards; preview: https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/display-cards-stack/container-library/stat-container-cards/), `text-container-card` (10 written cards; preview: https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/display-cards-stack/container-library/text-container-card/) and `number-container-card` (1 number card; preview: https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/display-cards-stack/container-library/number-container-card/), each with schemas that tell an agent when to use it |
@@ -36,7 +36,7 @@ Each element folder has a live `index.html` demo, so every element above has a G
 git clone https://github.com/ethan-fernando-parent/csod-mid-market-ae.git   # or: git pull
 ```
 
-Plain HTML pages: link `design/brand-tokens.css`, then the element's `.css` and (if it has one) its `.js`, and copy the markup from its `index.html`. The JS files are classic scripts that add functions to `window.csod`, so they work from `file://` too. Anything in glass also needs the four files listed in [`csod-liquid-glass-ui`](dynamic-ui-displays/csod-liquid-glass-ui/).
+Plain HTML pages: link `branded-assets/design/brand-tokens.css`, then the element's `.css` and (if it has one) its `.js`, and copy the markup from its `index.html`. The JS files are classic scripts that add functions to `window.csod`, so they work from `file://` too. Anything in glass also needs the four files listed in [`csod-liquid-glass-ui`](dynamic-ui-displays/csod-liquid-glass-ui/).
 
 ## Regenerating after a new document version
 
@@ -44,7 +44,7 @@ Plain HTML pages: link `design/brand-tokens.css`, then the element's `.css` and 
 python3 csod-design-elements/tools/extract_elements.py csod-panel-document/<new-version>.html
 ```
 
-This rewrites only the generated `.css` files, `branded-assets/logo/` and `design/icons/`. Each `.css` header records the source file's SHA-1. The demos, JS adapters and READMEs are maintained by hand. The selector patterns for each element are listed in `SPECS` at the top of the tool.
+This rewrites only the generated `.css` files, `branded-assets/logo/` and `branded-assets/design/icons/`. Each `.css` header records the source file's SHA-1. The demos, JS adapters and READMEs are maintained by hand. The selector patterns for each element are listed in `SPECS` at the top of the tool.
 
 ## Not extracted yet
 
@@ -52,5 +52,5 @@ These are still only inside the panel document: the audit-simulation map and acc
 
 ## Notes
 
-- **Font:** Salesforce Sans is embedded in the document but not copied here; see `design/README.md`.
+- **Font:** Salesforce Sans is embedded in the document but not copied here; see `branded-assets/design/README.md`.
 - **Brand:** colours and logos are Cornerstone's, taken from the role-play document. The document's footer says it is a role-play proposal for a fictional company, not an official Cornerstone OnDemand document.

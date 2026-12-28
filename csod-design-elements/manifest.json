@@ -9,7 +9,9 @@
     "Open the schema of each chosen element. Meet its data_constraints and fill its fields from the brief. For a card, run check(name, data) and fix whatever it returns.",
     "Load the files in load_order, then the files of each chosen element, once each."
   ],
-  "content": "Every example and default is sample content for a fictional customer. An interactive element shows its sample for any field left out, so fill them all. Do not invent a customer figure, name or date: ask for it, or mark it as an assumption.",
+  "content": "Every example and default is sample content for a fictional customer. An interactive element shows its sample for any field left out, so fill them all. Do not invent a customer figure, name or date: ask for it, or mark it as an assumption only when the user agrees.",
+  "approved_wording": "Labels built into an approved element are locked. Change one only when the user asks for that exact change.",
+  "conflicts": "When two rules, or a rule and the brief, disagree, stop and ask the user. Never pick a side.",
   "user_choices": [
     {
       "choice": "logo-INT",
@@ -186,7 +188,7 @@
   },
   "load_order": {
     "css": [
-      "design/brand-tokens.css",
+      "branded-assets/design/brand-tokens.css",
       "display-cards-stack/container-library/liquid-controls.css",
       "display-cards-stack/container-library/container-library.css",
       "dynamic-ui-displays/csod-liquid-glass-ui/csod-liquid-glass.css",
@@ -224,6 +226,12 @@
         "name": "csod-product-ui",
         "required": true,
         "what": "The Cornerstone logo pill, top centre. It opens Learn+, Elevate+ and Intelligence+.",
+        "locked_labels": [
+          "Learn+",
+          "Elevate+",
+          "Intelligence+"
+        ],
+        "locked": "These are the only labels, in this order, in every proposal. Never pass items or label, and never reword them, even when the brief says to leave product names out of the copy.",
         "css": "dynamic-ui-displays/navigation-bar-ui/csod-product-ui/csod-product-ui.css",
         "js": "dynamic-ui-displays/navigation-bar-ui/csod-product-ui/csod-product-ui.js",
         "mount": "csod.mountProductPill(el)",

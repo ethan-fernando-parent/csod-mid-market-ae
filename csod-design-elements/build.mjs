@@ -60,11 +60,13 @@ const manifest = {
     'Open the schema of each chosen element. Meet its data_constraints and fill its fields from the brief. For a card, run check(name, data) and fix whatever it returns.',
     'Load the files in load_order, then the files of each chosen element, once each.'
   ],
-  content: 'Every example and default is sample content for a fictional customer. An interactive element shows its sample for any field left out, so fill them all. Do not invent a customer figure, name or date: ask for it, or mark it as an assumption.',
+  content: 'Every example and default is sample content for a fictional customer. An interactive element shows its sample for any field left out, so fill them all. Do not invent a customer figure, name or date: ask for it, or mark it as an assumption only when the user agrees.',
+  approved_wording: 'Labels built into an approved element are locked. Change one only when the user asks for that exact change.',
+  conflicts: 'When two rules, or a rule and the brief, disagree, stop and ask the user. Never pick a side.',
   user_choices,
   opening_rules: { target: inter.target, rules: inter.rules },
   load_order: {
-    css: ['design/brand-tokens.css', LIB + 'liquid-controls.css', LIB + 'container-library.css', UI + 'csod-liquid-glass-ui/csod-liquid-glass.css', NAV + 'navigation-bar-ui.css'],
+    css: ['branded-assets/design/brand-tokens.css', LIB + 'liquid-controls.css', LIB + 'container-library.css', UI + 'csod-liquid-glass-ui/csod-liquid-glass.css', NAV + 'navigation-bar-ui.css'],
     js: [LIB + 'liquid-controls.js', LIB + 'container-library.js', LIB + 'stat-container-cards/stat-container-cards.js', UI + 'csod-liquid-glass-ui/csod-liquid-glass.js', NAV + 'navigation-bar-ui.js'],
     then: 'A card set\'s js, then the card\'s js. interactive_elements css and js, then the element\'s own. The chosen logo and background.'
   },
@@ -73,7 +75,7 @@ const manifest = {
     items: 'csod.mountNavBar.items, without the options the user did not choose', selected: 'csod:navselect, with e.detail.id', position: 'Top right, unless the user says otherwise.',
     always_include: [
       { name: 'csod-roadmap-ui', required: true, what: 'The Roadmap button, top left. It opens mutual-success-plan, so every proposal needs that element too.', css: NAV + 'csod-roadmap-ui/csod-roadmap.css', js: NAV + 'csod-roadmap-ui/csod-roadmap.js', mount: "csod.mountRoadmap(el, { layout: 'pill' })", layouts: ['pill', 'rounded-rectangle'] },
-      { name: 'csod-product-ui', required: true, what: 'The Cornerstone logo pill, top centre. It opens Learn+, Elevate+ and Intelligence+.', css: NAV + 'csod-product-ui/csod-product-ui.css', js: NAV + 'csod-product-ui/csod-product-ui.js', mount: 'csod.mountProductPill(el)', position: 'position:fixed; top:20px; left:50%; transform:translateX(-50%)', narrow: 'A top-right bar with all six options meets the pill on windows narrower than 1400px. Never leave the pill out: set the bar to top:84px at those widths, so it sits below the pill.' }
+      { name: 'csod-product-ui', required: true, what: 'The Cornerstone logo pill, top centre. It opens Learn+, Elevate+ and Intelligence+.', locked_labels: ['Learn+', 'Elevate+', 'Intelligence+'], locked: 'These are the only labels, in this order, in every proposal. Never pass items or label, and never reword them, even when the brief says to leave product names out of the copy.', css: NAV + 'csod-product-ui/csod-product-ui.css', js: NAV + 'csod-product-ui/csod-product-ui.js', mount: 'csod.mountProductPill(el)', position: 'position:fixed; top:20px; left:50%; transform:translateX(-50%)', narrow: 'A top-right bar with all six options meets the pill on windows narrower than 1400px. Never leave the pill out: set the bar to top:84px at those widths, so it sits below the pill.' }
     ]
   },
   pages: {
@@ -91,6 +93,11 @@ const manifest = {
   look: { options: ['light', 'dark', 'clean'], use: 'Use light on the dynamic backgrounds, because dark turns grey on them. Use clean on a plain page.' },
   cards, interactive_elements: interactive
 };
+/* the pill's own labels must match the locked ones */
+for (const a of manifest.navigation.always_include) if (a.locked_labels) {
+  const found = [...readFileSync(join(here, a.js), 'utf8').matchAll(/\{ id: '[^']+', label: '([^']+)' \}/g)].map(x => x[1]);
+  if (found.join() !== a.locked_labels.join()) throw new Error(`${a.name} labels are locked to ${a.locked_labels.join(', ')}, found ${found.join(', ')}`);
+}
 /* every path named above must exist */
 const walk = v => typeof v === 'string' ? (/^[\w-]+\/\S*\.(css|js|json|html)$/.test(v) && !existsSync(join(here, v)) && (() => { throw new Error('missing file: ' + v); })()) : v && typeof v === 'object' && Object.values(v).forEach(walk);
 walk(manifest);

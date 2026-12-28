@@ -1,6 +1,6 @@
 # design
 
-Brand foundations from the v8 panel document. **Preview:** https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/design/
+Brand foundations from the v8 panel document. **Preview:** https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/branded-assets/design/
 
 | File | What it is |
 |---|---|
@@ -8,7 +8,7 @@ Brand foundations from the v8 panel document. **Preview:** https://ethan-fernand
 | `typography.css` | Base type scale (h1–h3, body 16/1.55), `.kick` chapter label, `.sh` section heading, `.hint`, `.pill`, `.sr` (screen-reader only), focus rings |
 | `icons/` | The three hero-stat icons (people, warehouse, acquisitions) as PNG masks, used through `--ic:url(...)` with CSS `mask` |
 
-The Cornerstone logo and logomark SVGs live in [`../branded-assets/logo/`](../branded-assets/logo/).
+The Cornerstone logo and logomark SVGs live in [`../logo/`](../logo/).
 
 Every other element links `brand-tokens.css`, since its CSS uses `var(--o)`, `var(--sp)` and `var(--ink)`.
 
