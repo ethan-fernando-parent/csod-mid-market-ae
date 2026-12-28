@@ -1,0 +1,59 @@
+/* scope-builder: a split thesis, and a value pipeline whose open stage widens to show its steps and the challenges they solve. Load after interactive-elements.css */
+/* every stage sits in the same place, so the glass never changes size */
+.sb-stack{display:grid}.sb-stack>.sb-pan{grid-area:1/1;visibility:hidden;will-change:transform,opacity}.sb-stack>.sb-pan.on{visibility:visible}
+.ie-scope-builder .cl .cl-in:has(>.sb-line){gap:calc(var(--u)*4)}
+/* split thesis, as on mutual-success-plan */
+.cl .cl-tx .sb-split .cl-h,.cl .cl-tx .sb-call .big{font-size:min(var(--fs),4.2cqi);line-height:1.18;letter-spacing:-.025em;text-wrap:balance;margin:0}.cl .cl-tx .sb-split .cl-h{--fs:var(--cl-headingSize)}
+.cl .cl-tx .sb-split .cl-head{display:grid;gap:calc(var(--u)*1);align-content:start}.cl .cl-tx .sb-split .cl-head>*{margin:0}.cl .cl-tx .sb-split .cl-sub{font-variant-numeric:tabular-nums;text-wrap:balance}
+.cl .cl-tx .sb-call .big{--fs:var(--ie-heroSize);font-weight:var(--ie-calloutWeight);color:var(--ie-calloutColor,var(--cl-ink));margin-top:calc(var(--u)*1)}
+.cl .cl-tx .sb-call .pr{margin-top:calc(var(--u)*1);font-size:var(--cl-kickerSize);line-height:calc(var(--u)*3);color:var(--cl-muted)}.cl .cl-tx .sb-call .ph,.cl .cl-tx .sb-split .cl-kick{font-size:var(--cl-kickerSize);line-height:calc(var(--u)*3);color:var(--cl-accentText)}
+/* the centre line takes the colour of the current stage */
+.ie-scope-builder .cl .cl-tx .sb-split::before{border-left:calc(var(--ie-separatorWidth)*1px) solid var(--now,var(--cl-accent));margin-left:calc(var(--ie-separatorWidth)*-.5px);opacity:var(--ie-separatorOpacity);border-radius:2px;transition:border-color .5s}
+/* the pipeline: each stage fills as its steps come into scope, and the open one widens with its panel */
+.sb-line{--step:calc(var(--ie-stepHeight)*1px);--g:calc(var(--ie-stepGap)*1px);--pad:calc(var(--u)*2.5);display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr);gap:var(--g)}
+.sb-pipe,.sb-cols{display:grid;grid-template-columns:var(--cols);transition:grid-template-columns var(--t) cubic-bezier(.22,1,.36,1)}
+.sb-pipe{height:calc(var(--ie-pipeHeight)*1px);border-radius:calc(var(--ie-pipeRadius)*1px);overflow:hidden;background:color-mix(in srgb,var(--cl-ink) 7%,rgb(255 255 255/.4));box-shadow:0 1px 3px rgb(17 19 24/.1),0 6px 18px rgb(17 19 24/.06)}.cl[data-theme=dark] .sb-pipe{background:rgb(255 255 255/.1);box-shadow:inset 0 1px 0 rgb(255 255 255/.25),0 6px 18px rgb(0 0 0/.18)}
+.cl .cl-tx .sb-pipe button{position:relative;min-width:0;overflow:hidden;border:0;padding:0 8px;background:color-mix(in srgb,var(--c) calc(var(--ie-outTint)*100%),transparent);cursor:pointer;font:inherit;font-size:calc(var(--cl-bodySize)*1.1);font-weight:500;color:var(--cl-muted);transition:color .35s}.cl .cl-tx .sb-pipe [aria-selected=true]{color:var(--cl-ink)}.sb-pipe span{position:relative}
+.sb-pipe s{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(var(--f,0));background:var(--c);opacity:var(--ie-inRest);transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .45s,filter var(--ft)}.sb-pipe [aria-selected=true] s{opacity:var(--ie-inNow)}
+.sb-pipe button+button::before{content:"";position:absolute;z-index:1;left:0;top:31%;height:38%;width:calc(var(--ie-pipeLine)*1px);background:var(--cl-ink);opacity:.28}
+.cl .cl-tx .sb-pipe button:focus-visible{outline:2px solid var(--cl-ink);outline-offset:-6px;border-radius:14px}
+/* a stage holds its folded and its open content in one place, and fades between them as it moves */
+.sb-col{display:grid;min-width:0;overflow:hidden;margin-inline:calc(var(--g)/2);border-radius:calc(var(--ie-pipeRadius)*1px);background:color-mix(in srgb,var(--c) calc(var(--ie-panelTint)*100%),transparent);transition:background-color .4s}.sb-col:first-child{margin-left:0}.sb-col:last-child{margin-right:0}
+.sb-col:not(.on){cursor:pointer}@media (hover:hover){.sb-col:not(.on):hover{background:color-mix(in srgb,var(--c) calc(var(--ie-panelTint)*220%),transparent)}}
+.sb-col>*{grid-area:1/1;box-sizing:border-box;padding:var(--pad);transition:opacity calc(var(--t)*.35),visibility 0s calc(var(--t)*.35),filter var(--ft)}
+.sb-col .fo{width:calc(var(--fw) - var(--g));display:grid;align-content:space-between;gap:calc(var(--u)*2);transition-delay:calc(var(--t)*.35),calc(var(--t)*.35),0s}.sb-col .op{width:calc(var(--ow) - var(--g));opacity:0;visibility:hidden}
+.sb-col.on .fo{opacity:0;visibility:hidden;transition-delay:0s,calc(var(--t)*.35),0s}.sb-col.on .op{opacity:1;visibility:visible;transition:opacity calc(var(--t)*.6) calc(var(--t)*.3),visibility 0s calc(var(--t)*.3),filter var(--ft)}
+/* hover focus: the stages away from the pointer blur and fade; their edges stay crisp, so no colour bleeds into the one in focus */
+.sb-line{--ft:calc(var(--ie-focusTime)*1s) cubic-bezier(.4,0,.2,1)}.sb-col.away>*{filter:blur(calc(var(--ie-focusBlur)*1px)) opacity(calc(1 - var(--ie-focusFade)*.7))}.sb-pipe .away span{filter:blur(calc(var(--ie-focusBlur)*.6px))}.sb-pipe .away s{filter:opacity(calc(1 - var(--ie-focusFade)))}.sb-pipe span{transition:filter var(--ft)}
+.cl .cl-tx .sb-col .hl{font-size:calc(var(--cl-bodySize)*1.15);line-height:1.35;font-weight:500;color:var(--cl-ink);text-wrap:balance}
+.cl .cl-tx .sb-col .fg{display:grid;font-size:var(--cl-kickerSize);line-height:1.4;color:var(--cl-muted)}.cl .cl-tx .sb-col .fg b{font-size:calc(var(--ie-figureText)*1px);line-height:1.2;font-weight:400;letter-spacing:-.03em;color:var(--cl-ink)}
+/* execution steps on the left, the challenges they solve on the right */
+.sb-col .op{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:calc(var(--u)*6);position:relative}.sb-col .op::before{content:"";position:absolute;top:var(--pad);bottom:var(--pad);left:50%;border-left:1px solid color-mix(in srgb,var(--cl-ink) 16%,transparent)}
+.sb-col :is(.ex,.ch){display:grid;grid-template-rows:auto minmax(0,1fr);gap:calc(var(--u)*1.25);min-width:0}.sb-col .ch{grid-template-rows:auto minmax(0,1fr) auto}.sb-col .sts{display:grid;grid-auto-rows:minmax(var(--step),1fr);gap:var(--g)}
+.cl .cl-tx .sb-col .st{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;align-items:start;gap:calc(var(--u)*1.5);min-width:0;border:0;padding:calc(var(--u)*.75) calc(var(--u)*1.75);border-radius:calc(var(--ie-stepRadius)*1px);font:inherit;text-align:left;cursor:pointer;color:var(--cl-ink);background:color-mix(in srgb,var(--c) calc(var(--ie-outTint)*60%),rgb(255 255 255/.72));transition:background-color .35s,color .35s,opacity .3s,box-shadow .2s}
+.sb-col .st>span{display:grid;min-width:0}.sb-col .st b{text-wrap:balance}.cl .cl-tx .sb-col .st b{font-weight:500;font-size:calc(var(--ie-stepText)*1px);line-height:1.35}.cl .cl-tx .sb-col .st small{font-size:var(--cl-kickerSize);line-height:1.4;color:var(--cl-muted);transition:color .35s}
+.cl .cl-tx .sb-col .st.in{color:#0b1220;background:color-mix(in srgb,var(--c) calc(var(--ie-stepTint)*100%),rgb(255 255 255/.55))}.cl .cl-tx .sb-col .st.in small{color:rgb(11 18 32/.8)}
+@media (hover:hover){.cl .cl-tx .sb-col .st:hover{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--cl-ink) 40%,transparent)}}.cl .cl-tx .sb-col .st:focus-visible{outline:2px solid var(--cl-ink);outline-offset:2px}
+/* the number becomes a tick once a step is in scope */
+/* and it sits on the first line of the step's heading */
+.sb-col .st i{position:relative;margin-top:calc((var(--ie-stepText)*1.35px - 1.75em)/2);display:grid;place-items:center;width:1.75em;height:1.75em;border-radius:50%;font-style:normal;font-size:var(--cl-kickerSize);box-shadow:inset 0 0 0 1.25px currentColor;transition:background-color .3s,box-shadow .3s}.sb-col .st.in i{background:var(--c);box-shadow:none;color:#0b1220}.sb-col .st i>*{grid-area:1/1;transition:opacity .25s}.sb-col .st em{font-style:normal;line-height:1}
+.sb-col .st svg{width:.9em;height:.9em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:0}.sb-col .st path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .35s .1s}.sb-col .in em{opacity:0}.sb-col .st.in svg{opacity:1}.sb-col .in path{stroke-dashoffset:0}
+/* a challenge is crossed out when it is solved */
+.cl .cl-tx .sb-col ul{display:grid;align-content:start;gap:calc(var(--u)*1.75);padding-top:calc(var(--u)*.5)}.cl .cl-tx .sb-col li{display:block;transition:opacity .3s}.cl .cl-tx .sb-col .dim{opacity:.35}
+.cl .cl-tx .sb-col .td{font-size:var(--cl-kickerSize);line-height:1.5;color:var(--cl-muted)}.sb-col .td span{background:linear-gradient(currentColor,currentColor) 0 55%/0 1px no-repeat;transition:background-size .5s cubic-bezier(.22,1,.36,1)}.sb-col .ok .td span{background-size:100% 1px}
+.cl .cl-tx .sb-col .fix{display:flex;width:auto;justify-content:space-between;align-items:baseline;gap:12px;font-size:var(--cl-bodySize);line-height:1.45;color:var(--cl-muted);transition:color .3s}.cl .cl-tx .sb-col .fix>span:first-child{font-weight:var(--ie-solvedWeight);text-wrap:balance}.cl .cl-tx .sb-col .ok .fix{color:var(--cl-ink)}.cl .cl-tx .sb-col .need{flex:none;font-size:var(--cl-kickerSize);white-space:nowrap;color:var(--cl-muted)}.cl .cl-tx .sb-col .ok .need{color:var(--cl-accentText)}
+.cl[data-theme=dark] .sb-pipe s{background:color-mix(in srgb,var(--c) 72%,#0b1220)}.cl[data-theme=dark] .sb-col{background:color-mix(in srgb,var(--c) calc(var(--ie-panelTint)*100%),rgb(20 28 48/.28))}.cl[data-theme=dark] .cl-tx .sb-col .st{background:color-mix(in srgb,var(--c) calc(var(--ie-outTint)*100%),rgb(20 28 48/.4))}.cl[data-theme=dark] .cl-tx .sb-col .st.in{color:#fff;background:color-mix(in srgb,var(--c) calc(var(--ie-stepTint)*110%),#0b1220)}.cl[data-theme=dark] .cl-tx .sb-col .st.in small{color:rgb(255 255 255/.9)}
+/* full screen: the glass fills the window, and the steps grow to use a tall one */
+.ie-host:has(.cl[data-display=full]){width:auto;max-width:none;margin:calc(var(--ie-screenMargin)*1px)}
+.ie-host:has(.cl[data-display=full])>.cl-shell{min-height:calc(100svh - var(--ie-screenMargin)*2px);display:flex;flex-direction:column}.ie-host:has(.cl[data-display=full])>.cl-shell>:has(.cl){flex:1 1 auto}.cl[data-display=full]>.cl-in{flex:1 1 auto;justify-content:space-between}.ie-host.measure>.cl-shell{min-height:0!important}
+@container (min-width:681px){.cl[data-display=full] .sb-line{flex:1 1 auto;max-height:calc(var(--step)*9.5 + var(--ie-pipeHeight)*1px + var(--u)*14)}}
+@container (max-width:900px){.cl[data-display=full] .sb-line{max-height:none}.sb-col .op{grid-template-columns:minmax(0,1fr);row-gap:calc(var(--u)*3)}.sb-col .op::before{display:none}}
+@container (max-width:680px){
+  /* the pipeline keeps equal parts, and only the open stage shows below it */
+  .sb-pipe{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.cl .cl-tx .sb-pipe button{padding:0 2px;font-size:14px}
+  .sb-cols{grid-template-columns:minmax(0,1fr)}.sb-col{grid-area:1/1;margin:0;visibility:hidden}.sb-col.on{visibility:visible}.sb-col .op{width:auto}.sb-col .fo{display:none}
+  /* until a stage is chosen, the three summaries share the space the open stage will use */
+  .none .sb-col{visibility:visible;background:none!important;pointer-events:none;position:relative}.none .sb-col .fo{display:grid;position:absolute;left:0;right:0;width:auto;height:calc((100% - 2*var(--g))/3);top:calc(var(--i)*(100% + var(--g))/3);border-radius:calc(var(--ie-pipeRadius)*1px);background:color-mix(in srgb,var(--c) calc(var(--ie-panelTint)*100%),transparent);pointer-events:auto}
+  .cl .cl-tx .sb-split .cl-h,.cl .cl-tx .sb-call .big{font-size:min(var(--fs),7.4cqi)}
+}
+@media (prefers-reduced-motion:reduce){.sb-pipe,.sb-cols,.sb-pipe s,.sb-col *{transition:none!important}}
