@@ -1,0 +1,387 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "scope-builder/schema.json",
+  "title": "Scope builder",
+  "description": "A value pipeline in three stages. The customer opens a stage, adds its execution steps to the scope, and sees which challenges those steps solve.",
+  "use_when": "Agreeing what the solution includes, step by step, and tying each step to a challenge the customer raised.",
+  "avoid_when": "The scope is already fixed, or the challenges have not been confirmed with the customer.",
+  "opens_from": [
+    {
+      "trigger": "navigation-bar-ui",
+      "when": "The Solution option is clicked",
+      "event": "csod:navselect",
+      "match": {
+        "id": "solution"
+      },
+      "opens": "#scope-builder",
+      "locked": true
+    }
+  ],
+  "data_constraints": [
+    "Exactly 3 stages. The approved names are Protect, Stabilise and Transform. If they change, pass intro as well.",
+    "Each stage has 2 to 4 steps, each with a one-line summary.",
+    "solves.steps counts from 1 and never passes the number of steps in that stage.",
+    "today is a challenge the customer has raised. Do not write one for them.",
+    "Leave selected at 0 and scope empty, so it opens with nothing selected."
+  ],
+  "required_fields": [
+    "stages[{name, headline, overview, value, valueLabel, steps[[name, summary]], solves[{today, after, steps[]}]}]"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "stages"
+  ],
+  "properties": {
+    "kicker": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "description": "Small label above the title"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "description": "Heading"
+    },
+    "selected": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3,
+      "description": "Stage open first, from 1. 0 opens with none chosen"
+    },
+    "selectOn": {
+      "enum": [
+        "hover",
+        "click"
+      ],
+      "description": "How an option is chosen: 'hover' also accepts a click"
+    },
+    "stepsLabel": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 28,
+      "description": "Heading over the steps"
+    },
+    "solvesLabel": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 28,
+      "description": "Heading over the challenges"
+    },
+    "scope": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "description": "Steps in scope at the start, one list for each stage, from 1"
+    },
+    "intro": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "headline",
+        "overview"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 28,
+          "description": "Small label"
+        },
+        "headline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 44,
+          "description": "Headline"
+        },
+        "overview": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "One sentence"
+        }
+      },
+      "description": "Shown until a stage is chosen"
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "headline",
+          "overview",
+          "value",
+          "valueLabel",
+          "steps",
+          "solves"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16,
+            "description": "Stage name"
+          },
+          "headline": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "The outcome of the stage"
+          },
+          "overview": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "One sentence under the headline"
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10,
+            "description": "One figure, written as it should appear"
+          },
+          "valueLabel": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 44,
+            "description": "What the figure is"
+          },
+          "color": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "Optional accent as a CSS colour"
+          },
+          "steps": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 44
+              }
+            },
+            "description": "Execution steps, as [name, summary]"
+          },
+          "solves": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "today",
+                "after",
+                "steps"
+              ],
+              "properties": {
+                "today": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40,
+                  "description": "The challenge now"
+                },
+                "after": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40,
+                  "description": "What replaces it"
+                },
+                "steps": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "description": "The steps it needs, from 1"
+                }
+              }
+            },
+            "description": "The challenges the stage solves"
+          }
+        }
+      },
+      "description": "The three stages"
+    }
+  },
+  "examples": [
+    {
+      "kicker": "Cornerstone Solution",
+      "title": "Value Pipeline",
+      "selected": 0,
+      "selectOn": "hover",
+      "stepsLabel": "Execution Steps",
+      "solvesLabel": "Challenges Solved",
+      "scope": [
+        [],
+        [],
+        []
+      ],
+      "intro": {
+        "label": "Three Stages",
+        "headline": "Protect, Stabilise, Transform",
+        "overview": "Choose a stage to see its steps and the challenges they solve."
+      },
+      "stages": [
+        {
+          "name": "Protect",
+          "headline": "Audit-Ready in One Click",
+          "overview": "Every licence and course in one record, with evidence ready for the retailer.",
+          "value": "1,300",
+          "valueLabel": "staff in one compliance record",
+          "steps": [
+            [
+              "Load all 1,300 staff records",
+              "From your HRIS, by role and site"
+            ],
+            [
+              "Migrate spreadsheets and LMS",
+              "Past training records move across"
+            ],
+            [
+              "Automate renewals and alerts",
+              "Reminders 60 days before expiry"
+            ],
+            [
+              "Rehearse the retailer audit",
+              "Evidence report built and tested early"
+            ]
+          ],
+          "solves": [
+            {
+              "today": "No single view of licences",
+              "after": "Every licence by role and site",
+              "steps": [
+                1,
+                3,
+                4
+              ]
+            },
+            {
+              "today": "Spreadsheets and a free LMS",
+              "after": "One system of record",
+              "steps": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Stabilise",
+          "headline": "One Platform, One Bramble",
+          "overview": "One onboarding path for every site, and common roles across three acquisitions.",
+          "value": "3 → 1",
+          "valueLabel": "acquisitions on one onboarding path",
+          "steps": [
+            [
+              "Set 90-Day milestones",
+              "Clear onboarding from the first week"
+            ],
+            [
+              "Align roles across acquisitions",
+              "One definition for each role"
+            ],
+            [
+              "Launch a frontline leader program",
+              "For current and new supervisors"
+            ],
+            [
+              "Run quarterly Check-Ins",
+              "Tied to safety and retention goals"
+            ]
+          ],
+          "solves": [
+            {
+              "today": "Three acquisitions, different roles",
+              "after": "Common roles and onboarding",
+              "steps": [
+                1,
+                2
+              ]
+            },
+            {
+              "today": "Untrained supervisors",
+              "after": "Leaders trained for shift outcomes",
+              "steps": [
+                3
+              ]
+            },
+            {
+              "today": "38% annual turnover",
+              "after": "Faster onboarding, visible careers",
+              "steps": [
+                1,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Transform",
+          "headline": "Robotic Sites Staffed from Within",
+          "overview": "Pathways from picker to technician, with readiness tracked before each go-live.",
+          "value": "400",
+          "valueLabel": "changing roles staffed from within",
+          "steps": [
+            [
+              "Map current and future skills",
+              "With the Operations Director"
+            ],
+            [
+              "Plan for every skill gap",
+              "Build, buy, borrow or automate"
+            ],
+            [
+              "Open technician pathways",
+              "3 months before each site goes live"
+            ],
+            [
+              "Name successors",
+              "For site manager roles"
+            ]
+          ],
+          "solves": [
+            {
+              "today": "Around 400 roles changing",
+              "after": "Readiness tracked site by site",
+              "steps": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "today": "Thin site manager bench",
+              "after": "Named successors, clear readiness",
+              "steps": [
+                4
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

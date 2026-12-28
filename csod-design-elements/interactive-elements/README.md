@@ -45,6 +45,41 @@ Elements a customer can operate inside a proposal, in the same liquid glass as [
 - **Selecting:** `data.selectOn` is `'hover'` (the default, and a click works too) or `'click'`.
 - **Sample content:** the step summaries, and which steps solve which challenge, are assumptions to confirm with the customer.
 
+## User choices (for agents)
+
+These belong to the user. An agent asks for each one before it builds, and never picks or changes one itself. They are listed under `user_choices` in [`manifest.json`](manifest.json).
+
+| Choice | Pick | Options |
+|---|---|---|
+| [`dynamic-background`](../dynamic-background/) | One | `csod-galaxy`, `csod-logo-ninja`, `csod-step-&-repeat` |
+| [`navigation-bar-ui`](../dynamic-ui-displays/navigation-bar-ui/) format | One | `pill`, `rounded-rectangle`, `directory-tree` |
+| Options in the navigation bar | Any one, any two or all three | ROI, Value, Solution |
+
+Current State, Problem and Future State always show. Leave out an option the user did not choose:
+
+```js
+const chosen = ['roi', 'solution'];   // the user's answer
+csod.mountNavBar(nav, { layout: 'pill', items: csod.mountNavBar.items.filter(i => !['roi', 'value', 'solution'].includes(i.id) || chosen.includes(i.id)) });
+```
+
+## Opening rules (for agents)
+
+[`manifest.json`](manifest.json) lists the elements and the fixed rules for what opens each one. A locked rule always opens its element, and nothing else may be opened from that trigger.
+
+| Trigger | Always opens |
+|---|---|
+| `navigation-bar-ui`, ROI option | `roi-calculator` |
+| `navigation-bar-ui`, Value option | `cost-of-inaction` |
+| `navigation-bar-ui`, Solution option | `scope-builder` |
+| `csod-roadmap-ui`, Roadmap button | `mutual-success-plan` |
+| `question-prompt-card`, when it is about ROI | `roi-calculator` (`href: "#roi-calculator"`) |
+
+1. Apply `rules` first. A navigation rule applies only when the user chose that option: without Value in the bar, `cost-of-inaction` is not added for it. Give the section that holds an element its name as its `id`, so the links and events find it.
+2. To place an element anywhere else, compare `use_when` and `avoid_when`, then check `data_constraints`.
+3. Fill every field in `required` of the element's `schema.json`. A field left out falls back to the sample content in the element.
+
+The rules live in `opens_from` in each `schema.json`. After editing one, run `node build.mjs`. It stops if a trigger does not exist or two rules claim the same one.
+
 ## Use one
 
 Copy the tags from the element's `index.html`, then:

@@ -1,0 +1,197 @@
+{
+  "description": "Interactive elements. Ask the user for every item in user_choices before building, and never choose, recommend a default or change one for them. Then apply rules: a locked rule always opens its element, and nothing else may be opened from that trigger. A navigation rule applies only when the user chose that option. use_when and avoid_when only decide whether to place an element anywhere else. Then check data_constraints and fill the fields in the element's schema.",
+  "target": "Give the section that holds an element its name as its id, such as id=\"roi-calculator\", so opens finds it.",
+  "user_choices": [
+    {
+      "choice": "dynamic-background",
+      "ask": "Which background?",
+      "pick": "one",
+      "options": [
+        "csod-galaxy",
+        "csod-logo-ninja",
+        "csod-step-&-repeat"
+      ]
+    },
+    {
+      "choice": "navigation-bar-ui",
+      "ask": "Which navigation bar format?",
+      "pick": "one",
+      "options": [
+        "pill",
+        "rounded-rectangle",
+        "directory-tree"
+      ],
+      "set": "layout"
+    },
+    {
+      "choice": "navigation-bar-options",
+      "ask": "Which of ROI, Value and Solution appear in the navigation bar?",
+      "pick": "one or more",
+      "options": [
+        "roi",
+        "value",
+        "solution"
+      ],
+      "always_shown": [
+        "current-state",
+        "problem",
+        "future-state"
+      ],
+      "set": "items",
+      "then": "Leave an option that is not chosen out of items. Its navigation rule no longer applies, so do not add its element for that rule."
+    }
+  ],
+  "rules": [
+    {
+      "element": "cost-of-inaction",
+      "trigger": "navigation-bar-ui",
+      "when": "The Value option is clicked",
+      "event": "csod:navselect",
+      "match": {
+        "id": "value"
+      },
+      "locked": true,
+      "opens": "#cost-of-inaction"
+    },
+    {
+      "element": "mutual-success-plan",
+      "trigger": "csod-roadmap-ui",
+      "when": "The Roadmap button is clicked. The event follows its loading animation",
+      "event": "csod:roadmapselect",
+      "locked": true,
+      "opens": "#mutual-success-plan"
+    },
+    {
+      "element": "roi-calculator",
+      "trigger": "navigation-bar-ui",
+      "when": "The ROI option is clicked",
+      "event": "csod:navselect",
+      "match": {
+        "id": "roi"
+      },
+      "locked": true,
+      "opens": "#roi-calculator"
+    },
+    {
+      "element": "roi-calculator",
+      "trigger": "question-prompt-card",
+      "when": "The question or its button is about ROI, return on investment or payback",
+      "set": {
+        "href": "#roi-calculator"
+      },
+      "locked": true,
+      "opens": "#roi-calculator"
+    },
+    {
+      "element": "scope-builder",
+      "trigger": "navigation-bar-ui",
+      "when": "The Solution option is clicked",
+      "event": "csod:navselect",
+      "match": {
+        "id": "solution"
+      },
+      "locked": true,
+      "opens": "#scope-builder"
+    }
+  ],
+  "elements": [
+    {
+      "name": "cost-of-inaction",
+      "title": "Cost of inaction",
+      "description": "Lets the customer move through the months without a decision and see the savings given up, on up to five graphs, with the events missed by then.",
+      "use_when": "Showing what a later decision gives up, using savings the customer has already agreed.",
+      "avoid_when": "The savings are not agreed yet (start with roi-calculator), or the message is the return on the investment.",
+      "data_constraints": [
+        "Count only the savings a decision would have brought, never the whole cost of the problem.",
+        "Every name used in a formula is a key in constants. constants is passed whole, never in part.",
+        "value is no higher than months. view is one of views.",
+        "Events later than months are left out of the display.",
+        "Use the same assumptions as roi-calculator when a proposal has both.",
+        "Say in note which dates and figures are still assumptions."
+      ],
+      "required_fields": [
+        "start",
+        "constants",
+        "drivers[{label, short, monthly}]",
+        "compare{label, value}",
+        "events[{month, label}]",
+        "note"
+      ],
+      "schema": "cost-of-inaction/schema.json",
+      "script": "cost-of-inaction/cost-of-inaction.js",
+      "preview": "cost-of-inaction/index.html"
+    },
+    {
+      "name": "mutual-success-plan",
+      "title": "Mutual success plan",
+      "description": "Shows the plan to signature as a calendar of working days, coloured by phase, with one deliverable for each phase and what each person on both sides is responsible for.",
+      "use_when": "Agreeing the next steps, dates and owners between now and a signature, worked back from a date the customer cannot move.",
+      "avoid_when": "There is no compelling event or date to work back from, or the message is the rollout after signature.",
+      "data_constraints": [
+        "event.date less lead weeks is the signature date, and the phases fill the weeks before it. Check that the first phase does not start in the past.",
+        "Phases run in order with no gap or overlap: each from is the previous to plus 1, starting at 1.",
+        "The title says 90-Day, which is 12 to 13 weeks. Change the title if the phases cover a different length.",
+        "holidays covers the public holidays where the customer works, for the whole plan.",
+        "Give roles, not personal names, unless the customer has agreed to be named."
+      ],
+      "required_fields": [
+        "event{label, date}",
+        "lead",
+        "customer",
+        "supplier",
+        "holidays",
+        "phases[{from, to, name, stage, deliverable, customer[], supplier[]}]"
+      ],
+      "schema": "mutual-success-plan/schema.json",
+      "script": "mutual-success-plan/mutual-success-plan.js",
+      "preview": "mutual-success-plan/index.html"
+    },
+    {
+      "name": "roi-calculator",
+      "title": "ROI calculator",
+      "description": "Lets the customer move their own assumptions and read the return on investment, savings, net return and payback month, with a graph and the working in a table.",
+      "use_when": "The customer asks about ROI, return, payback or the business case, and the savings can be written as formulas.",
+      "avoid_when": "The message is the cost of delaying (use cost-of-inaction), or there are no customer figures to base a saving on.",
+      "data_constraints": [
+        "inputs and invest together hold every slider. invest must include the keys subscription and setup.",
+        "Every name used in a formula is a key in inputs, invest or constants.",
+        "Every preset gives a value for each key in inputs, inside its min and max. preset is one of their names, or Custom.",
+        "constants is passed whole, never in part.",
+        "note repeats the figures used, so rewrite it for every customer.",
+        "Use the same assumptions as cost-of-inaction when a proposal has both."
+      ],
+      "required_fields": [
+        "presets",
+        "preset",
+        "inputs[{key, label, min, max, step, value, format}]",
+        "invest[{key, label, min, max, step, value, format}]",
+        "constants",
+        "drivers[{label, short, monthly}]",
+        "note"
+      ],
+      "schema": "roi-calculator/schema.json",
+      "script": "roi-calculator/roi-calculator.js",
+      "preview": "roi-calculator/index.html"
+    },
+    {
+      "name": "scope-builder",
+      "title": "Scope builder",
+      "description": "A value pipeline in three stages. The customer opens a stage, adds its execution steps to the scope, and sees which challenges those steps solve.",
+      "use_when": "Agreeing what the solution includes, step by step, and tying each step to a challenge the customer raised.",
+      "avoid_when": "The scope is already fixed, or the challenges have not been confirmed with the customer.",
+      "data_constraints": [
+        "Exactly 3 stages. The approved names are Protect, Stabilise and Transform. If they change, pass intro as well.",
+        "Each stage has 2 to 4 steps, each with a one-line summary.",
+        "solves.steps counts from 1 and never passes the number of steps in that stage.",
+        "today is a challenge the customer has raised. Do not write one for them.",
+        "Leave selected at 0 and scope empty, so it opens with nothing selected."
+      ],
+      "required_fields": [
+        "stages[{name, headline, overview, value, valueLabel, steps[[name, summary]], solves[{today, after, steps[]}]}]"
+      ],
+      "schema": "scope-builder/schema.json",
+      "script": "scope-builder/scope-builder.js",
+      "preview": "scope-builder/index.html"
+    }
+  ]
+}
