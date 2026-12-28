@@ -54,6 +54,7 @@ const manifest = {
   steps: [
     'Ask the user every question in user_choices. Never pick, suggest a default for, or change an answer.',
     'Apply opening_rules. A locked rule always opens its element, and a navigation rule applies only when the user chose that option.',
+    'Put everything in navigation.always_include in every proposal: the Cornerstone logo pill and the Roadmap button. This is fixed, so do not ask.',
     'For the rest of the content, choose from cards and interactive_elements by comparing the customer\'s brief with use_when and avoid_when.',
     'Open the schema of each chosen element. Meet its data_constraints and fill its fields from the brief. For a card, run check(name, data) and fix whatever it returns.',
     'Load the files in load_order, then the files of each chosen element, once each.'
@@ -69,9 +70,9 @@ const manifest = {
   navigation: {
     mount: 'csod.mountNavBar(el, { layout, items })', layout: 'the format the user chose',
     items: 'csod.mountNavBar.items, without the options the user did not choose', selected: 'csod:navselect, with e.detail.id', position: 'Top right, unless the user says otherwise.',
-    companions: [
-      { name: 'csod-roadmap-ui', what: 'The Roadmap button, top left. It opens mutual-success-plan.', css: NAV + 'csod-roadmap-ui/csod-roadmap.css', js: NAV + 'csod-roadmap-ui/csod-roadmap.js', mount: "csod.mountRoadmap(el, { layout: 'pill' })", layouts: ['pill', 'rounded-rectangle'] },
-      { name: 'csod-product-ui', what: 'The Cornerstone logo pill, top centre. It opens Learn+, Elevate+ and Intelligence+.', css: NAV + 'csod-product-ui/csod-product-ui.css', js: NAV + 'csod-product-ui/csod-product-ui.js', mount: 'csod.mountProductPill(el)', position: 'position:fixed; top:20px; left:50%; transform:translateX(-50%)', check: 'With all six options in a top-right bar, the two overlap on windows narrower than about 1360px. Make sure they do not touch at the width you build for.' }
+    always_include: [
+      { name: 'csod-roadmap-ui', required: true, what: 'The Roadmap button, top left. It opens mutual-success-plan, so every proposal needs that element too.', css: NAV + 'csod-roadmap-ui/csod-roadmap.css', js: NAV + 'csod-roadmap-ui/csod-roadmap.js', mount: "csod.mountRoadmap(el, { layout: 'pill' })", layouts: ['pill', 'rounded-rectangle'] },
+      { name: 'csod-product-ui', required: true, what: 'The Cornerstone logo pill, top centre. It opens Learn+, Elevate+ and Intelligence+.', css: NAV + 'csod-product-ui/csod-product-ui.css', js: NAV + 'csod-product-ui/csod-product-ui.js', mount: 'csod.mountProductPill(el)', position: 'position:fixed; top:20px; left:50%; transform:translateX(-50%)', narrow: 'A top-right bar with all six options meets the pill on windows narrower than 1400px. Never leave the pill out: set the bar to top:84px at those widths, so it sits below the pill.' }
     ]
   },
   look: { options: ['light', 'dark', 'clean'], use: 'Use light on the dynamic backgrounds, because dark turns grey on them. Use clean on a plain page.' },
