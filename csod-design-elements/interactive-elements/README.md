@@ -7,11 +7,13 @@ Elements a customer can operate inside a proposal, in the same liquid glass as [
 | [`roi-calculator/`](roi-calculator/) | Eight assumptions, three presets, a 1 to 3 year horizon, and whether admin time counts | Return on Investment, Net Return and Paid Back, with a graph and the working in a table |
 | [`cost-of-inaction/`](cost-of-inaction/) | The months without a decision, which savings count, and five graphs | Savings given up by deciding later, and what is missed by then |
 | [`mutual-success-plan/`](mutual-success-plan/) | Four phases, from a navigation bar or the calendar itself | What each phase delivers, when it ends, and who does what on both sides |
+| [`scope-builder/`](scope-builder/) | Three stages (Protect, Stabilise, Transform) and the execution steps in each | What is in scope, and which challenges it solves |
 
 **Previews** (add `?full` to hide the design panel):
 - https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/interactive-elements/roi-calculator/
 - https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/interactive-elements/cost-of-inaction/
 - https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/interactive-elements/mutual-success-plan/
+- https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/interactive-elements/scope-builder/
 
 ## roi-calculator
 
@@ -33,6 +35,15 @@ Elements a customer can operate inside a proposal, in the same liquid glass as [
 - **Calendar:** one square for each working day, coloured by phase. The close date is the solid square, labelled by `data.signDay`.
 - **Selecting:** `data.selectOn` is `'hover'` (the default, and a click works too) or `'click'`. `data.selected` opens first.
 - **Sample content:** the audit date, the 14 weeks to go live, the stage names and the expectations are assumptions to confirm with the customer.
+
+## scope-builder
+
+- **Stages:** each item in `data.stages` has a `name`, `headline`, `overview`, a figure (`value`, `valueLabel`), its `steps` as `[name, summary]`, and `solves`, a list of `{ today, after, steps }`. An optional `color` replaces the default accent.
+- **Challenges:** one is crossed out once every step in its `steps` list (counted from 1) is in scope. Until then it shows how many are missing.
+- **Opening state:** nothing is selected. `data.selected` opens a stage first (from 1), `data.scope` starts with steps in scope (one list for each stage), and `data.intro` is the callout shown until a stage is chosen.
+- **Soft blur:** the stages away from the pointer blur. `focusBlur`, `focusFade` and `focusTime` set how much and how fast; `focusBlur: 0` with `focusFade: 0` turns it off.
+- **Selecting:** `data.selectOn` is `'hover'` (the default, and a click works too) or `'click'`.
+- **Sample content:** the step summaries, and which steps solve which challenge, are assumptions to confirm with the customer.
 
 ## Use one
 
