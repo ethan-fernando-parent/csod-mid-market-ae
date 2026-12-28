@@ -8,7 +8,7 @@ The source document is unchanged. The stylesheets whose header says so were extr
 
 ## For agents: start here
 
-Read [`manifest.json`](manifest.json) first. It holds the choices to put to the user (opening logo, background, navigation bar format, and which of ROI, Value and Solution show), the fixed rules for what opens each interactive element, when to use every card, and the files to load, in order.
+Read [`manifest.json`](manifest.json) first. It holds the choices to put to the user (opening logo, background, navigation bar format, and which of ROI, Value and Solution show), the fixed rules (the Cornerstone logo pill and the Roadmap button are in every proposal, and what opens each interactive element), when to use every card, and the files to load, in order.
 
 It is generated from the manifests inside the folders. After changing one of those, run `node build.mjs` here. `node build.mjs --check` says whether anything is out of date.
 
