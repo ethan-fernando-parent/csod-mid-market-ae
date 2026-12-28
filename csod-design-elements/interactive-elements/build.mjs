@@ -28,8 +28,11 @@ for (const e of readdirSync(here, { withFileTypes: true }).filter(e => e.isDirec
 const list = (p, re, what) => { const all = [...readFileSync(p, 'utf8').matchAll(re)].map(m => m[1]); if (!all.length) throw new Error('no ' + what + ' found'); return all; };
 const navJs = SOURCE['navigation-bar-ui'], opensNav = rules.filter(r => r.trigger === 'navigation-bar-ui').map(r => r.match.id);
 const chapters = list(navJs, /\{ id: '([\w-]+)', label:/g, 'navigation options'), optional = chapters.filter(c => opensNav.includes(c));
+const folders = p => readdirSync(join(here, p), { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name).sort();
 const user_choices = [
-  { choice: 'dynamic-background', ask: 'Which background?', pick: 'one', options: readdirSync(join(here, '../dynamic-background'), { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name).sort() },
+  { choice: 'logo-INT', ask: 'Which logo animation opens the page?', pick: 'one', options: folders('../logo-INT'),
+    then: 'It is the opening screen of the HTML: it plays first, over everything, then reveals the page. Use only the chosen one. Set it up as in its index.html.' },
+  { choice: 'dynamic-background', ask: 'Which background?', pick: 'one', options: folders('../dynamic-background') },
   { choice: 'navigation-bar-ui', ask: 'Which navigation bar format?', pick: 'one', options: list(navJs, /^    '(pill|rounded-rectangle|directory-tree)': \{/gm, 'navigation formats'), set: 'layout' },
   { choice: 'navigation-bar-options', ask: 'Which of ROI, Value and Solution appear in the navigation bar?', pick: 'one or more', options: optional, always_shown: chapters.filter(c => !optional.includes(c)), set: 'items',
     then: 'Leave an option that is not chosen out of items. Its navigation rule no longer applies, so do not add its element for that rule.' }

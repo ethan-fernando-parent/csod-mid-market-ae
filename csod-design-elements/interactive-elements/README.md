@@ -51,6 +51,7 @@ These belong to the user. An agent asks for each one before it builds, and never
 
 | Choice | Pick | Options |
 |---|---|---|
+| [`logo-INT`](../logo-INT/), the opening screen of the HTML | One | `csod-parent-home`, `csod-click-to-expand` |
 | [`dynamic-background`](../dynamic-background/) | One | `csod-galaxy`, `csod-logo-ninja`, `csod-step-&-repeat` |
 | [`navigation-bar-ui`](../dynamic-ui-displays/navigation-bar-ui/) format | One | `pill`, `rounded-rectangle`, `directory-tree` |
 | Options in the navigation bar | Any one, any two or all three | ROI, Value, Solution |
