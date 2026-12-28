@@ -3,6 +3,16 @@
   "target": "Give the section that holds an element its name as its id, such as id=\"roi-calculator\", so opens finds it.",
   "user_choices": [
     {
+      "choice": "logo-INT",
+      "ask": "Which logo animation opens the page?",
+      "pick": "one",
+      "options": [
+        "csod-click-to-expand",
+        "csod-parent-home"
+      ],
+      "then": "It is the opening screen of the HTML: it plays first, over everything, then reveals the page. Use only the chosen one. Set it up as in its index.html."
+    },
+    {
       "choice": "dynamic-background",
       "ask": "Which background?",
       "pick": "one",
