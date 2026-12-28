@@ -15,7 +15,7 @@ Full-screen, slow-moving backgrounds for proposal pages, all built from the exac
 Each background mounts into any positioned box and returns `{ destroy }`:
 
 ```html
-<link rel="stylesheet" href="design/brand-tokens.css">
+<link rel="stylesheet" href="branded-assets/design/brand-tokens.css">
 <link rel="stylesheet" href="dynamic-background/csod-galaxy/csod-galaxy.css">
 <div id="bg" style="position:fixed;inset:0;z-index:0" aria-hidden="true"></div>
 <script src="dynamic-background/csod-galaxy/csod-galaxy.js"></script>

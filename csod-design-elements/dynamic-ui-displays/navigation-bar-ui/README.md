@@ -27,7 +27,7 @@ The three bar formats run on one shared component, `navigation-bar-ui.js` and `n
 ## Using it
 
 ```html
-<link rel="stylesheet" href="design/brand-tokens.css">
+<link rel="stylesheet" href="branded-assets/design/brand-tokens.css">
 <link rel="stylesheet" href="display-cards-stack/container-library/liquid-controls.css">
 <link rel="stylesheet" href="dynamic-ui-displays/csod-liquid-glass-ui/csod-liquid-glass.css">
 <link rel="stylesheet" href="dynamic-ui-displays/navigation-bar-ui/navigation-bar-ui.css">

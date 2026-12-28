@@ -1,6 +1,6 @@
 /* csod-step-&-repeat (v3): halftone field of clear glass logomarks, a gentle heartbeat in the
    frame and the v2 warm orange hue. Built by csod-step-and-repeat.js; see its header.
-   Needs design/brand-tokens.css for var(--p). */
+   Needs branded-assets/design/brand-tokens.css for var(--p). */
 
 .snr{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:var(--p,#F9F6F4)}
 

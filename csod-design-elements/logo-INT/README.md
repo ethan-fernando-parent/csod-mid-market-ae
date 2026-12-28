@@ -10,7 +10,7 @@ Branded logo preloaders that play before a page appears. Each one draws the logo
 ## Using them
 
 ```html
-<link rel="stylesheet" href="design/brand-tokens.css">
+<link rel="stylesheet" href="branded-assets/design/brand-tokens.css">
 
 <!-- csod-parent-home: copy the #intro / #wipe / #skip markup from csod-parent-home/index.html -->
 <link rel="stylesheet" href="logo-INT/csod-parent-home/logo-preloader.css">
