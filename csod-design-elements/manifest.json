@@ -1,9 +1,10 @@
 {
   "description": "Start here. The Cornerstone proposal elements: what the user chooses, what opens what, and every element with how to load it. Paths are relative to this folder.",
   "steps": [
-    "Ask the user every question in user_choices. Never pick, suggest a default for, or change an answer.",
+    "Ask the user every question in user_choices, every time you build, even for the same customer. Never reuse an earlier answer, and never pick, suggest a default for, or change one.",
     "Apply opening_rules. A locked rule always opens its element, and a navigation rule applies only when the user chose that option.",
     "Put everything in navigation.always_include in every proposal: the Cornerstone logo pill and the Roadmap button. This is fixed, so do not ask.",
+    "Give each chapter its own page, as set out in pages. Never build the proposal as one long scroll.",
     "For the rest of the content, choose from cards and interactive_elements by comparing the customer's brief with use_when and avoid_when.",
     "Open the schema of each chosen element. Meet its data_constraints and fill its fields from the brief. For a card, run check(name, data) and fix whatever it returns.",
     "Load the files in load_order, then the files of each chosen element, once each."
@@ -230,6 +231,18 @@
         "narrow": "A top-right bar with all six options meets the pill on windows narrower than 1400px. Never leave the pill out: set the bar to top:84px at those widths, so it sits below the pill."
       }
     ]
+  },
+  "pages": {
+    "rule": "Each chapter is its own page and only one page shows at a time. The navigation bar switches between them. This is fixed, so do not ask.",
+    "chapters": "One page for each option in the navigation bar, in the bar's order: Current State, Problem and Future State, then the options the user chose. mutual-success-plan is one more page, opened by the Roadmap button.",
+    "start": "Open on Current State once the opening logo has finished.",
+    "switching": [
+      "On csod:navselect, show the page for e.detail.id, hide the others with the hidden attribute, and go to the top of the page.",
+      "On csod:roadmapselect, show the mutual-success-plan page.",
+      "When a link such as #roi-calculator is clicked, show the page that holds that element, and call select(id) on the navigation bar so it matches.",
+      "Mount an element the first time its page is shown, because the glass cannot measure a hidden page. Then keep it, so the customer's changes are still there when they come back."
+    ],
+    "length": "A page may scroll when its content is taller than the window, but it never runs on into the next chapter."
   },
   "look": {
     "options": [
