@@ -6,6 +6,12 @@ The design elements from the **v8 panel document** (`../csod-panel-document/corn
 
 The source document is unchanged. The stylesheets whose header says so were extracted from it rule by rule, in source order, by `tools/extract_elements.py`. The document was built in revision passes where later rules override earlier ones, so nothing was rewritten by hand.
 
+## For agents: start here
+
+Read [`manifest.json`](manifest.json) first. It holds the choices to put to the user (opening logo, background, navigation bar format, and which of ROI, Value and Solution show), the fixed rules for what opens each interactive element, when to use every card, and the files to load, in order.
+
+It is generated from the manifests inside the folders. After changing one of those, run `node build.mjs` here. `node build.mjs --check` says whether anything is out of date.
+
 ## Folders
 
 | Folder | Contents |

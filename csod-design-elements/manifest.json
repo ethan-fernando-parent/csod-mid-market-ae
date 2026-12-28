@@ -1,0 +1,551 @@
+{
+  "description": "Start here. The Cornerstone proposal elements: what the user chooses, what opens what, and every element with how to load it. Paths are relative to this folder.",
+  "steps": [
+    "Ask the user every question in user_choices. Never pick, suggest a default for, or change an answer.",
+    "Apply opening_rules. A locked rule always opens its element, and a navigation rule applies only when the user chose that option.",
+    "For the rest of the content, choose from cards and interactive_elements by comparing the customer's brief with use_when and avoid_when.",
+    "Open the schema of each chosen element. Meet its data_constraints and fill its fields from the brief. For a card, run check(name, data) and fix whatever it returns.",
+    "Load the files in load_order, then the files of each chosen element, once each."
+  ],
+  "content": "Every example and default is sample content for a fictional customer. An interactive element shows its sample for any field left out, so fill them all. Do not invent a customer figure, name or date: ask for it, or mark it as an assumption.",
+  "user_choices": [
+    {
+      "choice": "logo-INT",
+      "ask": "Which logo animation opens the page?",
+      "pick": "one",
+      "options": [
+        {
+          "name": "csod-click-to-expand",
+          "looks_like": "Waits for a click: the glass logo makes one 3D turn, opens into the full logo, then an orange wipe reveals the page.",
+          "css": [
+            "logo-INT/csod-click-to-expand/csod-click-to-expand.css"
+          ],
+          "js": [
+            "logo-INT/csod-click-to-expand/csod-click-to-expand.js"
+          ],
+          "call": "csod.playClickToExpand({ onReveal, onDone })",
+          "preview": "logo-INT/csod-click-to-expand/index.html"
+        },
+        {
+          "name": "csod-parent-home",
+          "looks_like": "Plays by itself: the logomark pops in, the wordmark slides out and back, then an orange wipe reveals the page.",
+          "css": [
+            "logo-INT/csod-parent-home/logo-preloader.css"
+          ],
+          "js": [
+            "logo-INT/csod-parent-home/logo-preloader.js"
+          ],
+          "markup": "Copy #intro, #wipe and #skip from its index.html, as the first elements in body.",
+          "call": "csod.playLogoPreloader({ onReveal, onDone })",
+          "preview": "logo-INT/csod-parent-home/index.html"
+        }
+      ],
+      "then": "It is the opening screen of the HTML: it plays first, over everything, then reveals the page. Use only the chosen one. Set it up as in its index.html."
+    },
+    {
+      "choice": "dynamic-background",
+      "ask": "Which background?",
+      "pick": "one",
+      "options": [
+        {
+          "name": "csod-galaxy",
+          "looks_like": "Three glass ribbons of fine lines rise as one wave, with logomark glimmers.",
+          "css": [
+            "dynamic-background/csod-galaxy/csod-galaxy.css"
+          ],
+          "js": [
+            "dynamic-background/csod-galaxy/csod-galaxy.js"
+          ],
+          "call": "csod.mountGalaxy(el)",
+          "preview": "dynamic-background/csod-galaxy/index.html"
+        },
+        {
+          "name": "csod-logo-ninja",
+          "looks_like": "Soft warm shapes drift behind 3D glass logomarks that turn slowly.",
+          "css": [
+            "dynamic-background/csod-logo-ninja/csod-logo-ninja.css"
+          ],
+          "js": [
+            "dynamic-background/csod-logo-ninja/csod-logo-ninja.js"
+          ],
+          "call": "csod.mountLogoNinja(el)",
+          "preview": "dynamic-background/csod-logo-ninja/index.html"
+        },
+        {
+          "name": "csod-step-&-repeat",
+          "looks_like": "A grid of glass logomarks grows toward the edges, with a gentle ripple.",
+          "css": [
+            "dynamic-background/csod-step-&-repeat/csod-step-and-repeat.css"
+          ],
+          "js": [
+            "dynamic-background/csod-step-&-repeat/csod-step-and-repeat.js"
+          ],
+          "call": "csod.mountStepRepeat(el)",
+          "preview": "dynamic-background/csod-step-&-repeat/index.html"
+        }
+      ]
+    },
+    {
+      "choice": "navigation-bar-ui",
+      "ask": "Which navigation bar format?",
+      "pick": "one",
+      "options": [
+        {
+          "name": "pill",
+          "looks_like": "A floating capsule with short dividers.",
+          "preview": "dynamic-ui-displays/navigation-bar-ui/pill-bar-ui/index.html"
+        },
+        {
+          "name": "rounded-rectangle",
+          "looks_like": "The same bar with squared-off corners.",
+          "preview": "dynamic-ui-displays/navigation-bar-ui/rounded-rectangle-bar-ui/index.html"
+        },
+        {
+          "name": "directory-tree",
+          "looks_like": "A vertical panel with each chapter as a folder.",
+          "preview": "dynamic-ui-displays/navigation-bar-ui/directory-tree-ui/index.html"
+        }
+      ],
+      "set": "layout"
+    },
+    {
+      "choice": "navigation-bar-options",
+      "ask": "Which of ROI, Value and Solution appear in the navigation bar?",
+      "pick": "one or more",
+      "options": [
+        "roi",
+        "value",
+        "solution"
+      ],
+      "always_shown": [
+        "current-state",
+        "problem",
+        "future-state"
+      ],
+      "set": "items",
+      "then": "Leave an option that is not chosen out of items. Its navigation rule no longer applies, so do not add its element for that rule."
+    }
+  ],
+  "opening_rules": {
+    "target": "Give the section that holds an element its name as its id, such as id=\"roi-calculator\", so opens finds it.",
+    "rules": [
+      {
+        "element": "cost-of-inaction",
+        "trigger": "navigation-bar-ui",
+        "when": "The Value option is clicked",
+        "event": "csod:navselect",
+        "match": {
+          "id": "value"
+        },
+        "locked": true,
+        "opens": "#cost-of-inaction"
+      },
+      {
+        "element": "mutual-success-plan",
+        "trigger": "csod-roadmap-ui",
+        "when": "The Roadmap button is clicked. The event follows its loading animation",
+        "event": "csod:roadmapselect",
+        "locked": true,
+        "opens": "#mutual-success-plan"
+      },
+      {
+        "element": "roi-calculator",
+        "trigger": "navigation-bar-ui",
+        "when": "The ROI option is clicked",
+        "event": "csod:navselect",
+        "match": {
+          "id": "roi"
+        },
+        "locked": true,
+        "opens": "#roi-calculator"
+      },
+      {
+        "element": "roi-calculator",
+        "trigger": "question-prompt-card",
+        "when": "The question or its button is about ROI, return on investment or payback",
+        "set": {
+          "href": "#roi-calculator"
+        },
+        "locked": true,
+        "opens": "#roi-calculator"
+      },
+      {
+        "element": "scope-builder",
+        "trigger": "navigation-bar-ui",
+        "when": "The Solution option is clicked",
+        "event": "csod:navselect",
+        "match": {
+          "id": "solution"
+        },
+        "locked": true,
+        "opens": "#scope-builder"
+      }
+    ]
+  },
+  "load_order": {
+    "css": [
+      "design/brand-tokens.css",
+      "display-cards-stack/container-library/liquid-controls.css",
+      "display-cards-stack/container-library/container-library.css",
+      "dynamic-ui-displays/csod-liquid-glass-ui/csod-liquid-glass.css",
+      "dynamic-ui-displays/navigation-bar-ui/navigation-bar-ui.css"
+    ],
+    "js": [
+      "display-cards-stack/container-library/liquid-controls.js",
+      "display-cards-stack/container-library/container-library.js",
+      "display-cards-stack/container-library/stat-container-cards/stat-container-cards.js",
+      "dynamic-ui-displays/csod-liquid-glass-ui/csod-liquid-glass.js",
+      "dynamic-ui-displays/navigation-bar-ui/navigation-bar-ui.js"
+    ],
+    "then": "A card set's js, then the card's js. interactive_elements css and js, then the element's own. The chosen logo and background."
+  },
+  "navigation": {
+    "mount": "csod.mountNavBar(el, { layout, items })",
+    "layout": "the format the user chose",
+    "items": "csod.mountNavBar.items, without the options the user did not choose",
+    "selected": "csod:navselect, with e.detail.id",
+    "position": "Top right, unless the user says otherwise.",
+    "companions": [
+      {
+        "name": "csod-roadmap-ui",
+        "what": "The Roadmap button, top left. It opens mutual-success-plan.",
+        "css": "dynamic-ui-displays/navigation-bar-ui/csod-roadmap-ui/csod-roadmap.css",
+        "js": "dynamic-ui-displays/navigation-bar-ui/csod-roadmap-ui/csod-roadmap.js",
+        "mount": "csod.mountRoadmap(el, { layout: 'pill' })",
+        "layouts": [
+          "pill",
+          "rounded-rectangle"
+        ]
+      },
+      {
+        "name": "csod-product-ui",
+        "what": "The Cornerstone logo pill, top centre. It opens Learn+, Elevate+ and Intelligence+.",
+        "css": "dynamic-ui-displays/navigation-bar-ui/csod-product-ui/csod-product-ui.css",
+        "js": "dynamic-ui-displays/navigation-bar-ui/csod-product-ui/csod-product-ui.js",
+        "mount": "csod.mountProductPill(el)",
+        "position": "position:fixed; top:20px; left:50%; transform:translateX(-50%)",
+        "check": "With all six options in a top-right bar, the two overlap on windows narrower than about 1360px. Make sure they do not touch at the width you build for."
+      }
+    ]
+  },
+  "look": {
+    "options": [
+      "light",
+      "dark",
+      "clean"
+    ],
+    "use": "Use light on the dynamic backgrounds, because dark turns grey on them. Use clean on a plain page."
+  },
+  "cards": [
+    {
+      "set": "text-container-card",
+      "holds": "Written content: statements, questions, findings.",
+      "js": [
+        "display-cards-stack/container-library/text-container-card/schemas.js",
+        "display-cards-stack/container-library/text-container-card/text-container-card.js"
+      ],
+      "mount": "csod.textCards.mount(el, name, data, { look })",
+      "check": "csod.textCards.check(name, data)",
+      "cards": [
+        {
+          "name": "accordion-card",
+          "use_when": "Holding 3-8 headed passages where readers need only some of the detail at a time.",
+          "avoid_when": "Everything must be visible at once, printed, or compared across items.",
+          "schema": "display-cards-stack/container-library/text-container-card/accordion-card/schema.json",
+          "js": "display-cards-stack/container-library/text-container-card/accordion-card/accordion-card.js"
+        },
+        {
+          "name": "answer-finder-card",
+          "use_when": "Letting readers search a list of 5 or more question-and-answer or requirement-and-response pairs.",
+          "avoid_when": "The list is short enough to read in full.",
+          "schema": "display-cards-stack/container-library/text-container-card/answer-finder-card/schema.json",
+          "js": "display-cards-stack/container-library/text-container-card/answer-finder-card/answer-finder-card.js"
+        },
+        {
+          "name": "callout-card",
+          "use_when": "Giving one conclusion of 1-2 sentences the whole container, with at most one or two phrases emphasised.",
+          "avoid_when": "More than one message competes for attention, or the statement needs a visual to be believed.",
+          "schema": "display-cards-stack/container-library/text-container-card/callout-card/schema.json",
+          "js": "display-cards-stack/container-library/text-container-card/callout-card/callout-card.js"
+        },
+        {
+          "name": "decision-prompt-card",
+          "use_when": "Asking one closed question with 2-3 possible answers, each with its own response.",
+          "avoid_when": "The question is open-ended, or the response does not depend on the answer.",
+          "schema": "display-cards-stack/container-library/text-container-card/decision-prompt-card/schema.json",
+          "js": "display-cards-stack/container-library/text-container-card/decision-prompt-card/decision-prompt-card.js"
+        },
+        {
+          "name": "hero-statement-card",
+          "use_when": "Opening a document or section with one subject, a short description and 2-4 figures that size it.",
+          "avoid_when": "The section needs an argument or comparison, or no sizing figures exist.",
+          "schema": "display-cards-stack/container-library/text-container-card/hero-statement-card/schema.json",
+          "js": "display-cards-stack/container-library/text-container-card/hero-statement-card/hero-statement-card.js"
+        },
+        {
+          "name": "question-prompt-card",
+          "use_when": "Closing a section with one open question and a single link to the next action.",
+          "avoid_when": "The answer should be captured or answered in place (use decision-prompt-card instead).",
+          "schema": "display-cards-stack/container-library/text-container-card/question-prompt-card/schema.json",
+          "js": "display-cards-stack/container-library/text-container-card/question-prompt-card/question-prompt-card.js"
+        },
+        {
+          "name": "split-thesis-card",
+          "use_when": "Setting one question beside the short paragraph that answers it, under a section title.",
+          "avoid_when": "The argument needs more than one paragraph, or no question frames it.",
+          "schema": "display-cards-stack/container-library/text-container-card/split-thesis-card/schema.json",
+          "js": "display-cards-stack/container-library/text-container-card/split-thesis-card/split-thesis-card.js"
+        },
+        {
+          "name": "tab-bar-card",
+          "use_when": "Moving through 3-5 short chapters inside one container with a persistent bar along the bottom.",
+          "avoid_when": "Chapters are long, or readers need to see them side by side.",
+          "schema": "display-cards-stack/container-library/text-container-card/tab-bar-card/schema.json",
+          "js": "display-cards-stack/container-library/text-container-card/tab-bar-card/tab-bar-card.js"
+        },
+        {
+          "name": "tabs-card",
+          "use_when": "Showing 2-5 alternate versions of the same message, one per audience or perspective.",
+          "avoid_when": "Readers need to compare the versions side by side.",
+          "schema": "display-cards-stack/container-library/text-container-card/tabs-card/schema.json",
+          "js": "display-cards-stack/container-library/text-container-card/tabs-card/tabs-card.js"
+        },
+        {
+          "name": "text-columns-card",
+          "use_when": "Presenting 2-4 parallel points of similar length and equal weight, each with a short heading.",
+          "avoid_when": "Points happen in order, differ widely in length, or number more than 4.",
+          "schema": "display-cards-stack/container-library/text-container-card/text-columns-card/schema.json",
+          "js": "display-cards-stack/container-library/text-container-card/text-columns-card/text-columns-card.js"
+        }
+      ]
+    },
+    {
+      "set": "stat-container-cards",
+      "holds": "Charts and comparisons.",
+      "js": [
+        "display-cards-stack/container-library/stat-container-cards/schemas.js"
+      ],
+      "mount": "csod.statCards.mount(el, name, data, { look })",
+      "check": "csod.statCards.check(name, data)",
+      "cards": [
+        {
+          "name": "bullet-graph-card",
+          "use_when": "Measuring a single actual value against qualitative performance ranges (e.g. low, mid, high) and a discrete target threshold marker.",
+          "avoid_when": "Showing multi-period historical trends or categorical breakdowns without a target.",
+          "schema": "display-cards-stack/container-library/stat-container-cards/bullet-graph-card/schema.json",
+          "js": "display-cards-stack/container-library/stat-container-cards/bullet-graph-card/bullet-graph-card.js"
+        },
+        {
+          "name": "butterfly-bar-card",
+          "use_when": "Comparing two opposing cohorts, paired metrics, or actual-vs-variance distributions mirrored left and right around a shared central axis.",
+          "avoid_when": "More than two cohorts exist or categories do not share a comparable scale.",
+          "schema": "display-cards-stack/container-library/stat-container-cards/butterfly-bar-card/schema.json",
+          "js": "display-cards-stack/container-library/stat-container-cards/butterfly-bar-card/butterfly-bar-card.js"
+        },
+        {
+          "name": "clustered-column-chart-card",
+          "use_when": "Comparing 2-3 related numeric series side-by-side across the same discrete categories.",
+          "avoid_when": "More than 6 categories or long text labels.",
+          "schema": "display-cards-stack/container-library/stat-container-cards/clustered-column-chart-card/schema.json",
+          "js": "display-cards-stack/container-library/stat-container-cards/clustered-column-chart-card/clustered-column-chart-card.js"
+        },
+        {
+          "name": "column-chart-card",
+          "use_when": "Showing a single numeric series across discrete time periods or short categorical labels (3-7 bars).",
+          "avoid_when": "Long labels or multi-series side-by-side comparisons.",
+          "schema": "display-cards-stack/container-library/stat-container-cards/column-chart-card/schema.json",
+          "js": "display-cards-stack/container-library/stat-container-cards/column-chart-card/column-chart-card.js"
+        },
+        {
+          "name": "donut-chart-card",
+          "use_when": "Showing part-to-whole proportions (2-5 categories) while surfacing a single headline summary metric inside the center cutout.",
+          "avoid_when": "More than 5 categories, multi-series comparisons, or when no meaningful center KPI exists.",
+          "schema": "display-cards-stack/container-library/stat-container-cards/donut-chart-card/schema.json",
+          "js": "display-cards-stack/container-library/stat-container-cards/donut-chart-card/donut-chart-card.js"
+        },
+        {
+          "name": "funding-bar-card",
+          "use_when": "Displaying proportional allocation of a fixed numeric total across named segments or phases.",
+          "avoid_when": "Unrelated values that do not share a parent total.",
+          "schema": "display-cards-stack/container-library/stat-container-cards/funding-bar-card/schema.json",
+          "js": "display-cards-stack/container-library/stat-container-cards/funding-bar-card/funding-bar-card.js"
+        },
+        {
+          "name": "funnel-card",
+          "use_when": "Showing sequential, decreasing progression across ordered stages where each stage is a subset of the previous.",
+          "avoid_when": "Independent categories that do not flow sequentially.",
+          "schema": "display-cards-stack/container-library/stat-container-cards/funnel-card/schema.json",
+          "js": "display-cards-stack/container-library/stat-container-cards/funnel-card/funnel-card.js"
+        },
+        {
+          "name": "horizontal-bar-chart-card",
+          "use_when": "Ranking a single numeric series across categories, especially when labels are long.",
+          "avoid_when": "Showing continuous change over time.",
+          "schema": "display-cards-stack/container-library/stat-container-cards/horizontal-bar-chart-card/schema.json",
+          "js": "display-cards-stack/container-library/stat-container-cards/horizontal-bar-chart-card/horizontal-bar-chart-card.js"
+        },
+        {
+          "name": "inline-sparklines-card",
+          "use_when": "Embedding an ultra-compact, axis-free trend curve directly inside a metric pill, KPI header, or table row to show quick directional momentum.",
+          "avoid_when": "Exact intermediate values, axis ticks, or multi-series comparisons are needed.",
+          "schema": "display-cards-stack/container-library/stat-container-cards/inline-sparklines-card/schema.json",
+          "js": "display-cards-stack/container-library/stat-container-cards/inline-sparklines-card/inline-sparklines-card.js"
+        },
+        {
+          "name": "line-chart-card",
+          "use_when": "Tracking continuous trends, trajectories, or rates of change across ordered time intervals (1-4 series).",
+          "avoid_when": "Unordered categories or more than 4-5 overlapping series.",
+          "schema": "display-cards-stack/container-library/stat-container-cards/line-chart-card/schema.json",
+          "js": "display-cards-stack/container-library/stat-container-cards/line-chart-card/line-chart-card.js"
+        },
+        {
+          "name": "lollipop-card",
+          "use_when": "Comparing many categories (8-15+) or tightly clustered values where thin stems reduce visual clutter.",
+          "avoid_when": "Only 2-3 summary values where bolder visual weight is preferred.",
+          "schema": "display-cards-stack/container-library/stat-container-cards/lollipop-card/schema.json",
+          "js": "display-cards-stack/container-library/stat-container-cards/lollipop-card/lollipop-card.js"
+        },
+        {
+          "name": "multi-line-chart-card",
+          "use_when": "Comparing continuous trends, trajectories, or rates of change across 2-4 related series over the same ordered time intervals.",
+          "avoid_when": "Unordered categories or more than 4-5 overlapping lines (use small-multiples-card instead).",
+          "schema": "display-cards-stack/container-library/stat-container-cards/multi-line-chart-card/schema.json",
+          "js": "display-cards-stack/container-library/stat-container-cards/multi-line-chart-card/multi-line-chart-card.js"
+        },
+        {
+          "name": "pie-chart-card",
+          "use_when": "Showing simple part-to-whole proportions of a single total across 2-5 distinct categories.",
+          "avoid_when": "More than 5 categories, values that are very close in size, or data that does not sum to 100%.",
+          "schema": "display-cards-stack/container-library/stat-container-cards/pie-chart-card/schema.json",
+          "js": "display-cards-stack/container-library/stat-container-cards/pie-chart-card/pie-chart-card.js"
+        },
+        {
+          "name": "sankey-card",
+          "use_when": "Visualizing volume, flow, or redistribution moving from source nodes through intermediate stages to destination nodes.",
+          "avoid_when": "No quantitative transfer occurs between nodes or there are too many crossing links to remain readable.",
+          "schema": "display-cards-stack/container-library/stat-container-cards/sankey-card/schema.json",
+          "js": "display-cards-stack/container-library/stat-container-cards/sankey-card/sankey-card.js"
+        },
+        {
+          "name": "slope-and-dumbbell-card",
+          "use_when": "Highlighting the magnitude and direction of change (delta) between exactly two states, points in time, or groups across multiple items.",
+          "avoid_when": "More than two states/time points exist (use multi-line-chart or small-multiples-card instead).",
+          "schema": "display-cards-stack/container-library/stat-container-cards/slope-and-dumbbell-card/schema.json",
+          "js": "display-cards-stack/container-library/stat-container-cards/slope-and-dumbbell-card/slope-and-dumbbell-card.js"
+        },
+        {
+          "name": "small-multiples-card",
+          "use_when": "Comparing the same metric or trend across multiple parallel segments (4-8+) on a shared, synchronized scale.",
+          "avoid_when": "Only 1-2 segments exist.",
+          "schema": "display-cards-stack/container-library/stat-container-cards/small-multiples-card/schema.json",
+          "js": "display-cards-stack/container-library/stat-container-cards/small-multiples-card/small-multiples-card.js"
+        },
+        {
+          "name": "split-card",
+          "use_when": "Dividing a single container into two balanced side-by-side panels to juxtapose two complementary views, datasets, or states.",
+          "avoid_when": "More than two items need equal horizontal space or content requires full-width readability.",
+          "schema": "display-cards-stack/container-library/stat-container-cards/split-card/schema.json",
+          "js": "display-cards-stack/container-library/stat-container-cards/split-card/split-card.js"
+        },
+        {
+          "name": "stacked-column-card",
+          "use_when": "Showing how a total changes across discrete categories or time periods while simultaneously breaking each total down into 2-4 constituent parts.",
+          "avoid_when": "Precise comparison of middle/upper segment heights is required (use clustered-column-chart-card instead).",
+          "schema": "display-cards-stack/container-library/stat-container-cards/stacked-column-card/schema.json",
+          "js": "display-cards-stack/container-library/stat-container-cards/stacked-column-card/stacked-column-card.js"
+        },
+        {
+          "name": "switchable-chart-card",
+          "use_when": "Presenting 2-3 alternate views or lenses of the same underlying dataset inside a single toggleable container.",
+          "avoid_when": "Only one useful representation exists for the data.",
+          "schema": "display-cards-stack/container-library/stat-container-cards/switchable-chart-card/schema.json",
+          "js": "display-cards-stack/container-library/stat-container-cards/switchable-chart-card/switchable-chart-card.js"
+        },
+        {
+          "name": "text-and-chart-card",
+          "use_when": "Pairing a structured data visualization directly alongside explanatory prose, key takeaways, or bulleted narrative inside a single unified container.",
+          "avoid_when": "The chart stands alone without supporting commentary or dense full-width visual space is required.",
+          "schema": "display-cards-stack/container-library/stat-container-cards/text-and-chart-card/schema.json",
+          "js": "display-cards-stack/container-library/stat-container-cards/text-and-chart-card/text-and-chart-card.js"
+        },
+        {
+          "name": "waffle-chart-card",
+          "use_when": "Representing a percentage, completion ratio, or 2-3 part proportion as an intuitive 10x10 discrete grid of units.",
+          "avoid_when": "Comparing many categories, large exact integers, or time-series trends.",
+          "schema": "display-cards-stack/container-library/stat-container-cards/waffle-chart-card/schema.json",
+          "js": "display-cards-stack/container-library/stat-container-cards/waffle-chart-card/waffle-chart-card.js"
+        },
+        {
+          "name": "waterfall-chart-card",
+          "use_when": "Explaining how a starting value transitions to an ending total through positive and negative additive steps.",
+          "avoid_when": "Values do not mathematically sum from baseline to target.",
+          "schema": "display-cards-stack/container-library/stat-container-cards/waterfall-chart-card/schema.json",
+          "js": "display-cards-stack/container-library/stat-container-cards/waterfall-chart-card/waterfall-chart-card.js"
+        }
+      ]
+    },
+    {
+      "set": "number-container-card",
+      "holds": "Figures with the working behind them.",
+      "js": [
+        "display-cards-stack/container-library/number-container-card/schemas.js",
+        "display-cards-stack/container-library/number-container-card/number-container-card.js"
+      ],
+      "mount": "csod.numberCards.mount(el, name, data, { look })",
+      "check": "csod.numberCards.check(name, data)",
+      "cards": [
+        {
+          "name": "detail-sheet-card",
+          "use_when": "Keeping a short summary visible while the full breakdown opens over it on request.",
+          "avoid_when": "The detail is brief enough to show inline.",
+          "schema": "display-cards-stack/container-library/number-container-card/detail-sheet-card/schema.json",
+          "js": "display-cards-stack/container-library/number-container-card/detail-sheet-card/detail-sheet-card.js"
+        }
+      ]
+    }
+  ],
+  "interactive_elements": {
+    "folder": "interactive-elements/",
+    "css": [
+      "interactive-elements/backend-infa-code/interactive-elements.css"
+    ],
+    "js": [
+      "interactive-elements/backend-infa-code/interactive-elements.js"
+    ],
+    "mount": "csod.interactive.mount(el, name, { look, data })",
+    "elements": [
+      {
+        "name": "cost-of-inaction",
+        "use_when": "Showing what a later decision gives up, using savings the customer has already agreed.",
+        "avoid_when": "The savings are not agreed yet (start with roi-calculator), or the message is the return on the investment.",
+        "schema": "interactive-elements/cost-of-inaction/schema.json",
+        "css": "interactive-elements/cost-of-inaction/cost-of-inaction.css",
+        "js": "interactive-elements/cost-of-inaction/cost-of-inaction.js"
+      },
+      {
+        "name": "mutual-success-plan",
+        "use_when": "Agreeing the next steps, dates and owners between now and a signature, worked back from a date the customer cannot move.",
+        "avoid_when": "There is no compelling event or date to work back from, or the message is the rollout after signature.",
+        "schema": "interactive-elements/mutual-success-plan/schema.json",
+        "css": "interactive-elements/mutual-success-plan/mutual-success-plan.css",
+        "js": "interactive-elements/mutual-success-plan/mutual-success-plan.js"
+      },
+      {
+        "name": "roi-calculator",
+        "use_when": "The customer asks about ROI, return, payback or the business case, and the savings can be written as formulas.",
+        "avoid_when": "The message is the cost of delaying (use cost-of-inaction), or there are no customer figures to base a saving on.",
+        "schema": "interactive-elements/roi-calculator/schema.json",
+        "css": "interactive-elements/roi-calculator/roi-calculator.css",
+        "js": "interactive-elements/roi-calculator/roi-calculator.js"
+      },
+      {
+        "name": "scope-builder",
+        "use_when": "Agreeing what the solution includes, step by step, and tying each step to a challenge the customer raised.",
+        "avoid_when": "The scope is already fixed, or the challenges have not been confirmed with the customer.",
+        "schema": "interactive-elements/scope-builder/schema.json",
+        "css": "interactive-elements/scope-builder/scope-builder.css",
+        "js": "interactive-elements/scope-builder/scope-builder.js"
+      }
+    ]
+  }
+}
