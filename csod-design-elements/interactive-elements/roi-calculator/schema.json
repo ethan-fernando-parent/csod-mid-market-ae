@@ -1,0 +1,508 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "roi-calculator/schema.json",
+  "title": "ROI calculator",
+  "description": "Lets the customer move their own assumptions and read the return on investment, savings, net return and payback month, with a graph and the working in a table.",
+  "use_when": "The customer asks about ROI, return, payback or the business case, and the savings can be written as formulas.",
+  "avoid_when": "The message is the cost of delaying (use cost-of-inaction), or there are no customer figures to base a saving on.",
+  "opens_from": [
+    {
+      "trigger": "navigation-bar-ui",
+      "when": "The ROI option is clicked",
+      "event": "csod:navselect",
+      "match": {
+        "id": "roi"
+      },
+      "opens": "#roi-calculator",
+      "locked": true
+    },
+    {
+      "trigger": "question-prompt-card",
+      "when": "The question or its button is about ROI, return on investment or payback",
+      "set": {
+        "href": "#roi-calculator"
+      },
+      "opens": "#roi-calculator",
+      "locked": true
+    }
+  ],
+  "data_constraints": [
+    "inputs and invest together hold every slider. invest must include the keys subscription and setup.",
+    "Every name used in a formula is a key in inputs, invest or constants.",
+    "Every preset gives a value for each key in inputs, inside its min and max. preset is one of their names, or Custom.",
+    "constants is passed whole, never in part.",
+    "note repeats the figures used, so rewrite it for every customer.",
+    "Use the same assumptions as cost-of-inaction when a proposal has both."
+  ],
+  "required_fields": [
+    "presets",
+    "preset",
+    "inputs[{key, label, min, max, step, value, format}]",
+    "invest[{key, label, min, max, step, value, format}]",
+    "constants",
+    "drivers[{label, short, monthly}]",
+    "note"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "presets",
+    "preset",
+    "inputs",
+    "invest",
+    "constants",
+    "drivers",
+    "note"
+  ],
+  "properties": {
+    "kicker": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "description": "Small label above the title"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "description": "Heading"
+    },
+    "sub": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 90,
+      "description": "One line under the title"
+    },
+    "chart": {
+      "enum": [
+        "area",
+        "waterfall",
+        "flow"
+      ],
+      "description": "The graph shown"
+    },
+    "hidden": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 6,
+      "items": {
+        "type": "string"
+      },
+      "description": "Preset or horizon options to leave out, such as Stretch or 3 Years"
+    },
+    "intelligence": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 6,
+      "items": {
+        "type": "string"
+      },
+      "description": "Options that show the csod intelligence background on hover"
+    },
+    "selectOn": {
+      "enum": [
+        "hover",
+        "click"
+      ],
+      "description": "How an option is chosen: 'hover' also accepts a click"
+    },
+    "standOut": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 6,
+      "items": {
+        "enum": [
+          "roi",
+          "savings",
+          "investment",
+          "net",
+          "paid",
+          "sliders"
+        ],
+        "description": "A figure"
+      },
+      "description": "Figures shown in colour"
+    },
+    "preset": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24,
+      "description": "The preset chosen first"
+    },
+    "presets": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "minProperties": 1,
+        "additionalProperties": {
+          "type": "number"
+        },
+        "description": "A value for each input key"
+      },
+      "description": "Named sets of assumptions, most cautious first"
+    },
+    "savingsTitle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32,
+      "description": "Heading over the savings sliders"
+    },
+    "investTitle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32,
+      "description": "Heading over the cost sliders"
+    },
+    "inputs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "label",
+          "min",
+          "max",
+          "step",
+          "value",
+          "format"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24,
+            "description": "Name used in the formulas"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48,
+            "description": "Slider label"
+          },
+          "min": {
+            "type": "number",
+            "description": "Lowest value"
+          },
+          "max": {
+            "type": "number",
+            "description": "Highest value"
+          },
+          "step": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Slider step"
+          },
+          "value": {
+            "type": "number",
+            "description": "Starting value, between min and max"
+          },
+          "format": {
+            "enum": [
+              "percent",
+              "money",
+              "hours",
+              "number"
+            ],
+            "description": "How the value is shown"
+          }
+        }
+      },
+      "description": "The savings sliders"
+    },
+    "invest": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "label",
+          "min",
+          "max",
+          "step",
+          "value",
+          "format"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24,
+            "description": "Name used in the formulas"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48,
+            "description": "Slider label"
+          },
+          "min": {
+            "type": "number",
+            "description": "Lowest value"
+          },
+          "max": {
+            "type": "number",
+            "description": "Highest value"
+          },
+          "step": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Slider step"
+          },
+          "value": {
+            "type": "number",
+            "description": "Starting value, between min and max"
+          },
+          "format": {
+            "enum": [
+              "percent",
+              "money",
+              "hours",
+              "number"
+            ],
+            "description": "How the value is shown"
+          }
+        }
+      },
+      "description": "The cost sliders"
+    },
+    "constants": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "number"
+      },
+      "description": "Fixed figures the formulas use, such as staff"
+    },
+    "drivers": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "short",
+          "monthly"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48,
+            "description": "What is saved"
+          },
+          "short": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "description": "Short name used on graphs"
+          },
+          "monthly": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Formula for one month, using + - * / ( ) and the names of the inputs and constants"
+          },
+          "months": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Months it runs for. Leave out if it does not end"
+          },
+          "optional": {
+            "type": "boolean",
+            "description": "The customer can count it or not"
+          },
+          "on": {
+            "type": "boolean",
+            "description": "Counted at the start, when optional"
+          }
+        }
+      },
+      "description": "The savings, one formula each"
+    },
+    "optionalLabel": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 48,
+      "description": "Label of the switch for optional savings"
+    },
+    "years": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3,
+      "description": "Years shown first"
+    },
+    "maxYears": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3,
+      "description": "Longest horizon offered"
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 320,
+      "description": "Footnote stating the assumptions. Numbers here must match the fields above"
+    }
+  },
+  "examples": [
+    {
+      "kicker": "Return on Investment",
+      "title": "What Does the Platform Give Back?",
+      "sub": "Move Each Assumption to Match Your Operation",
+      "chart": "area",
+      "hidden": [],
+      "intelligence": [
+        "Stretch",
+        "Custom",
+        "3 Years"
+      ],
+      "selectOn": "click",
+      "standOut": [
+        "roi",
+        "net",
+        "paid"
+      ],
+      "preset": "Conservative",
+      "presets": {
+        "Conservative": {
+          "rate": 28,
+          "cut": 10,
+          "cost": 5000,
+          "external": 15,
+          "hours": 15
+        },
+        "Target": {
+          "rate": 32,
+          "cut": 15,
+          "cost": 6000,
+          "external": 20,
+          "hours": 20
+        },
+        "Stretch": {
+          "rate": 38,
+          "cut": 20,
+          "cost": 7000,
+          "external": 30,
+          "hours": 25
+        }
+      },
+      "savingsTitle": "Savings",
+      "investTitle": "Investment",
+      "inputs": [
+        {
+          "key": "rate",
+          "label": "Warehouse Turnover Rate",
+          "min": 15,
+          "max": 45,
+          "step": 1,
+          "value": 28,
+          "format": "percent"
+        },
+        {
+          "key": "cut",
+          "label": "Reduction in Turnover",
+          "min": 5,
+          "max": 25,
+          "step": 1,
+          "value": 10,
+          "format": "percent"
+        },
+        {
+          "key": "cost",
+          "label": "Cost to Replace One Worker",
+          "min": 2500,
+          "max": 10000,
+          "step": 250,
+          "value": 5000,
+          "format": "money"
+        },
+        {
+          "key": "external",
+          "label": "Robotics Roles Filled Within, Not Hired",
+          "min": 5,
+          "max": 40,
+          "step": 1,
+          "value": 15,
+          "format": "percent"
+        },
+        {
+          "key": "hours",
+          "label": "Weekly Spreadsheet Admin",
+          "min": 5,
+          "max": 30,
+          "step": 1,
+          "value": 15,
+          "format": "hours"
+        }
+      ],
+      "invest": [
+        {
+          "key": "subscription",
+          "label": "Platform Subscription per Year",
+          "min": 40000,
+          "max": 250000,
+          "step": 2500,
+          "value": 107500,
+          "format": "money"
+        },
+        {
+          "key": "setup",
+          "label": "Setup, Once",
+          "min": 0,
+          "max": 100000,
+          "step": 2500,
+          "value": 25000,
+          "format": "money"
+        },
+        {
+          "key": "realised",
+          "label": "Share of Savings Realised",
+          "min": 50,
+          "max": 100,
+          "step": 5,
+          "value": 100,
+          "format": "percent"
+        }
+      ],
+      "constants": {
+        "staff": 1000,
+        "roles": 400,
+        "hire": 8000,
+        "wage": 65
+      },
+      "drivers": [
+        {
+          "label": "Fewer Leavers to Replace",
+          "short": "Turnover",
+          "monthly": "staff*rate/100*cut/100*cost/12"
+        },
+        {
+          "label": "External Robotics Hires Avoided",
+          "short": "Robotics Hires",
+          "monthly": "roles*external/100*hire/18",
+          "months": 18
+        },
+        {
+          "label": "Admin Hours Returned",
+          "short": "Admin Time",
+          "monthly": "hours*52*wage/12",
+          "optional": true,
+          "on": false
+        }
+      ],
+      "optionalLabel": "Count Admin Time as Savings",
+      "years": 1,
+      "maxYears": 3,
+      "note": "Illustrative planning model. Assumes 1,000 floor staff, 400 changing roles over 18 months, $8,000 per external hire and $65 an hour for admin."
+    }
+  ]
+}
