@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>csod-liquid-glass-ui · CSOD design elements</title>
+<link rel="stylesheet" href="../../display-cards-stack/container-library/liquid-controls.css">
+<link rel="stylesheet" href="../../display-cards-stack/container-library/container-library.css">
+<link rel="stylesheet" href="csod-liquid-glass.css">
+<link rel="stylesheet" href="../navigation-bar-ui/navigation-bar-ui.css">
+<link rel="stylesheet" href="../navigation-bar-ui/csod-product-ui/csod-product-ui.css">
+<link rel="stylesheet" href="../navigation-bar-ui/csod-roadmap-ui/csod-roadmap.css">
+<style>
+:root{--pw:340px}
+body{margin:0;overflow-x:clip;color:#111318;font:14px/1.5 var(--csod-font);-webkit-font-smoothing:antialiased}body.full{--pw:0px}
+#bg{position:fixed;inset:0;z-index:-1;background:#e9ecf4 center/cover}
+/* no z-index here: the open logo menu has to sit above its own page veil */
+#top{position:absolute;top:18px;left:20px;right:calc(var(--pw) + 20px);display:flex;justify-content:space-between;align-items:center;gap:14px;pointer-events:none}#top>*{pointer-events:auto;justify-self:start}#top #pill{justify-self:end}
+@media(min-width:1181px){.full #top{display:grid;grid-template-columns:1fr auto 1fr}}
+#road{position:relative;z-index:50}
+main{box-sizing:border-box;margin-right:var(--pw);padding:104px 20px 60px;display:grid;grid-template-columns:264px minmax(0,1fr);gap:28px;align-items:start}
+#mid{display:grid;gap:28px;min-width:0}#rect{justify-self:center}.host{min-width:0;max-width:100%}
+#panel{position:fixed;z-index:100;inset:0 0 0 auto;width:var(--pw);box-sizing:border-box;background:#fff;border-left:1px solid rgb(17 19 24/.12);display:grid;grid-template-rows:auto minmax(0,1fr) auto}.full #panel{display:none}
+#panel :is(button,select),#show{font:500 14px/1 var(--csod-font);height:36px;border-radius:9px;border:1px solid rgb(17 19 24/.2);background:#fff;color:#111318;cursor:pointer}#show{position:fixed;z-index:100;right:18px;bottom:18px;padding:0 14px;display:none}.full #show{display:block}
+#panel :focus-visible,#show:focus-visible{outline:2px solid #0f7a4f;outline-offset:2px}
+#head,#foot{padding:14px 18px;display:grid;gap:8px}#head{border-bottom:1px solid rgb(17 19 24/.1)}#foot{border-top:1px solid rgb(17 19 24/.1);grid-template-columns:1fr 1fr 1fr}
+.pick{display:grid;grid-template-columns:96px 1fr;align-items:center}
+#groups{overflow:auto;padding:0 18px 18px}details{border-bottom:1px solid rgb(17 19 24/.1)}summary{padding:12px 0;font-weight:600;cursor:pointer}details[open]{padding-bottom:12px}
+.row{display:grid;grid-template-columns:1fr auto;padding:4px 0}.row output{font-variant-numeric:tabular-nums;font-weight:600}.row input{grid-column:1/-1;width:100%;margin:2px 0 0;accent-color:#0f7a4f}.row.changed span{font-weight:600;color:#0b5c3b}
+.hint{margin:0 0 6px;font-size:13px;color:#4b5563}
+@media(max-width:1180px){#top{display:flex;flex-wrap:wrap}main{padding-top:160px}}
+@media(max-width:820px){#pill .nv-list,#rect .nv-list{flex-wrap:wrap;justify-content:center}#top #pill{max-width:100%}body:not(.full){--pw:0px}#panel{width:100%;inset:auto 0 0;height:44vh}main{grid-template-columns:minmax(0,1fr);padding-bottom:50vh}#top{position:static;padding:18px 20px 0;justify-content:center}main{padding-top:28px}}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<div id="top"><div class="host" id="road"></div><div class="host" id="logo"></div><div class="host" id="pill"></div></div>
+<main><div class="host" id="tree"></div><div id="mid"><div class="host" id="rect"></div><div id="text"></div><div id="chart"></div></div></main>
+<button id="show" type="button">Show Controls</button>
+<aside id="panel" aria-label="Preview controls">
+<div id="head"><b>Liquid Glass</b>
+<label class="pick">Look<select id="look"><option value="light">Light</option><option value="dark">Dark</option><option value="clean">Clean</option></select></label>
+<label class="pick">Background<select id="back"></select></label></div>
+<div id="groups"></div>
+<div id="foot"><button type="button" id="copy">Copy Code</button><button type="button" id="reset">Reset</button><button type="button" id="hide" title="Press H">Hide Panel</button></div></aside>
+<script src="../../display-cards-stack/container-library/liquid-controls.js"></script>
+<script src="../../display-cards-stack/container-library/container-library.js"></script>
+<script src="../../display-cards-stack/container-library/stat-container-cards/schemas.js"></script>
+<script src="../../display-cards-stack/container-library/stat-container-cards/stat-container-cards.js"></script>
+<script src="../../display-cards-stack/container-library/stat-container-cards/card-background.js"></script>
+<script src="../../display-cards-stack/container-library/stat-container-cards/funnel-card/funnel-card.js"></script>
+<script src="../../display-cards-stack/container-library/text-container-card/schemas.js"></script>
+<script src="../../display-cards-stack/container-library/text-container-card/text-container-card.js"></script>
+<script src="../../display-cards-stack/container-library/text-container-card/callout-card/callout-card.js"></script>
+<script src="csod-liquid-glass.js"></script>
+<script src="../navigation-bar-ui/navigation-bar-ui.js"></script>
+<script src="../navigation-bar-ui/csod-product-ui/csod-product-ui.js"></script>
+<script src="../navigation-bar-ui/csod-roadmap-ui/csod-roadmap.js"></script>
+<script src="preview.js"></script>
+</body>
+</html>

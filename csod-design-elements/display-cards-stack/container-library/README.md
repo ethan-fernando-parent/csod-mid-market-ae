@@ -111,6 +111,6 @@ Choose a set to open it. Each picture links to the live card, where the menus ch
 Shared by every card:
 
 - `container-library.js`, `container-library.css`: draws the 33 containers
-- `liquid-controls.js`, `liquid-controls.css`: the glass surface and controls, built from `backend-infa-code/src/` and `backend-infa-code/vendor/liquid-glass/` with `node build.mjs`
+- `liquid-controls.js`, `liquid-controls.css`: the glass surface and controls, built from `backend-infa-code/src/` and `backend-infa-code/vendor/liquid-glass/` with `node build.mjs` (once first: `npm ci --prefix backend-infa-code`)
 - `backend-infa-code/vendor/liquid-glass/`: Liquid Glass for the Web 4.0.3 by Zaki Sheriff (MIT)
 - `backend-infa-code/vendor/inter/`: the Inter typeface (SIL Open Font License 1.1)

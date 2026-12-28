@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../../display-cards-stack/container-library/liquid-controls.css">
 <link rel="stylesheet" href="../../display-cards-stack/container-library/container-library.css">
 <link rel="stylesheet" href="../backend-infa-code/interactive-elements.css">
+<link rel="stylesheet" href="../../dynamic-ui-displays/csod-liquid-glass-ui/csod-liquid-glass.css">
 <link rel="stylesheet" href="../../dynamic-ui-displays/navigation-bar-ui/navigation-bar-ui.css">
 <link rel="stylesheet" href="roi-calculator.css">
 <style>
@@ -50,6 +51,7 @@ details{border-bottom:1px solid rgb(17 19 24/.1)}summary{padding:13px 0;font-wei
 <script src="../../display-cards-stack/container-library/stat-container-cards/stat-container-cards.js"></script>
 <script src="../../display-cards-stack/container-library/stat-container-cards/card-background.js"></script>
 <script src="../backend-infa-code/interactive-elements.js"></script>
+<script src="../../dynamic-ui-displays/csod-liquid-glass-ui/csod-liquid-glass.js"></script>
 <script src="../../dynamic-ui-displays/navigation-bar-ui/navigation-bar-ui.js"></script>
 <script src="roi-calculator.js"></script>
 <script>
@@ -57,7 +59,7 @@ details{border-bottom:1px solid rgb(17 19 24/.1)}summary{padding:13px 0;font-wei
 (function () {
 var $ = function (i) { return document.getElementById(i); }, E = csod.interactive.elements['roi-calculator'], SAVE = 'csod-roi-calculator', host = $('element');
 var G = [
-  { t: 'Navigation Bar Design', s: [['navShape', 'Shape', [['rounded-rectangle', 'Rounded rectangle'], ['pill', 'Pill']]]], r: [['navRadius', 'Corner Radius', 4, 30, 1], ['navPadding', 'Inner Padding', 0, 12, 1], ['navGap', 'Gap Between Options', 0, 16, 1], ['navItemPadY', 'Option Height', 3, 20, 1], ['navFontSize', 'Text Size', 11, 20, .5], ['navFontWeight', 'Text Weight', 400, 800, 50], ['navOpacity', 'Glass Opacity', 0, 1, .02], ['navBlur', 'Blur', 0, 40, 1], ['navRefraction', 'Refraction', 0, 2, .05], ['navShadow', 'Shadow', 0, 2, .05], ['navDividerOpacity', 'Divider Strength', 0, .6, .02]] },
+  { t: 'Navigation Bar Design', s: [['navShape', 'Shape', [['rounded-rectangle', 'Rounded rectangle'], ['pill', 'Pill']]]], r: [['navRadius', 'Corner Radius', 4, 30, 1], ['navPadding', 'Inner Padding', 0, 12, 1], ['navGap', 'Gap Between Options', 0, 16, 1], ['navItemPadY', 'Option Height', 3, 20, 1], ['navFontSize', 'Text Size', 11, 20, .5], ['navFontWeight', 'Text Weight', 400, 800, 50], ['navDividerOpacity', 'Divider Strength', 0, .6, .02]] },
   { t: 'Navigation Bar Hover', r: [['navStiffness', 'Follow Speed', 20, 300, 5], ['navDamping', 'Settle', 6, 40, 1], ['navElasticity', 'Stretch', 0, 1.5, .05], ['navMagnet', 'Lean to Pointer', 0, .6, .01], ['navLabelLag', 'Text Drift', 0, 10, .5], ['navShine', 'Shine', 0, 1, .05]] },
   { t: 'Intelligence Background', r: [['navIntelFill', 'Gradient Strength', 0, 1, .02], ['navIntelGlow', 'Glow Strength', 0, 1, .05], ['navIntelGlowSize', 'Glow Size', 0, 50, 1], ['navIntelSpeed', 'Gradient Cycle (Seconds)', 1, 16, .5], ['navIntelRing', 'Circling Outline', 0, 1, .05], ['navIntelRingSpeed', 'Outline Lap (Seconds)', .6, 8, .1], ['navIntelRingWidth', 'Outline Width', .5, 4, .1], ['navIntelTwinkle', 'Sparkles', 0, 1, .05]] },
   { t: 'Numbers', out: 1, r: [['numberWeight', 'Number Weight', 500, 800, 50], ['supportWeight', 'Supporting Figure Weight', 300, 800, 50], ['heroSize', 'Main Figure', 40, 120, 2], ['figureSize', 'Other Figures', 24, 72, 1]], c: [['accentText', 'Stand-Out Colour']] },

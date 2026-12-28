@@ -19,19 +19,17 @@
    bouncing until you call done(), for example once your roadmap content has loaded. */
 (function (g) {
   'use strict';
-  var NS = 'http://www.w3.org/2000/svg';
   var DEF = {
     layout: 'pill', label: 'Roadmap', ariaLabel: 'Open the roadmap',
     /* orientation: always top left */
     position: 'fixed', top: 22, left: 22, zIndex: 60,
-    /* liquid glass (approved 22 Dec 2026) */
-    tint: '#ffffff', opacity: .1, refraction: .2, blur: 14, reflection: .7, saturate: 1.9, dispersion: .2,
-    bevel: 0, lightAngle: -75, shadow: .9, render: 'auto',
+    /* the shared glass */
+    look: 'light',
     /* shape and content */
-    height: 44, padX: 16, radius: 14, gap: 8, iconSize: 20, fontSize: 13, fontWeight: 600,
-    ink: '#141414', accent: '#FA4616',
+    height: 44, padX: 16, radius: 14, gap: 8, iconSize: 20, fontSize: 0, fontWeight: 0,
+    ink: '', accent: '#FA4616',
     /* outline calendar library: see mountRoadmap.calendars */
-    calendar: 'outline', iconStroke: 1.6, iconColor: '#141414',
+    calendar: 'outline', iconStroke: 1.6, iconColor: '',
     /* hover */
     hoverScale: 1.04, hoverGlow: .19, glowColor: '#fff7f5', glowSize: 20, hoverSheen: .8,
     shine: .9, shineWidth: .4, shineAngle: 18, shineDuration: 1,
@@ -48,90 +46,9 @@
   var STRUCT = { layout: 1, label: 1, ariaLabel: 1, calendar: 1 };
   var BG_MODES = ['aurora', 'gradient', 'shimmer', 'pulse', 'color', 'none'];
 
-  /* ------------------------------------------------------------ glass engine (port of liquid-glass-ui v2) */
+  /* ------------------------------------------------------------ helpers */
 
-  function sdRR(x, y, w, h, r) {
-    var px = Math.abs(x - w / 2) - (w / 2 - r), py = Math.abs(y - h / 2) - (h / 2 - r);
-    var ox = Math.max(px, 0), oy = Math.max(py, 0);
-    return Math.sqrt(ox * ox + oy * oy) + Math.min(Math.max(px, py), 0) - r;
-  }
-  function autoBevel(w, h) { var s = Math.sqrt(Math.max(1, w * h)); return Math.max(0, Math.min(Math.min(w, h) / 2, 1.6 * Math.pow(s, .55))); }
-  function refractedShift(u, refr) {
-    if (u <= 0 || !refr) return 0;
-    var n = 1 + .5 * Math.abs(refr), v = Math.min(u, .995), v4 = v * v * v * v, base = Math.max(1e-9, 1 - v4);
-    var h = Math.pow(base, .25), slope = v * v * v * Math.pow(base, -.75);
-    var th = Math.atan(slope), tt = Math.asin(Math.sin(th) / n);
-    return h * Math.tan(th - tt);
-  }
-  function smooth(a, b, x) { var t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
-  var cache = new Map();
-  function bevelMap(w, h, r, refr, refl, bw, light, maxMap) {
-    w = Math.max(1, Math.round(w)); h = Math.max(1, Math.round(h));
-    var key = [w, h, Math.round(r * 4), Math.round(refr * 100), Math.round(refl * 100), Math.round((bw || 0) * 10), Math.round(light), maxMap].join();
-    var hit = cache.get(key);
-    if (hit) { cache.delete(key); cache.set(key, hit); return hit; }
-    r = Math.min(r, w / 2, h / 2);
-    var res = Math.min(1, maxMap / Math.max(w, h)), gw = Math.max(1, Math.ceil(w * res)), gh = Math.max(1, Math.ceil(h * res));
-    var bevel = Math.min(Math.min(w, h) / 2, bw > 0 ? bw : autoBevel(w, h));
-    var a = light * Math.PI / 180, Lx = Math.sin(a), Ly = -Math.cos(a), sign = refr >= 0 ? -1 : 1;
-    refl = Math.max(0, Math.min(1, refl));
-    var n = gw * gh, dx = new Float32Array(n), dy = new Float32Array(n), sp = new Float32Array(n), maxS = 0, e = .25;
-    for (var j = 0; j < gh; j++) for (var i = 0; i < gw; i++) {
-      var x = (i + .5) / res, y = (j + .5) / res, t = -sdRR(x, y, w, h, r);
-      if (t <= 0 || bevel <= 0) continue;
-      var u = 1 - t / bevel;
-      if (u <= 0) continue;
-      var nx = sdRR(x + e, y, w, h, r) - sdRR(x - e, y, w, h, r), ny = sdRR(x, y + e, w, h, r) - sdRR(x, y - e, w, h, r);
-      var len = Math.sqrt(nx * nx + ny * ny) || 1; nx /= len; ny /= len;
-      var k = j * gw + i, s = bevel * refractedShift(u, refr);
-      dx[k] = sign * s * nx; dy[k] = sign * s * ny;
-      if (s > maxS) maxS = s;
-      if (refl > 0) {
-        var ndl = nx * Lx + ny * Ly, rim = smooth(.35, 1, u) * u * u * u;
-        var lit = Math.pow(Math.max(0, ndl), 2) + .35 * Math.pow(Math.max(0, -ndl), 2);
-        sp[k] = Math.min(1, refl * rim * lit * 1.6);
-      }
-    }
-    var scale = 2 * maxS, c = document.createElement('canvas'); c.width = gw; c.height = gh;
-    var cx = c.getContext('2d'), img = cx.createImageData(gw, gh), px = img.data;
-    for (var q = 0; q < n; q++) {
-      var o4 = q * 4;
-      px[o4] = scale ? Math.round(255 * (.5 + dx[q] / scale)) : 128;
-      px[o4 + 1] = scale ? Math.round(255 * (.5 + dy[q] / scale)) : 128;
-      px[o4 + 2] = Math.round(255 * sp[q]); px[o4 + 3] = 255;
-    }
-    cx.putImageData(img, 0, 0);
-    var map = { url: c.toDataURL('image/png'), scale: scale, w: w, h: h };
-    cache.set(key, map);
-    if (cache.size > 48) cache.delete(cache.keys().next().value);
-    return map;
-  }
-  function filterMarkup(id, map, blur, sat, disp) {
-    var src = blur > 0 ? 'b' : 'SourceGraphic', d = Math.max(0, Math.min(1, disp)), dm = function (sc, res) {
-      return '<feDisplacementMap in="' + src + '" in2="m" scale="' + sc.toFixed(2) + '" xChannelSelector="R" yChannelSelector="G" result="' + res + '"/>';
-    };
-    return '<filter id="' + id + '" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
-      (blur > 0 ? '<feGaussianBlur in="SourceGraphic" stdDeviation="' + blur + '" edgeMode="duplicate" result="b"/>' : '') +
-      '<feImage href="' + map.url + '" x="0" y="0" width="' + map.w + '" height="' + map.h + '" preserveAspectRatio="none" result="m"/>' +
-      (d > 0
-        ? dm(map.scale * (1 + .5 * d), 'dr') + dm(map.scale, 'dg') + dm(map.scale * (1 - .5 * d), 'db') +
-          '<feColorMatrix in="dr" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="cr"/>' +
-          '<feColorMatrix in="dg" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="cg"/>' +
-          '<feColorMatrix in="db" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="cb"/>' +
-          '<feComposite in="cr" in2="cg" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="rg"/>' +
-          '<feComposite in="rg" in2="cb" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="d"/>'
-        : dm(map.scale, 'd')) +
-      '<feColorMatrix in="d" type="saturate" values="' + sat + '" result="s"/>' +
-      '<feColorMatrix in="m" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 1 0 0" result="sp"/>' +
-      '<feComposite in="sp" in2="s" operator="over"/></filter>';
-  }
-  var svgOK;
-  function supportsSvg() {
-    if (svgOK !== undefined) return svgOK;
-    var b = navigator.userAgentData && navigator.userAgentData.brands;
-    var chromium = b ? b.some(function (x) { return /Chromium/i.test(x.brand); }) : /Chrome\/\d+/.test(navigator.userAgent);
-    return (svgOK = !!(chromium && g.CSS && CSS.supports('backdrop-filter', 'url(#a)')));
-  }
+  function G() { if (!g.csod || !g.csod.glass) throw new Error('This needs csod-liquid-glass.js first'); return g.csod.glass; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function mixc(c, a) { return 'color-mix(in srgb, ' + c + ' ' + Math.round(Math.max(0, Math.min(1, a)) * 100) + '%, transparent)'; }
   function clamp01(x) { return Math.max(0, Math.min(1, x)); }
@@ -156,34 +73,25 @@
     var c = CALS[o.calendar] || CALS.outline;
     return '<svg class="rm-cal" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">' + c.svg + '</svg>';
   }
-  function rimSVG(uid) {
-    return '<svg class="rm-layer rm-rim" aria-hidden="true" focusable="false"><defs><linearGradient id="' + uid + '-rim" gradientUnits="userSpaceOnUse">' +
-      '<stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff"/><stop offset=".75" stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>' +
-      '<rect fill="none" stroke="url(#' + uid + '-rim)" stroke-width="1.25"/></svg>';
-  }
-
   /* ------------------------------------------------------------ component */
 
-  var uidN = 0;
   function mountRoadmap(el, opts) {
-    var uid = 'rm' + (++uidN), fN = 0, o = {}, k;
+    var o = {}, k;
     for (k in DEF) o[k] = DEF[k];
     for (k in opts || {}) if (opts[k] !== undefined) o[k] = opts[k];
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var mode = 'css', bgfx, idle, marks, defsEl, glass, shadow, shine, btn, base, live, slot = null, D = {}, alive = true;
+    var bgfx, idle, marks, pane = null, shine, btn, base, live, D = {}, alive = true;
     var state = 'idle', timer = 0;
 
     function build() {
       el.classList.add('rm');
       el.classList.toggle('rm--rr', o.layout === 'rounded-rectangle');
       el.classList.toggle('rm--pill', o.layout !== 'rounded-rectangle');
+      if (pane) pane.destroy();
       el.innerHTML =
-        '<svg class="rm-defs" aria-hidden="true" focusable="false"><defs></defs></svg>' +
-        '<span class="rm-layer rm-shadow" aria-hidden="true"></span>' +
         '<span class="rm-layer rm-glow" aria-hidden="true"></span>' +
-        '<span class="rm-layer rm-glass" aria-hidden="true"></span>' +
+        '<span class="rm-glass" aria-hidden="true"></span>' +
         '<span class="rm-clip" aria-hidden="true"><span class="rm-bgfx"></span><span class="rm-layer rm-sheen"></span><span class="rm-shine"></span></span>' +
-        rimSVG(uid) +
         '<span class="rm-content" aria-hidden="true">' + calendarSVG(o) +
           '<span class="rm-labels"><span class="rm-l rm-l-idle">' + letters(o.label) + '</span>' +
           '</span></span>' +
@@ -191,10 +99,9 @@
         '<span class="rm-marks" aria-hidden="true">' + [0, 1, 2].map(function (i) { return '<i style="--k:' + i + '"><svg viewBox="0 0 145.6 146.4"><path d="' + MARK + '"/></svg></i>'; }).join('') + '</span>' +
         '<button type="button" class="rm-btn" aria-label="' + esc(o.ariaLabel) + '"></button>' +
         '<span class="rm-live" role="status" aria-live="polite"></span>';
-      defsEl = el.querySelector('.rm-defs defs');
-      glass = el.querySelector('.rm-glass'); shadow = el.querySelector('.rm-shadow'); shine = el.querySelector('.rm-shine');
+      pane = G().attach(el.querySelector('.rm-glass'), { look: o.look });
+      shine = el.querySelector('.rm-shine');
       btn = el.querySelector('.rm-btn'); base = el.querySelector('.rm-content'); live = el.querySelector('.rm-live'); bgfx = el.querySelector('.rm-bgfx'); idle = el.querySelector('.rm-l-idle'); marks = el.querySelector('.rm-marks'); paintBg();
-      slot = null;
       btn.addEventListener('pointerenter', onEnter); btn.addEventListener('pointerleave', onLeave);
       btn.addEventListener('focus', function () { if (btn.matches(':focus-visible')) onEnter(); });
       btn.addEventListener('blur', onLeave);
@@ -207,14 +114,13 @@
         s.position = o.position; s.top = o.top + 'px'; s.left = o.left + 'px'; s.right = 'auto'; s.bottom = 'auto';
       } else { s.position = 'relative'; s.top = s.left = ''; }
       s.zIndex = String(o.zIndex);
-      set('--rm-ink', o.ink); set('--rm-accent', o.accent); set('--rm-fs', o.fontSize + 'px'); set('--rm-fw', String(o.fontWeight));
+      var ink = o.ink || G().spec[o.look].ink; set('--rm-ink', ink); set('--rm-ls', G().type.tracking + 'px'); pane.set({ look: o.look }); el.setAttribute('data-look', o.look); set('--rm-accent', o.accent); set('--rm-fs', (o.fontSize || G().type.size) + 'px'); set('--rm-fw', String(o.fontWeight || G().type.weight));
       set('--rm-gap', o.gap + 'px'); set('--rm-icon', o.iconSize + 'px'); set('--rm-padx', o.padX + 'px');
-      set('--rm-tint-a', mixc(o.tint, o.opacity * 1.48)); set('--rm-tint-b', mixc(o.tint, o.opacity * .52));
       set('--rm-g1', mixc(o.glowColor, o.hoverGlow)); set('--rm-g2', mixc(o.glowColor, o.hoverGlow * .45)); set('--rm-gs', o.glowSize + 'px');
-      set('--rm-sheen-o', String(.35 * o.reflection)); set('--rm-sheen-h', String(o.hoverSheen)); set('--rm-hs', String(o.hoverScale));
+      set('--rm-sheen-o', .25); set('--rm-sheen-h', String(o.hoverSheen)); set('--rm-hs', String(o.hoverScale));
       set('--rm-shine-o', String(o.shine)); set('--rm-shine-w', (o.shineWidth * 100) + '%'); set('--rm-shine-a', o.shineAngle + 'deg'); set('--rm-shine-d', o.shineDuration + 's');
       set('--rm-bounce', (-o.bounce) + 'px'); set('--rm-bounce-t', o.bounceSpeed + 's'); set('--rm-swap', o.swapTime + 's');
-      set('--rm-stroke', String(o.iconStroke)); set('--rm-icon-c', o.iconColor);
+      set('--rm-stroke', String(o.iconStroke)); set('--rm-icon-c', o.iconColor || ink);
       set('--rm-con-t', o.conTime + 's'); set('--rm-con-st', o.conStagger + 's'); set('--rm-con-s', String(o.conScale)); set('--rm-con-b', o.conBlur + 'px');
       set('--rm-cal-t', o.calHideTime + 's'); set('--rm-cal-s', String(o.calHideScale)); el.classList.toggle('keep-cal', !o.calHide);
       set('--rm-mark', o.markSize + 'px'); set('--rm-mark-c', o.markColor); set('--rm-mark-gap', o.markGap + 'px'); set('--rm-pop', o.markPop + 's');
@@ -223,8 +129,6 @@
       set('--rm-bg-1', o.bgColor); set('--rm-bg-2', o.bgColor2); set('--rm-bg-3', o.bgColor3); set('--rm-bg-o', String(o.bgOpacity));
       set('--rm-bg-t', (1 / Math.max(.05, o.bgSpeed)).toFixed(3)); set('--rm-bg-blur', o.bgBlur + 'px'); set('--rm-bg-sc', String(o.bgScale)); set('--rm-bg-f', o.bgFade + 's');
       if (bgfx && bgfx.getAttribute('data-bg') !== o.bgMode) paintBg();
-      mode = o.render === 'svg' || o.render === 'css' ? o.render : (supportsSvg() ? 'svg' : 'css');
-      el.setAttribute('data-mode', mode);
     }
     function measure() {
       el.style.height = o.height + 'px';
@@ -236,37 +140,6 @@
       el.style.setProperty('--rm-r', r + 'px');
       el.style.setProperty('--rm-sheen-r', Math.max(90, (w + h) / 2) + 'px');
     }
-    function swap(map) {
-      var id = uid + '-g-' + (++fN), tmp = document.createElementNS(NS, 'svg');
-      tmp.innerHTML = filterMarkup(id, map, o.blur, o.saturate, o.dispersion);
-      defsEl.appendChild(tmp.firstChild);
-      glass.style.backdropFilter = 'url(#' + id + ')'; glass.style.webkitBackdropFilter = '';
-      var old = slot; slot = defsEl.lastChild;
-      if (old) old.remove();
-    }
-    /* the glass is built once per size: hover and loading never change it */
-    function remap() {
-      var W = D.w, H = D.h, r = D.r;
-      var rimSvg = el.querySelector('.rm-rim'), rect = rimSvg.querySelector('rect'), grad = rimSvg.querySelector('linearGradient');
-      var a = o.lightAngle * Math.PI / 180, sa = Math.sin(a), ca = Math.cos(a);
-      rimSvg.setAttribute('width', W); rimSvg.setAttribute('height', H);
-      rect.setAttribute('x', .625); rect.setAttribute('y', .625);
-      rect.setAttribute('width', Math.max(0, W - 1.25)); rect.setAttribute('height', Math.max(0, H - 1.25)); rect.setAttribute('rx', Math.max(0, r - .625));
-      grad.setAttribute('x1', W / 2 - sa * W / 2); grad.setAttribute('y1', H / 2 + ca * H / 2);
-      grad.setAttribute('x2', W / 2 + sa * W / 2); grad.setAttribute('y2', H / 2 - ca * H / 2);
-      var st = grad.querySelectorAll('stop'), ops = [.55 * o.reflection, .04, .08, Math.min(1, 1.15 * o.reflection + .1)];
-      for (var i = 0; i < 4; i++) st[i].setAttribute('stop-opacity', ops[i]);
-      if (mode === 'svg' && (o.refraction || o.reflection)) swap(bevelMap(W, H, r, o.refraction, o.reflection, o.bevel, o.lightAngle, 480));
-      else {
-        if (slot) { slot.remove(); slot = null; }
-        var cssB = 'blur(' + (o.blur + 8) + 'px) saturate(' + Math.round(o.saturate * 100) + '%)';
-        glass.style.backdropFilter = cssB; glass.style.webkitBackdropFilter = cssB;
-      }
-      var s = Math.sqrt(W * H), sb = 2 + .9 * Math.pow(s, .62), sy = 1 + .32 * Math.pow(s, .62);
-      var so = Math.min(.6, Math.min(.28, .1 + s / 3000) * o.shadow), ks = Math.max(.4, o.shadow);
-      shadow.style.boxShadow = o.shadow > 0 ? '0 ' + (sy * ks).toFixed(1) + 'px ' + (sb * ks).toFixed(1) + 'px rgba(26,32,44,' + so.toFixed(3) + ')' : 'none';
-    }
-
     /* ------------------------------------------------------------ hover */
     function onEnter() {
       el.classList.add('is-hover');
@@ -326,9 +199,9 @@
     }
     function onClick() { if (state === 'idle') load(); }
 
-    build(); style(); measure(); remap();
+    build(); style(); measure();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
-      if (!alive) return; var w = D.w; measure(); if (D.w !== w) remap();
+      if (!alive) return; measure();
     });
 
     return {
@@ -344,12 +217,12 @@
           o[q] = n[q];
         }
         if (structural) { reset(); build(); }
-        style(); measure(); remap();
+        style(); measure();
       },
       destroy: function () {
-        alive = false; clearTimeout(timer);
+        alive = false; clearTimeout(timer); pane.destroy();
         el.innerHTML = ''; el.className = el.className.replace(/\brm[\w-]*|\bis-\w+/g, '').trim();
-        el.removeAttribute('style'); el.removeAttribute('data-mode');
+        el.removeAttribute('style'); el.removeAttribute('data-look');
       }
     };
   }

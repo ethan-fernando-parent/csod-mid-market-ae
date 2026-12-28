@@ -7,6 +7,7 @@
 <title>90-Day Mutual Success Plan Preview</title>
 <link rel="stylesheet" href="../../display-cards-stack/container-library/liquid-controls.css">
 <link rel="stylesheet" href="../../display-cards-stack/container-library/container-library.css">
+<link rel="stylesheet" href="../../dynamic-ui-displays/csod-liquid-glass-ui/csod-liquid-glass.css">
 <link rel="stylesheet" href="../../dynamic-ui-displays/navigation-bar-ui/navigation-bar-ui.css">
 <link rel="stylesheet" href="../backend-infa-code/interactive-elements.css">
 <link rel="stylesheet" href="mutual-success-plan.css">
@@ -50,6 +51,7 @@ details{border-bottom:1px solid rgb(17 19 24/.1)}summary{padding:13px 0;font-wei
 <script src="../../display-cards-stack/container-library/container-library.js"></script>
 <script src="../../display-cards-stack/container-library/stat-container-cards/stat-container-cards.js"></script>
 <script src="../../display-cards-stack/container-library/stat-container-cards/card-background.js"></script>
+<script src="../../dynamic-ui-displays/csod-liquid-glass-ui/csod-liquid-glass.js"></script>
 <script src="../../dynamic-ui-displays/navigation-bar-ui/navigation-bar-ui.js"></script>
 <script src="../backend-infa-code/interactive-elements.js"></script>
 <script src="mutual-success-plan.js"></script>
@@ -61,7 +63,7 @@ var G = [
   { t: 'Split Thesis', r: [['headingSize', 'Plan Title Size', 20, 60, 1], ['titleWeight', 'Plan Title Weight', 400, 800, 50], ['heroSize', 'Callout Size', 20, 60, 1], ['calloutWeight', 'Callout Weight', 300, 800, 50]], c: [['calloutColor', 'Callout Colour']] },
   { t: 'Calendar Waffle', r: [['dayHeight', 'Day Height', 24, 64, 1], ['dayGap', 'Space Between Days', 0, 14, 1], ['dayRadius', 'Corner Radius', 0, 24, 1], ['dayText', 'Date Size', 11, 20, .5]] },
   { t: 'Phase Accents', r: [['dayNow', 'Current Phase Strength', .3, 1, .05], ['dayDone', 'Earlier Phases Strength', .05, 1, .05], ['dayAhead', 'Later Phases Strength', .05, 1, .05]], c: [['series1', 'Audit Scope'], ['series2', 'Walkthroughs'], ['series4', 'Business Case'], ['series5', 'Signature'], ['signColor', 'Close Date']] },
-  { t: 'Navigation Bar Design', s: [['navShape', 'Shape', [['rounded-rectangle', 'Rounded rectangle'], ['pill', 'Pill']]]], r: [['navRadius', 'Corner Radius', 4, 30, 1], ['navPadding', 'Inner Padding', 0, 12, 1], ['navGap', 'Gap Between Options', 0, 16, 1], ['navItemPadX', 'Option Width', 4, 36, 1], ['navItemPadY', 'Option Height', 3, 20, 1], ['navFontSize', 'Text Size', 11, 20, .5], ['navOpacity', 'Glass Opacity', 0, 1, .02], ['navBlur', 'Blur', 0, 40, 1], ['navRefraction', 'Refraction', 0, 2, .05], ['navShadow', 'Shadow', 0, 2, .05], ['navDividerOpacity', 'Divider Strength', 0, .6, .02]] },
+  { t: 'Navigation Bar Design', s: [['navShape', 'Shape', [['rounded-rectangle', 'Rounded rectangle'], ['pill', 'Pill']]]], r: [['navRadius', 'Corner Radius', 4, 30, 1], ['navPadding', 'Inner Padding', 0, 12, 1], ['navGap', 'Gap Between Options', 0, 16, 1], ['navItemPadX', 'Option Width', 4, 36, 1], ['navItemPadY', 'Option Height', 3, 20, 1], ['navFontSize', 'Text Size', 11, 20, .5], ['navDividerOpacity', 'Divider Strength', 0, .6, .02]] },
   { t: 'Navigation Bar Hover', r: [['navStiffness', 'Follow Speed', 20, 300, 5], ['navDamping', 'Settle', 6, 40, 1], ['navElasticity', 'Stretch', 0, 1.5, .05], ['navMagnet', 'Lean to Pointer', 0, .6, .01], ['navLabelLag', 'Text Drift', 0, 10, .5], ['navShine', 'Shine', 0, 1, .05]] },
   { t: 'Hover and Motion', r: [['hoverTint', 'Strongest Hover Tint', 0, 1, .05], ['hoverBuild', 'Colour Added Each Pass', .05, 1, .05], ['hoverFade', 'Hover Fade Time (Seconds)', .4, 8, .2], ['ripple', 'Waffle Ripple (Milliseconds a Day)', 0, 50, 1], ['glideTime', 'Text Glide Time (Seconds)', 0, 1.6, .05], ['slide', 'Text Slide Distance', 0, 80, 1]] },
   { t: 'Separation Line', r: [['separatorWidth', 'Line Width', 0, 8, .5], ['separatorOpacity', 'Line Strength', 0, 1, .05]] },

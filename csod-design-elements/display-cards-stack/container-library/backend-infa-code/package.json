@@ -1,0 +1,11 @@
+{
+  "name": "container-library-build",
+  "description": "Tools that bundle liquid-controls.js and .css. Pages don't need them.",
+  "private": true,
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.3.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vite": "8.4.2"
+  }
+}

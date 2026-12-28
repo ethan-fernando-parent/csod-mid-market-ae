@@ -1,0 +1,10 @@
+/* csod-liquid-glass: the card material on an empty layer that fills its parent. Load after liquid-controls.css.
+   The fill, blur and shadow follow .cl-shell in container-library.css, line for line. */
+@font-face{font-family:'Inter Library';font-style:normal;font-weight:100 900;font-display:swap;src:url(../../display-cards-stack/container-library/backend-infa-code/vendor/inter/InterVariable-latin.woff2) format('woff2')}
+:root{--csod-font:'Inter Library','Inter Variable',Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+.cg.ag-glass.ag-card{position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  --ag-glass-fill:rgb(var(--cg-fill)/var(--cg-opacity));--ag-glass-blur:var(--cg-blur);--ag-saturate:var(--cg-saturate);--ag-brightness:var(--cg-brightness);
+  --ag-shadow:0 8px 28px rgb(0 0 0/var(--cg-shadow)),0 1px 3px rgb(0 0 0/calc(var(--cg-shadow)*.85))}
+/* a panel with its own content: <div class="cg-panel">, then csod.glass.panels() */
+.cg-panel{position:relative;isolation:isolate;border-radius:28px}
+.cg-panel>.cg.ag-glass{z-index:-1}

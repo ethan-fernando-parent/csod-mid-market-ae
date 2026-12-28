@@ -3,20 +3,17 @@
    glass), logo. Opening animates only the clip-path and the panel shadow, so the glass never resizes.
    The veil blurs the page behind the open panel. */
 .cp{--cp-ease:cubic-bezier(.22,1,.36,1);--cp-spring:cubic-bezier(.34,1.56,.64,1);position:relative;display:block;margin:0 auto;
-  font:var(--cp-fw,600) var(--cp-fs,12.5px)/1.15 "Salesforce Sans",Arial,Helvetica,sans-serif;color:var(--cp-ink,#141414);-webkit-tap-highlight-color:transparent}
+  font:var(--cp-fw,600) var(--cp-fs,12.5px)/1.15 var(--csod-font);letter-spacing:var(--cp-ls,-.1px);-webkit-font-smoothing:antialiased;color:var(--cp-ink,#141414);-webkit-tap-highlight-color:transparent}
 .cp *,.cp *::before,.cp *::after{box-sizing:border-box}
-.cp-defs{position:absolute;width:0;height:0;overflow:hidden}
 .cp-layer{position:absolute;inset:0;border-radius:inherit;pointer-events:none}
-.cp-glass{background:linear-gradient(160deg,var(--cp-tint-a,rgba(255,255,255,.37)),var(--cp-tint-b,rgba(255,255,255,.13)));
-  box-shadow:inset 1.5px 1.5px 0 -.5px rgba(255,255,255,1),inset -1px -1px 0 -.5px rgba(255,255,255,.8),inset 0 0 0 1px rgba(255,255,255,.35),inset 0 -10px 18px -12px rgba(250,70,22,.18)}
 .cp-sheen{opacity:var(--cp-sheen-o,.25);transition:opacity .35s;
   background:radial-gradient(var(--cp-sheen-r,220px) circle at var(--cp-mx,50%) var(--cp-my,0%),rgba(255,255,255,.85),rgba(255,255,255,0) 60%)}
-.cp-rim{overflow:visible;z-index:3}
+.cp[data-look=dark] .cp-sheen{opacity:.1}
+.cp[data-look=dark] .cp-word{fill:#fff}
 
 /* ---- the pill (closed state) ---- */
 .cp-pill,.cp-logo{position:absolute;top:0;left:50%;border-radius:999px;translate:-50% 0;scale:1}
 .cp-pill{z-index:2;pointer-events:none;transition:scale .5s var(--cp-spring),opacity .2s var(--cp-ease) calc(var(--cp-ot,.55s) * .8)}
-.cp-shadow{z-index:-2}
 .cp-glow{z-index:-1;opacity:0;transition:opacity .45s var(--cp-ease);
   box-shadow:0 0 var(--cp-gs,20px) var(--cp-g1),0 0 calc(var(--cp-gs,20px) * 2.4) var(--cp-g2)}
 .cp-clip{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
@@ -43,7 +40,7 @@
 /* ---- the panel (open state) ---- */
 .cp-nshadow{position:absolute;top:0;left:50%;translate:-50% 0;z-index:0;pointer-events:none;opacity:0;
   width:var(--cp-w0);height:var(--cp-h0);border-radius:var(--cp-r0);
-  box-shadow:var(--cp-nsh),0 0 var(--cp-gs,20px) var(--cp-og1),0 0 calc(var(--cp-gs,20px) * 2.4) var(--cp-og2);
+  box-shadow:0 0 var(--cp-gs,20px) var(--cp-og1),0 0 calc(var(--cp-gs,20px) * 2.4) var(--cp-og2);
   transition:width var(--cp-ot,.55s) var(--cp-ease),height var(--cp-ot,.55s) var(--cp-ease),border-radius var(--cp-ot,.55s) var(--cp-ease),opacity .3s var(--cp-ease) .1s}
 .cp.is-open .cp-nshadow{opacity:1;width:var(--cp-w1);height:var(--cp-h1);border-radius:var(--cp-r1);transition-delay:0s}
 .cp-panel{position:absolute;top:0;left:50%;translate:-50% 0;z-index:1;border-radius:var(--cp-r1);visibility:hidden;pointer-events:none;
@@ -87,9 +84,7 @@
 .cp-under::before{content:'';position:absolute;inset:0;border-radius:inherit;
   box-shadow:0 0 var(--cp-intel-gs,20px) var(--cp-intel-g1),0 0 calc(var(--cp-intel-gs,20px) * 2.2) var(--cp-intel-g2);animation:cp-glow 2.6s ease-in-out infinite}
 @keyframes cp-glow{0%,100%{opacity:.6}50%{opacity:1}}
-.cp-lens{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:var(--cp-lens-tint,rgba(255,255,255,.16));
-  -webkit-backdrop-filter:blur(var(--cp-lens-b,.5px)) saturate(130%);backdrop-filter:blur(var(--cp-lens-b,.5px)) saturate(130%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.35),inset 0 0 0 .5px rgba(255,255,255,.7)}
+.cp-lens{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
 .cp-lens-shine{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
 .cp-lens-shine::before{content:'';position:absolute;top:-80%;bottom:-80%;left:-100%;width:45%;opacity:var(--cp-lens-shine-o,.85);
   background:linear-gradient(90deg,transparent,#FFE3A8,transparent);transform:rotate(18deg)}

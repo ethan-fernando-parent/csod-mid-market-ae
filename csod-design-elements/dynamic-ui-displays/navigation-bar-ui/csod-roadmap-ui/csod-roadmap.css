@@ -1,16 +1,12 @@
 /* csod-roadmap: styles for csod.mountRoadmap (csod-roadmap.js).
-   Bottom to top: shadow, glow, glass (built once at its final size), sheen and shine, rim, content (outline
+   Bottom to top: glow, the shared glass (csod-liquid-glass.css), sheen and shine, content (outline
    calendar and label), and a transparent button on top. Loading fades a background into the glass while the label's
    letters consolidate into three bouncing Cornerstone logomarks; the calendar never animates and nothing here changes the glass's size. */
 .rm{--rm-ease:cubic-bezier(.22,1,.36,1);--rm-spring:cubic-bezier(.34,1.56,.64,1);
   display:block;border-radius:var(--rm-r,22px);scale:1;transform-origin:50% 50%;transition:scale .5s var(--rm-spring);
-  font:var(--rm-fw,600) var(--rm-fs,13px)/1 "Salesforce Sans",Arial,Helvetica,sans-serif;color:var(--rm-ink,#141414);-webkit-tap-highlight-color:transparent}
+  font:var(--rm-fw,600) var(--rm-fs,13px)/1 var(--csod-font);letter-spacing:var(--rm-ls,-.1px);-webkit-font-smoothing:antialiased;color:var(--rm-ink,#141414);-webkit-tap-highlight-color:transparent}
 .rm *,.rm *::before,.rm *::after{box-sizing:border-box}
-.rm-defs{position:absolute;width:0;height:0;overflow:hidden}
 .rm-layer{position:absolute;inset:0;border-radius:inherit;pointer-events:none}
-.rm-glass{background:linear-gradient(160deg,var(--rm-tint-a,rgba(255,255,255,.37)),var(--rm-tint-b,rgba(255,255,255,.13)));
-  box-shadow:inset 1.5px 1.5px 0 -.5px rgba(255,255,255,1),inset -1px -1px 0 -.5px rgba(255,255,255,.8),inset 0 0 0 1px rgba(255,255,255,.35),inset 0 -10px 18px -12px rgba(250,70,22,.18)}
-.rm-shadow{z-index:-2}
 .rm-glow{z-index:-1;opacity:0;transition:opacity .45s var(--rm-ease);
   box-shadow:0 0 var(--rm-gs,20px) var(--rm-g1),0 0 calc(var(--rm-gs,20px) * 2.4) var(--rm-g2)}
 .rm-clip{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
@@ -21,7 +17,7 @@
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);transform:rotate(var(--rm-shine-a,18deg))}
 .rm-shine.go::before{animation:rm-sweep var(--rm-shine-d,1s) cubic-bezier(.3,.6,.3,1) both}
 @keyframes rm-sweep{from{left:calc(var(--rm-shine-w,40%) * -1.4)}to{left:105%}}
-.rm-rim{overflow:visible;z-index:3}
+.rm[data-look=dark] .rm-sheen{opacity:.1}
 
 /* content: calendar + label */
 .rm-content{position:absolute;left:var(--rm-padx,14px);top:50%;translate:0 -50%;z-index:2;display:inline-flex;width:max-content;align-items:center;gap:var(--rm-gap,9px);
