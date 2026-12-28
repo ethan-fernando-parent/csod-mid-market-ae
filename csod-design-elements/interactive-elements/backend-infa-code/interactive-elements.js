@@ -178,13 +178,13 @@ function spread(ys, gap, lo, hi) {
 }
 
 /* ---------------------------------------------------------------- navigation bars: the approved navigation-bar-ui, stretched to the column */
-var NAV = { navOpacity: .3, navBlur: 14, navRefraction: .65, navShadow: .5, navRadius: 16, navPadding: 5, navGap: 2, navItemPadX: 10, navItemPadY: 9, navFontSize: 14, navFontWeight: 500, navStiffness: 75, navDamping: 15, navElasticity: .6, navMagnet: .25, navLabelLag: 3, navShine: .85, navDividerOpacity: .22,
+var NAV = { navRadius: 16, navPadding: 5, navGap: 2, navItemPadX: 10, navItemPadY: 9, navFontSize: 14, navFontWeight: 500, navStiffness: 75, navDamping: 15, navElasticity: .6, navMagnet: .25, navLabelLag: 3, navShine: .85, navDividerOpacity: .22,
   navIntelFill: .92, navIntelGlow: .75, navIntelGlowSize: 18, navIntelSpeed: 6, navIntelRing: 1, navIntelRingSpeed: 2.4, navIntelRingWidth: 1.6, navIntelTwinkle: .9 };
 /* d: { intelligence: [...], selectOn }. names: option -> label, when they differ */
 function wireNav(x, slot, options, d, label, change, names) {
   if (!C.mountNavBar) throw new Error('This element needs navigation-bar-ui.js first');
   var el = document.createElement('nav'), timer = 0, last = null; slot.append(el); slot.classList.add('ie-nav');
-  function look() { var D = x.design(), o = { layout: D.navShape === 'pill' ? 'pill' : 'rounded-rectangle', ink: D.ink, accent: D.theme === 'dark' ? D.ink : D.accentText, glow: D.theme === 'dark' ? .15 : .5, tint: D.theme === 'dark' ? '#48484e' : '#ffffff' }; Object.keys(NAV).forEach(function (k) { o[k.charAt(3).toLowerCase() + k.slice(4)] = D[k]; }); slot.dataset.theme = D.theme; return o; }
+  function look() { var D = x.design(), o = { layout: D.navShape === 'pill' ? 'pill' : 'rounded-rectangle', ink: D.ink, accent: D.theme === 'dark' ? D.ink : D.accentText, look: D.theme === 'dark' ? 'dark' : 'light' }; Object.keys(NAV).forEach(function (k) { o[k.charAt(3).toLowerCase() + k.slice(4)] = D[k]; }); slot.dataset.theme = D.theme; return o; }
   var bar = C.mountNavBar(el, Object.assign(look(), { items: options.map(function (s) { return { id: s, label: names ? names[s] : s }; }), active: '', title: '', label: label, intelligence: options.filter(function (s) { return arr(d.intelligence).indexOf(s) >= 0; }), onSelect: function (id) { clearTimeout(timer); change(id); } }));
   if (d.selectOn === 'hover') {
 /* only real movement counts, so a page that scrolls or redraws under a still pointer never changes the choice */

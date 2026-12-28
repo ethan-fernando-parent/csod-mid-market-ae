@@ -126,16 +126,10 @@ SPECS = [
     ("design/typography.css",
      r"^(\*|html|body|h1|h2|h3|p|button|button:focus-visible|input:focus-visible|\.kick|\.hint|\.sh|\.pill|\.sr)$",
      None, "Base type scale and focus rings (font: Salesforce Sans, see design/README.md)."),
-    ("dynamic-ui-displays/liquid-glass-ui/reference/liquid-glass.css",
-     r"^\.glass|^#s[0-3R] \.glass|^\.seg$", None,
-     "v8 Liquid Glass material: frosted fill, pointer specular (::before), rim (::after), "
-     "per-chapter variants (#s1/#s2/#s3/#sR) and the refractive nav pass (#lgr)."),
     ("dynamic-background/csod-logo-ninja/logomark-field.css", r"^#bgf", None,
      "Warm blob field with rising, swaying logomark bubbles (+ dormant cool layer)."),
     ("logo-INT/csod-parent-home/logo-preloader.css", r"^#(intro|wipe|skip)\b", None,
      "Logo preloader overlay, orange circular wipe and skip button."),
-    ("dynamic-ui-displays/liquid-glass-ui/reference/segmented-control.css", r"^\.seg\b|^\.tab\b|^\.tab\[|^\.tab:", r"^\.tabs",
-     "Glass chapter switcher with a sliding, squashing thumb."),
 ]
 
 ICON_NAMES = ["people", "warehouse", "acquisitions"]

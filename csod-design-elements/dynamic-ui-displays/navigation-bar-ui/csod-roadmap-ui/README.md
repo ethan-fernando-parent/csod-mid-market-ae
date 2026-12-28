@@ -6,7 +6,7 @@ The Roadmap button for proposal pages, in liquid glass and always oriented top l
 
 ## What it does
 
-- **Liquid glass:** the same engine as [`csod-product-ui`](../csod-product-ui/): a refraction map built from the button's exact outline, a rim lit from the light angle, a pointer-following sheen and an area-scaled shadow. The glass is built once at its final size and never resizes, so it never flickers. Full refraction runs in Chrome, Edge and Arc; Safari and Firefox show a frosted blur.
+- **Liquid glass:** the standard glass from [`csod-liquid-glass-ui`](../../csod-liquid-glass-ui/), with a pointer-following sheen. It is fitted once at its final size and never resizes, so it never flickers. Full refraction runs in Chrome, Edge and Arc; Safari and Firefox show a frosted blur.
 - **Orientation:** fixed to the top left of the page (`top`, `left`).
 - **Calendar:** an outline-only line graphic on a 24 px grid. Eight are included: `outline` (default), `grid`, `week`, `timeline`, `check`, `event`, `clock` and `spark` (the Cornerstone four-point spark). It does not animate.
 - **Hover:** a light sweep (shine), a brighter glass sheen under the pointer, a soft glow and a slight swell.
@@ -18,8 +18,12 @@ The Roadmap button for proposal pages, in liquid glass and always oriented top l
 
 ```html
 <link rel="stylesheet" href="design/brand-tokens.css">
+<link rel="stylesheet" href="display-cards-stack/container-library/liquid-controls.css">
+<link rel="stylesheet" href="dynamic-ui-displays/csod-liquid-glass-ui/csod-liquid-glass.css">
 <link rel="stylesheet" href="dynamic-ui-displays/navigation-bar-ui/csod-roadmap-ui/csod-roadmap.css">
 <div id="roadmap"></div>
+<script src="display-cards-stack/container-library/liquid-controls.js"></script>
+<script src="dynamic-ui-displays/csod-liquid-glass-ui/csod-liquid-glass.js"></script>
 <script src="dynamic-ui-displays/navigation-bar-ui/csod-roadmap-ui/csod-roadmap.js"></script>
 <script>
   const rm = csod.mountRoadmap(document.getElementById('roadmap'), { layout: 'pill' });   // or 'rounded-rectangle'
@@ -36,12 +40,12 @@ The Roadmap button for proposal pages, in liquid glass and always oriented top l
 |---|---|
 | Content | `layout` ('pill' or 'rounded-rectangle'), `label` ('Roadmap'), `ariaLabel` ('Open the roadmap') |
 | Orientation | `position` ('fixed'), `top` (22), `left` (22), `zIndex` (60) |
-| Liquid glass | `tint` ('#ffffff'), `opacity` (.1), `refraction` (.2), `blur` (14), `reflection` (.7), `saturate` (1.9), `dispersion` (.2), `bevel` (0 = auto), `lightAngle` (-75), `shadow` (.9), `render` ('auto', 'svg' or 'css') |
-| Shape and calendar | `height` (44), `padX` (16), `radius` (14, rounded rectangle only), `gap` (8), `iconSize` (20), `fontSize` (13), `fontWeight` (600), `ink` ('#141414'), `accent` ('#FA4616', focus ring), `calendar` ('outline'), `iconStroke` (1.6), `iconColor` ('#141414') |
+| Liquid glass | `look` ('light', 'dark' or 'clean'). Every other glass value is set once, in [`csod-liquid-glass-ui`](../../csod-liquid-glass-ui/) |
+| Shape and calendar | `height` (44), `padX` (16), `radius` (14, rounded rectangle only), `gap` (8), `iconSize` (20), `fontSize` and `fontWeight` (0: the standard 14 px, 500), `ink` ('': the look's own), `accent` ('#FA4616', focus ring), `calendar` ('outline'), `iconStroke` (1.6), `iconColor` ('': follows `ink`) |
 | Hover | `hoverScale` (1.04), `hoverGlow` (.19), `glowColor` ('#fff7f5'), `glowSize` (20), `hoverSheen` (.8), `shine` (.9), `shineWidth` (.4), `shineAngle` (18), `shineDuration` (1 s) |
 | Loading | `loadMode` ('timed' or 'manual'), `loadTime` (3 s) |
 | Text to logomarks | `calHide` (true), `calHideTime` (.2 s), `calHideScale` (.15), `markPlace` ('centre' or 'label'), `conTime` (.45 s), `conStagger` (.03 s), `conScale` (.2), `conBlur` (1.5 px), `markPop` (.35 s) |
 | Logomarks | `markSize` (8.25 px), `markColor` ('#ffe7e0'), `markGap` (4 px), `markShadow` (.25), `bounce` (7.5 px), `bounceSpeed` (1.5 s), `markStagger` (.16), `squash` (0), `markSpin` (0°) |
 | Loading background | `bgMode` ('shimmer'; also 'aurora', 'gradient', 'pulse', 'color', 'none'), `bgColor` ('#ff4d00'), `bgColor2` ('#fff5f0'), `bgColor3` ('#ff0000'), `bgOpacity` (.8), `bgSpeed` (1), `bgBlur` (24 px), `bgScale` (1), `bgFade` (.45 s) |
 
-The defaults also live on `csod.mountRoadmap.defaults`. These values were tuned in a slider preview and approved on 22 December 2026.
+The defaults also live on `csod.mountRoadmap.defaults`. These values were tuned in a slider preview and approved on 22 December 2026. The glass and type were standardised on 28 December 2026.

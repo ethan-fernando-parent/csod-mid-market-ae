@@ -7,14 +7,15 @@
 <title>Dynamic backgrounds · CSOD design elements</title>
 <link rel="stylesheet" href="../design/brand-tokens.css">
 <link rel="stylesheet" href="../design/typography.css">
-<link rel="stylesheet" href="../dynamic-ui-displays/liquid-glass-ui/reference/liquid-glass.css">
-<link rel="stylesheet" href="../dynamic-ui-displays/liquid-glass-ui/reference/segmented-control.css">
+<link rel="stylesheet" href="../display-cards-stack/container-library/liquid-controls.css">
+<link rel="stylesheet" href="../dynamic-ui-displays/csod-liquid-glass-ui/csod-liquid-glass.css">
 <link rel="stylesheet" href="csod-logo-ninja/csod-logo-ninja.css">
 <link rel="stylesheet" href="csod-step-&amp;-repeat/csod-step-and-repeat.css">
 <link rel="stylesheet" href="csod-galaxy/csod-galaxy.css">
+<link rel="stylesheet" href="../dynamic-ui-displays/navigation-bar-ui/navigation-bar-ui.css">
 <style>
 /* switcher page: the chosen background fills the screen; a glass header, info card and
-   segmented slider float over it. Backgrounds cross-fade (900 ms) when you switch. */
+   pill navigation bar float over it. Backgrounds cross-fade (900 ms) when you switch. */
 #stage{position:fixed;inset:0;z-index:0}
 #stage .bgl{position:absolute;inset:0;opacity:0;transition:opacity .9s var(--sp)}
 #stage .bgl.on{opacity:1}
@@ -33,9 +34,7 @@
 .info .swap{transition:opacity .3s ease}
 .info.fading .swap{opacity:0}
 .pick{margin-left:auto}
-.pick .tab{padding:10px 18px;min-height:44px;font-weight:500}
-body[data-tone=dark] .glass{background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(255,255,255,.80));border-color:rgba(255,255,255,.9)}
-@media(max-width:720px){.foot{flex-direction:column-reverse;align-items:stretch}.pick{margin:0 auto;max-width:100%}.pick .tab{padding:10px 12px}.info{max-width:none}.brand .pill{display:none}.info a{display:inline-block;margin:8px 0 0}}
+@media(max-width:720px){.foot{flex-direction:column-reverse;align-items:stretch}.pick{margin:0 auto;max-width:100%}.info{max-width:none}.brand .pill{display:none}.info a{display:inline-block;margin:8px 0 0}}
 @media(prefers-reduced-motion:reduce){#stage .bgl{transition:none}}
 </style>
 </head>
@@ -43,19 +42,20 @@ body[data-tone=dark] .glass{background:linear-gradient(150deg,rgba(255,255,255,.
 <div id="stage" aria-hidden="true"></div>
 <div class="ui">
   <header class="bar">
-    <div class="glass brand"><img src="../branded-assets/logo/cornerstone-logo.svg" alt="Cornerstone"><span class="pill">Dynamic backgrounds</span></div>
-    <a class="glass back" href="../">All elements</a>
+    <div class="cg-panel brand"><img src="../branded-assets/logo/cornerstone-logo.svg" alt="Cornerstone"><span class="pill">Dynamic backgrounds</span></div>
+    <a class="cg-panel back" href="../">All elements</a>
   </header>
   <div></div>
   <div class="foot">
-    <section class="glass info" id="info" aria-live="polite">
+    <section class="cg-panel info" id="info" aria-live="polite">
       <div class="swap"><span class="kick">Dynamic background</span><h1 id="name"></h1><p id="desc"></p><code id="use"></code><a id="open" href="#">Open on its own &#8599;</a></div>
     </section>
-    <nav class="glass seg pick" role="tablist" id="pick" aria-label="Background type"><span class="thumb"></span></nav>
+    <nav class="pick" id="pick"></nav>
   </div>
 </div>
-<script src="../dynamic-ui-displays/liquid-glass-ui/reference/liquid-glass.js"></script>
-<script src="../dynamic-ui-displays/liquid-glass-ui/reference/segmented-control.js"></script>
+<script src="../display-cards-stack/container-library/liquid-controls.js"></script>
+<script src="../dynamic-ui-displays/csod-liquid-glass-ui/csod-liquid-glass.js"></script>
+<script src="../dynamic-ui-displays/navigation-bar-ui/navigation-bar-ui.js"></script>
 <script src="csod-logo-ninja/csod-logo-ninja.js"></script>
 <script src="csod-step-&amp;-repeat/csod-step-and-repeat.js"></script>
 <script src="csod-galaxy/csod-galaxy.js"></script>
@@ -78,10 +78,10 @@ function show(i) {
   document.body.dataset.tone = b.tone;
   history.replaceState(null, '', '#' + b.id);
 }
-csod.liquidGlass(document.body);
+csod.glass.panels();
 var start = Math.max(0, BG.findIndex(function (b) { return '#' + b.id === location.hash; }));
-var seg = csod.mountSegmented($('pick'), BG.map(function (b) { return b.label; }), function (i) { if (ready) show(i); });
-show(start); seg.select(start); ready = true;
+csod.mountNavBar($('pick'), { layout: 'pill', label: 'Background type', items: BG.map(function (b) { return { id: b.id, label: b.label }; }), active: BG[start].id, intelligence: [], onSelect: function (id) { show(BG.findIndex(function (b) { return b.id === id; })); } });
+show(start); ready = true;
 </script>
 </body>
 </html>

@@ -8,7 +8,8 @@
 <link rel="stylesheet" href="../../design/brand-tokens.css">
 <link rel="stylesheet" href="../../design/typography.css">
 <link rel="stylesheet" href="../../dynamic-background/csod-logo-ninja/logomark-field.css">
-<link rel="stylesheet" href="../../dynamic-ui-displays/liquid-glass-ui/reference/liquid-glass.css">
+<link rel="stylesheet" href="../../display-cards-stack/container-library/liquid-controls.css">
+<link rel="stylesheet" href="../../dynamic-ui-displays/csod-liquid-glass-ui/csod-liquid-glass.css">
 <link rel="stylesheet" href="csod-click-to-expand.css">
 <style>
 body{overflow:auto}
@@ -21,15 +22,16 @@ body{overflow:auto}
 </head>
 <body>
 <div id="bgf" aria-hidden="true"></div>
-<div class="demo"><div class="glass card"><span class="kick">CSOD design elements · logo-INT</span><h1>Click to expand</h1>
+<div class="demo"><div class="cg-panel card"><span class="kick">CSOD design elements · logo-INT</span><h1>Click to expand</h1>
 <p>A liquid-glass orb holds the logomark. Click it: the orb makes one full 3D rotation while it stretches into a capsule and the wordmark slides out, then an orange wipe reveals this page. Move the pointer to tilt the glass before clicking. Escape or Skip jumps straight here. <a href="../../">All elements</a></p>
 <button class="replay" type="button" onclick="location.reload()">Replay</button></div></div>
 <script src="../../dynamic-background/csod-logo-ninja/logomark-field.js"></script>
-<script src="../../dynamic-ui-displays/liquid-glass-ui/reference/liquid-glass.js"></script>
+<script src="../../display-cards-stack/container-library/liquid-controls.js"></script>
+<script src="../../dynamic-ui-displays/csod-liquid-glass-ui/csod-liquid-glass.js"></script>
 <script src="csod-click-to-expand.js"></script>
 <script>
 csod.mountLogomarkField(document.getElementById('bgf'));
-csod.liquidGlass(document.body);
+csod.glass.panels();
 csod.playClickToExpand({onReveal:function(){document.body.dataset.revealed='1'}});
 </script>
 </body>

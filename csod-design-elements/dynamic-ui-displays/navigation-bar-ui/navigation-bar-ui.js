@@ -1,12 +1,9 @@
 /* navigation-bar-ui: Cornerstone navigation bar in three formats (pill, rounded-rectangle,
-   directory-tree), all made of liquid glass.
+   directory-tree), all made of the one liquid glass in csod-liquid-glass.js.
 
-   user-display     The glass is a vanilla port of liquid-glass-ui v2
-                    (dynamic-ui-displays/liquid-glass-ui): the refraction map comes from the bar's
-                    signed distance field (rounded rectangle, exact), so light bends perpendicular to
-                    the outline and the flat centre is perfectly clear. Snell's law across a squircle
-                    bevel, an area-scaled bevel and shadow, a specular rim lit from lightAngle,
-                    a pointer-following sheen and a CSS fallback for Safari and Firefox.
+   user-display     The glass, its rim and the hover lens come from csod.glass: the same engine and settings
+                    as the display cards. The only glass option here is look: 'light', 'dark' or 'clean'.
+                    Type is the label step of the cards' scale (csod.glass.type) unless fontSize or fontWeight is given.
    user-interface   Motion-lag hover: a clear glass lens follows the hovered option on a spring
                     (stiffness, damping), stretches along its motion (elasticity), leans toward the
                     pointer (magnet), and the label drifts after the pointer (labelLag). Each new
@@ -25,10 +22,8 @@
 
    Options (defaults in DEF, per-layout defaults in LAYOUT_DEF):
      content     items [{ id, label, icon?, href?, children? }], active, label (aria), title
-     glass       tint, opacity, refraction, blur, reflection, glow, glowColor, bevel (0 = auto),
-                 lightAngle, saturate, dispersion, shadow, render ('auto' | 'svg' | 'css')
-     motion      stiffness, damping, elasticity, magnet, labelLag, labelLagTime,
-                 lensTint, lensRefraction, lensBlur, hotspot
+     glass       look ('light' | 'dark' | 'clean'). Every other glass value is set once, in csod-liquid-glass.js
+     motion      stiffness, damping, elasticity, magnet, labelLag, labelLagTime, hotspot
      shine       shine, shineWidth, shineAngle, shineDuration, shineColor, shineLoop, shineOn ('each' | 'enter'),
                  textShine, textShineColor
      design      activeStyle ('glass' | 'solid' | 'tint' | 'underline'), radius, padding, gap,
@@ -48,7 +43,6 @@
 */
 (function (g) {
   'use strict';
-  var NS = 'http://www.w3.org/2000/svg';
   var LOGO = 'M145.6,84.4c-5.4,35.1-35.7,62.1-72.4,62.1C32.8,146.4,0,113.7,0,73.2S32.8,0,73.2,0c36.6,0,67,26.9,72.4,62.1c-7.5,6-16.9,9.5-27.2,9.5c-24,0-43.6-19.1-43.6-42.9c0-0.4,0-2.3-1.6-2.3s-1.6,2-1.6,2.3c0,23-18.9,42.9-42.9,42.9c-0.3,0-2.2-0.1-2.2,1.6c0,1.7,2,1.6,2.2,1.6c23.1,0,42.9,19.1,42.9,42.9c0,0.4,0.2,2.3,1.6,2.3s1.6-1.7,1.6-2.3c0-23.5,19.4-42.9,43.6-42.9C128.5,74.8,138.1,78.4,145.6,84.4z';
   var MARK = '<svg class="nv-mark" viewBox="0 0 145.6 146.4" aria-hidden="true" focusable="false"><path fill="#FA4616" d="' + LOGO + '"/></svg>';
   var STAR = '<svg viewBox="0 0 24 24" focusable="false"><path d="M12 0C12.8 7.2 16.8 11.2 24 12C16.8 12.8 12.8 16.8 12 24C11.2 16.8 7.2 12.8 0 12C7.2 11.2 11.2 7.2 12 0Z"/></svg>';
@@ -74,28 +68,25 @@
     dot: '<circle cx="12" cy="12" r="3"/>'
   };
   var ITEMS = [
-    { id: 'current-state', label: 'Current state' },
+    { id: 'current-state', label: 'Current State' },
     { id: 'problem', label: 'Problem' },
-    { id: 'future-state', label: 'Future state' },
+    { id: 'future-state', label: 'Future State' },
     { id: 'roi', label: 'ROI' },
     { id: 'value', label: 'Value' },
     { id: 'solution', label: 'Solution' }
   ];
   var DEF = {
     layout: 'pill', items: null, active: 'current-state', label: 'Proposal chapters', title: 'Proposal',
-    /* user-display: liquid glass */
-    /* approved 22 Dec 2026 on the pill, applied to all three formats */
-    tint: '#ffffff', opacity: .25, refraction: .65, blur: 20, reflection: .65, glow: .5, glowColor: '#ffffff',
-    bevel: 12, lightAngle: -45, saturate: 1.7, dispersion: .25, shadow: 1, render: 'auto',
+    /* user-display: the shared glass */
+    look: 'light',
     /* user-interface: motion-lag hover */
-    stiffness: 75, damping: 15, elasticity: .6, magnet: .25, labelLag: 3, labelLagTime: .5,
-    lensTint: .16, lensRefraction: 1, lensBlur: .5, hotspot: .45,
+    stiffness: 75, damping: 15, elasticity: .6, magnet: .25, labelLag: 3, labelLagTime: .5, hotspot: .45,
     /* user-interface: shine */
     shine: .85, shineWidth: .45, shineAngle: 18, shineDuration: .9, shineColor: '#ffffff', shineLoop: false, shineOn: 'each',
     textShine: false, textShineColor: '#ff3d3d',
     /* navigation-bar-design */
-    activeStyle: 'glass', radius: 20, padding: 6, gap: 2, itemPadX: 16, itemPadY: 9, fontSize: 14, fontWeight: 500,
-    ink: '#000000', accent: '#fb3904', icons: false, labels: true, logo: false, fullWidth: false,
+    activeStyle: 'glass', radius: 20, padding: 6, gap: 2, itemPadX: 16, itemPadY: 9, fontSize: 0, fontWeight: 0,
+    ink: '', accent: '', icons: false, labels: true, logo: false, fullWidth: false,
     treeWidth: 264, indent: 18, treeLines: true, expandAll: false,
     dividers: true, dividerHeight: .2, dividerWidth: 1, dividerOpacity: .22, dividerHide: true,
     /* user-interface: intelligence hover (emulates the csod intelligence background) */
@@ -108,97 +99,11 @@
     'rounded-rectangle': { radius: 16, title: '' },
     /* smaller type and calmer motion so moving down the list is seamless: labels stay put, the lens keeps
        to the rows (no sideways lean), the shine sweeps once on entry rather than on every row */
-    'directory-tree': { radius: 22, padding: 10, itemPadY: 6, fontSize: 12.5, labelLag: 0, shineOn: 'enter', treeLines: false }
+    'directory-tree': { radius: 22, padding: 10, itemPadY: 6, labelLag: 0, shineOn: 'enter', treeLines: false }
   };
   var STRUCT = { layout: 1, items: 1, icons: 1, labels: 1, logo: 1, title: 1, label: 1, expandAll: 1, intelligence: 1 };
 
-  /* ------------------------------------------------------------ glass engine (port of liquid-glass-ui v2) */
-
-  function sdRR(x, y, w, h, r) {
-    var px = Math.abs(x - w / 2) - (w / 2 - r), py = Math.abs(y - h / 2) - (h / 2 - r);
-    var ox = Math.max(px, 0), oy = Math.max(py, 0);
-    return Math.sqrt(ox * ox + oy * oy) + Math.min(Math.max(px, py), 0) - r;
-  }
-  function autoBevel(w, h) { var s = Math.sqrt(Math.max(1, w * h)); return Math.max(0, Math.min(Math.min(w, h) / 2, 1.6 * Math.pow(s, .55))); }
-  function refractedShift(u, refr) {
-    if (u <= 0 || !refr) return 0;
-    var n = 1 + .5 * Math.abs(refr), v = Math.min(u, .995), v4 = v * v * v * v, base = Math.max(1e-9, 1 - v4);
-    var h = Math.pow(base, .25), slope = v * v * v * Math.pow(base, -.75);
-    var th = Math.atan(slope), tt = Math.asin(Math.sin(th) / n);
-    return h * Math.tan(th - tt);
-  }
-  function smooth(a, b, x) { var t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
-
-  var cache = new Map();
-  /* Displacement map: R, G = x, y shift (0.5 = none), B = specular rim. */
-  function bevelMap(w, h, r, refr, refl, bw, light, maxMap) {
-    w = Math.max(1, Math.round(w)); h = Math.max(1, Math.round(h));
-    var key = [w, h, Math.round(r * 4), Math.round(refr * 100), Math.round(refl * 100), Math.round((bw || 0) * 10), Math.round(light), maxMap].join();
-    var hit = cache.get(key);
-    if (hit) { cache.delete(key); cache.set(key, hit); return hit; }
-    r = Math.min(r, w / 2, h / 2);
-    var res = Math.min(1, maxMap / Math.max(w, h)), gw = Math.max(1, Math.ceil(w * res)), gh = Math.max(1, Math.ceil(h * res));
-    var bevel = Math.min(Math.min(w, h) / 2, bw > 0 ? bw : autoBevel(w, h));
-    var a = light * Math.PI / 180, Lx = Math.sin(a), Ly = -Math.cos(a), sign = refr >= 0 ? -1 : 1;
-    refl = Math.max(0, Math.min(1, refl));
-    var n = gw * gh, dx = new Float32Array(n), dy = new Float32Array(n), sp = new Float32Array(n), maxS = 0, e = .25;
-    for (var j = 0; j < gh; j++) for (var i = 0; i < gw; i++) {
-      var x = (i + .5) / res, y = (j + .5) / res, t = -sdRR(x, y, w, h, r);
-      if (t <= 0 || bevel <= 0) continue;
-      var u = 1 - t / bevel;
-      if (u <= 0) continue; /* flat optical centre: zero distortion */
-      var nx = sdRR(x + e, y, w, h, r) - sdRR(x - e, y, w, h, r), ny = sdRR(x, y + e, w, h, r) - sdRR(x, y - e, w, h, r);
-      var len = Math.sqrt(nx * nx + ny * ny) || 1; nx /= len; ny /= len;
-      var k = j * gw + i, s = bevel * refractedShift(u, refr);
-      dx[k] = sign * s * nx; dy[k] = sign * s * ny;
-      if (s > maxS) maxS = s;
-      if (refl > 0) {
-        var ndl = nx * Lx + ny * Ly, rim = smooth(.35, 1, u) * u * u * u;
-        var lit = Math.pow(Math.max(0, ndl), 2) + .35 * Math.pow(Math.max(0, -ndl), 2);
-        sp[k] = Math.min(1, refl * rim * lit * 1.6);
-      }
-    }
-    var scale = 2 * maxS, c = document.createElement('canvas'); c.width = gw; c.height = gh;
-    var cx = c.getContext('2d'), img = cx.createImageData(gw, gh), px = img.data;
-    for (var q = 0; q < n; q++) {
-      var o4 = q * 4;
-      px[o4] = scale ? Math.round(255 * (.5 + dx[q] / scale)) : 128;
-      px[o4 + 1] = scale ? Math.round(255 * (.5 + dy[q] / scale)) : 128;
-      px[o4 + 2] = Math.round(255 * sp[q]); px[o4 + 3] = 255;
-    }
-    cx.putImageData(img, 0, 0);
-    var map = { url: c.toDataURL('image/png'), scale: scale, w: w, h: h };
-    cache.set(key, map);
-    if (cache.size > 64) cache.delete(cache.keys().next().value);
-    return map;
-  }
-  /* blur -> refract through the map (optionally split per colour channel) -> saturate -> add specular */
-  function filterMarkup(id, map, blur, sat, disp) {
-    var src = blur > 0 ? 'b' : 'SourceGraphic', d = Math.max(0, Math.min(1, disp)), dm = function (sc, res) {
-      return '<feDisplacementMap in="' + src + '" in2="m" scale="' + sc.toFixed(2) + '" xChannelSelector="R" yChannelSelector="G" result="' + res + '"/>';
-    };
-    return '<filter id="' + id + '" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
-      (blur > 0 ? '<feGaussianBlur in="SourceGraphic" stdDeviation="' + blur + '" edgeMode="duplicate" result="b"/>' : '') +
-      '<feImage href="' + map.url + '" x="0" y="0" width="' + map.w + '" height="' + map.h + '" preserveAspectRatio="none" result="m"/>' +
-      (d > 0
-        ? dm(map.scale * (1 + .5 * d), 'dr') + dm(map.scale, 'dg') + dm(map.scale * (1 - .5 * d), 'db') +
-          '<feColorMatrix in="dr" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="cr"/>' +
-          '<feColorMatrix in="dg" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="cg"/>' +
-          '<feColorMatrix in="db" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="cb"/>' +
-          '<feComposite in="cr" in2="cg" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="rg"/>' +
-          '<feComposite in="rg" in2="cb" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="d"/>'
-        : dm(map.scale, 'd')) +
-      '<feColorMatrix in="d" type="saturate" values="' + sat + '" result="s"/>' +
-      '<feColorMatrix in="m" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 1 0 0" result="sp"/>' +
-      '<feComposite in="sp" in2="s" operator="over"/></filter>';
-  }
-  var svgOK;
-  function supportsSvg() {
-    if (svgOK !== undefined) return svgOK;
-    var b = navigator.userAgentData && navigator.userAgentData.brands;
-    var chromium = b ? b.some(function (x) { return /Chromium/i.test(x.brand); }) : /Chrome\/\d+/.test(navigator.userAgent);
-    return (svgOK = !!(chromium && g.CSS && CSS.supports('backdrop-filter', 'url(#a)')));
-  }
+  function G() { if (!g.csod || !g.csod.glass) throw new Error('This needs csod-liquid-glass.js first'); return g.csod.glass; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function mixc(c, a) { return 'color-mix(in srgb, ' + c + ' ' + Math.round(Math.max(0, Math.min(1, a)) * 100) + '%, transparent)'; }
 
@@ -206,18 +111,18 @@
 
   var uidN = 0;
   function mountNavBar(el, opts) {
-    var uid = 'nv' + (++uidN), fN = 0;
+    var uid = 'nv' + (++uidN);
     var o = {}, k, lay = (opts && opts.layout) || DEF.layout;
     for (k in DEF) o[k] = DEF[k];
     for (k in LAYOUT_DEF[lay] || {}) o[k] = LAYOUT_DEF[lay][k];
     for (k in opts || {}) if (opts[k] !== undefined) o[k] = opts[k];
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var mode = 'css', defs, glass, sheen, shadowL, rimSvg, rimRect, grad, thumb, lens, lensShine, intelEl;
-    var items = [], active = o.active, hoverEl = null, ptr = null, slots = {};
+    var glass, sheen, bar = null, drop = null, thumb, lens, lensShine, intelEl;
+    var items = [], active = o.active, hoverEl = null, ptr = null;
     var S = { thumb: spring4(), lens: spring4() };
-    var raf = 0, last = 0, until = 0, lensKey = '', W = 0, H = 0, settleT = 0, alive = true;
+    var raf = 0, last = 0, until = 0, W = 0, H = 0, alive = true;
     var ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(function () {
-      remap(true); clearTimeout(settleT); settleT = setTimeout(function () { remap(false); }, 160); kick(400);
+      remap(); kick(400);
     }) : null;
 
     function spring4() { var f = function () { return { p: 0, v: 0 }; }; return { x: f(), y: f(), w: f(), h: f(), init: false }; }
@@ -255,26 +160,21 @@
         h = (brand ? '<span class="nv-brand">' + (o.logo ? MARK : '') + (rect && o.title ? '<span class="nv-title">' + esc(o.title) + '</span>' : '') + '</span>' : '') +
           '<ul class="nv-list">' + list.map(function (it) { return '<li>' + itemHTML(it, false, false, false, isIntel(it.id)) + '</li>'; }).join('') + '</ul>';
       }
-      el.innerHTML = '<svg class="nv-defs" aria-hidden="true" focusable="false"><defs></defs></svg>' +
-        '<span class="nv-layer nv-shadow" aria-hidden="true"></span><span class="nv-layer nv-glass" aria-hidden="true"></span>' +
-        '<span class="nv-layer nv-sheen" aria-hidden="true"></span>' +
-        '<svg class="nv-layer nv-rim" aria-hidden="true" focusable="false"><defs><linearGradient id="' + uid + '-rim" gradientUnits="userSpaceOnUse">' +
-        '<stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff"/><stop offset=".75" stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>' +
-        '<rect fill="none" stroke="url(#' + uid + '-rim)" stroke-width="1.25"/></svg>' +
+      if (bar) { bar.destroy(); drop.destroy(); }
+      el.innerHTML = '<span class="nv-glass" aria-hidden="true"></span><span class="nv-layer nv-sheen" aria-hidden="true"></span>' +
         '<span class="nv-thumb" aria-hidden="true"></span>' +
         '<span class="nv-intel" aria-hidden="true"><span class="nv-intel-fill"><span class="nv-intel-streak"></span>' +
         '<span class="nv-intel-sparks">' + sparks(FILL_SPARKS) + '</span></span></span>' +
         '<div class="nv-content">' + h + '</div>' +
-        '<span class="nv-lens" aria-hidden="true"><span class="nv-lens-shine"></span>' +
+        '<span class="nv-lens" aria-hidden="true"><span class="nv-lens-glass"></span><span class="nv-lens-shine"></span>' +
         '<svg class="nv-ring" focusable="false"><rect class="r-base" pathLength="100"/><rect class="r-trail" pathLength="100"/>' +
         '<rect class="r-head" pathLength="100"/><rect class="r-core" pathLength="100"/></svg>' +
         '<span class="nv-ring-sparks">' + sparks(RING_SPARKS) + '</span></span>';
-      defs = el.querySelector('.nv-defs defs'); glass = el.querySelector('.nv-glass'); sheen = el.querySelector('.nv-sheen');
-      shadowL = el.querySelector('.nv-shadow'); rimSvg = el.querySelector('.nv-rim'); rimRect = rimSvg.querySelector('rect');
-      grad = rimSvg.querySelector('linearGradient'); thumb = el.querySelector('.nv-thumb'); lens = el.querySelector('.nv-lens');
+      glass = el.querySelector('.nv-glass'); sheen = el.querySelector('.nv-sheen'); thumb = el.querySelector('.nv-thumb'); lens = el.querySelector('.nv-lens');
+      bar = G().attach(glass, { look: o.look }); drop = G().attach(el.querySelector('.nv-lens-glass'), { look: o.look, lens: true });
       lensShine = el.querySelector('.nv-lens-shine'); intelEl = el.querySelector('.nv-intel');
       items = [].slice.call(el.querySelectorAll('.nv-item'));
-      slots = {}; lensKey = ''; hoverEl = null; S.thumb.init = S.lens.init = false;
+      hoverEl = null; S.thumb.init = S.lens.init = false;
       mark();
     }
     function mark() {
@@ -290,88 +190,37 @@
     }
     function style() {
       var s = el.style, set = function (n, v) { s.setProperty(n, v); };
-      set('--nv-ink', o.ink); set('--nv-accent', o.accent); set('--nv-on', o.activeStyle === 'solid' ? '#ffffff' : o.accent);
-      set('--nv-fs', o.fontSize + 'px'); set('--nv-fw', String(o.fontWeight)); set('--nv-px', o.itemPadX + 'px'); set('--nv-py', o.itemPadY + 'px');
+      var ink = o.ink || G().spec[o.look].ink; set('--nv-ink', ink); bar.set({ look: o.look }); drop.set({ look: o.look }); el.setAttribute('data-look', o.look); set('--nv-ls', G().type.tracking + 'px'); set('--nv-accent', (o.accent || G().spec[o.look].accent)); set('--nv-on', o.activeStyle === 'solid' ? '#ffffff' : (o.accent || G().spec[o.look].accent));
+      set('--nv-fs', (o.fontSize || G().type.size) + 'px'); set('--nv-fw', String(o.fontWeight || G().type.weight)); set('--nv-px', o.itemPadX + 'px'); set('--nv-py', o.itemPadY + 'px');
       set('--nv-gap', o.gap + 'px'); set('--nv-pad', o.padding + 'px'); set('--nv-indent', o.indent + 'px'); set('--nv-tree-w', o.treeWidth + 'px');
-      set('--nv-tint', mixc(o.tint, o.opacity)); set('--nv-lens-tint', mixc(o.tint, o.lensTint)); set('--nv-line', mixc(o.ink, .2));
+      set('--nv-line', mixc(ink, .2));
       set('--nv-shine-c', o.shineColor); set('--nv-shine-o', String(o.shine)); set('--nv-shine-w', (o.shineWidth * 100) + '%');
       set('--nv-shine-a', o.shineAngle + 'deg'); set('--nv-shine-d', o.shineDuration + 's'); set('--nv-shine-n', o.shineLoop ? 'infinite' : '1');
-      set('--nv-div-h', (o.dividerHeight * 100) + '%'); set('--nv-div-w', o.dividerWidth + 'px'); set('--nv-div-c', mixc(o.ink, o.dividerOpacity));
+      set('--nv-div-h', (o.dividerHeight * 100) + '%'); set('--nv-div-w', o.dividerWidth + 'px'); set('--nv-div-c', mixc(ink, o.dividerOpacity));
       el.toggleAttribute('data-dividers', !!o.dividers && o.layout !== 'directory-tree');
       el.toggleAttribute('data-divhide', !!o.dividerHide);
       set('--nv-intel-fill', String(o.intelFill)); set('--nv-intel-g1', mixc('#FA4616', o.intelGlow)); set('--nv-intel-g2', mixc('#FFA41F', o.intelGlow * .55));
       set('--nv-intel-gs', o.intelGlowSize + 'px'); set('--nv-intel-t', o.intelSpeed + 's'); set('--nv-ring-o', String(o.intelRing));
       set('--nv-ring-t', o.intelRingSpeed + 's'); set('--nv-ring-w', o.intelRingWidth + 'px'); set('--nv-twinkle', String(o.intelTwinkle));
       set('--nv-intel-ink', o.intelText);
-      set('--nv-tshine-c', o.textShineColor); set('--nv-sheen-o', String(o.hotspot * o.reflection)); set('--nv-lag-t', o.labelLagTime + 's');
+      set('--nv-tshine-c', o.textShineColor); set('--nv-sheen-o', String(o.hotspot * .65)); set('--nv-lag-t', o.labelLagTime + 's');
       el.setAttribute('data-thumb', o.activeStyle);
       el.toggleAttribute('data-full', !!o.fullWidth);
       el.toggleAttribute('data-lines', !!o.treeLines);
       el.toggleAttribute('data-tshine', !!o.textShine && o.shine > 0);
       el.toggleAttribute('data-shine', o.shine > 0);
-      mode = o.render === 'svg' || o.render === 'css' ? o.render : (supportsSvg() ? 'svg' : 'css');
-      el.setAttribute('data-mode', mode);
     }
     function innerRadius() {
       return o.layout === 'pill' ? Math.max(2, H / 2 - o.padding) : Math.max(3, Math.min(o.radius, H / 2, W / 2) - o.padding);
     }
-    function swap(slot, map, blur, target) {
-      var id = uid + '-' + slot + '-' + (++fN), tmp = document.createElementNS(NS, 'svg');
-      tmp.innerHTML = filterMarkup(id, map, blur, o.saturate, o.dispersion);
-      defs.appendChild(tmp.firstChild);
-      target.style.backdropFilter = 'url(#' + id + ')';
-      target.style.webkitBackdropFilter = '';
-      var old = slots[slot]; slots[slot] = defs.lastChild;
-      if (old) old.remove();
-    }
-    function remap(draft) {
+    /* the glass fits itself to the bar; only the corners and the sheen are worked out here */
+    function remap() {
       if (!alive) return;
       W = el.offsetWidth; H = el.offsetHeight;
       if (!W || !H) return;
-      var r = o.layout === 'pill' ? H / 2 : Math.min(o.radius, H / 2, W / 2);
-      el.style.setProperty('--nv-r', r + 'px');
+      el.style.setProperty('--nv-r', (o.layout === 'pill' ? H / 2 : Math.min(o.radius, H / 2, W / 2)) + 'px');
       el.style.setProperty('--nv-ir', innerRadius() + 'px');
-      /* area-based shadow and glow (liquid-glass-ui autoShadow) */
-      var s = Math.sqrt(W * H), sb = 2 + .9 * Math.pow(s, .62), sy = 1 + .32 * Math.pow(s, .62);
-      var so = Math.min(.6, Math.min(.28, .1 + s / 3000) * o.shadow), ks = Math.max(.4, o.shadow);
-      shadowL.style.boxShadow = [
-        o.shadow > 0 ? '0 ' + (sy * ks).toFixed(1) + 'px ' + (sb * ks).toFixed(1) + 'px rgba(26,32,44,' + so.toFixed(3) + ')' : '',
-        o.glow > 0 ? '0 0 ' + ((4 + .22 * sb) * 2).toFixed(1) + 'px ' + mixc(o.glowColor, o.glow * .6) : ''
-      ].filter(Boolean).join(',') || 'none';
-      glass.style.boxShadow = o.glow > 0 ? 'inset 0 0 ' + (Math.min(W, H) * .14).toFixed(1) + 'px ' + mixc(o.glowColor, o.glow * .5) : 'none';
-      /* specular rim lit from lightAngle */
-      var a = o.lightAngle * Math.PI / 180, sa = Math.sin(a), ca = Math.cos(a);
-      rimSvg.setAttribute('width', W); rimSvg.setAttribute('height', H);
-      rimRect.setAttribute('x', .625); rimRect.setAttribute('y', .625);
-      rimRect.setAttribute('width', Math.max(0, W - 1.25)); rimRect.setAttribute('height', Math.max(0, H - 1.25));
-      rimRect.setAttribute('rx', Math.max(0, r - .625));
-      grad.setAttribute('x1', W / 2 - sa * W / 2); grad.setAttribute('y1', H / 2 + ca * H / 2);
-      grad.setAttribute('x2', W / 2 + sa * W / 2); grad.setAttribute('y2', H / 2 - ca * H / 2);
-      var st = grad.querySelectorAll('stop'), ops = [.55 * o.reflection, .04, .08, Math.min(1, 1.15 * o.reflection + .1)];
-      for (var i = 0; i < 4; i++) st[i].setAttribute('stop-opacity', ops[i]);
-      sheen.style.backgroundSize = '';
       el.style.setProperty('--nv-sheen-r', Math.max(120, Math.min(420, (W + H) / 2)) + 'px');
-      /* refraction */
-      var cssB = 'blur(' + (o.blur + 8) + 'px) saturate(180%)';
-      if (mode === 'svg' && (o.refraction || o.reflection)) {
-        swap('bar', bevelMap(W, H, r, o.refraction, o.reflection, o.bevel, o.lightAngle, draft ? 96 : 480), o.blur, glass);
-      } else {
-        if (slots.bar) { slots.bar.remove(); slots.bar = null; }
-        glass.style.backdropFilter = cssB; glass.style.webkitBackdropFilter = cssB;
-      }
-      lensKey = '';
-    }
-    function lensMap(w, h) {
-      if (mode !== 'svg' || (!o.lensRefraction && !o.reflection)) {
-        var b = o.lensBlur > 0 ? 'blur(' + o.lensBlur + 'px)' : 'none';
-        if (lensKey !== 'css') { lensKey = 'css'; lens.style.backdropFilter = b; lens.style.webkitBackdropFilter = b; }
-        return;
-      }
-      var qw = Math.max(4, Math.round(w / 2) * 2), qh = Math.max(4, Math.round(h / 2) * 2), key = qw + 'x' + qh;
-      if (key === lensKey) return;
-      lensKey = key;
-      var r = o.layout === 'pill' ? qh / 2 : Math.min(innerRadius(), qh / 2);
-      swap('lens', bevelMap(qw, qh, r, o.lensRefraction, o.reflection * .8, 0, o.lightAngle, 200), o.lensBlur, lens);
     }
 
     /* ------------------------------------------------------------ motion */
@@ -404,14 +253,13 @@
       return moving;
     }
     /* area-preserving squash and stretch along the motion */
-    function paint(node, s, isLens) {
+    function paint(node, s) {
       var w = s.w.p, h = s.h.p, v = Math.sqrt(s.x.v * s.x.v + s.y.v * s.y.v);
       var st = 1 + Math.max(0, o.elasticity) * .6 * Math.min(1, v / 1400);
       if (Math.abs(s.x.v) >= Math.abs(s.y.v)) { w *= st; h /= st; } else { h *= st; w /= st; }
       w = Math.max(2, w); h = Math.max(2, h);
       node.style.width = w.toFixed(2) + 'px'; node.style.height = h.toFixed(2) + 'px';
       node.style.transform = 'translate(' + (s.x.p - w / 2).toFixed(2) + 'px,' + (s.y.p - h / 2).toFixed(2) + 'px)';
-      if (isLens) lensMap(w, h);
     }
     function activeEl() {
       for (var i = 0; i < items.length; i++) if (items[i].getAttribute('data-id') === active) return items[i];
@@ -423,13 +271,13 @@
       var dt = last ? Math.min(.05, (now - last) / 1000) : 1 / 60, moving = false;
       last = now;
       var a = activeEl() && vis(activeEl());
-      if (a) { moving = drive(S.thumb, rectOf(a), dt) || moving; paint(thumb, S.thumb, false); }
+      if (a) { moving = drive(S.thumb, rectOf(a), dt) || moving; paint(thumb, S.thumb); }
       thumb.style.opacity = a ? '' : '0';
       var hv = hoverEl && vis(hoverEl);
       if (hv) {
         var t = rectOf(hv);
         if (ptr && o.magnet) { if (o.layout !== 'directory-tree') t.x += (ptr.x - t.x) * o.magnet; t.y += (ptr.y - t.y) * o.magnet; }
-        moving = drive(S.lens, t, dt) || moving; paint(lens, S.lens, true); paint(intelEl, S.lens, false);
+        moving = drive(S.lens, t, dt) || moving; paint(lens, S.lens); paint(intelEl, S.lens);
       }
       if (moving || now < until) raf = requestAnimationFrame(tick); else last = 0;
     }
@@ -537,7 +385,7 @@
       }
     }
 
-    build(); style(); remap(false);
+    build(); style(); remap();
     el.addEventListener('pointermove', onMove);
     el.addEventListener('pointerleave', onLeave);
     el.addEventListener('focusin', onFocus);
@@ -545,7 +393,7 @@
     el.addEventListener('click', onClick);
     el.addEventListener('keydown', onKey);
     if (ro) ro.observe(el); else addEventListener('resize', remap);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (alive) { remap(false); kick(300); } });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (alive) { remap(); kick(300); } });
     kick(300);
 
     return {
@@ -558,17 +406,17 @@
         }
         if ('active' in n && n.active !== undefined) active = n.active;
         if (structural) build();
-        style(); remap(false); mark(); kick(400);
+        style(); remap(); mark(); kick(400);
       },
       select: function (id) { select(id, false); },
       destroy: function () {
-        alive = false; cancelAnimationFrame(raf); clearTimeout(settleT);
+        alive = false; cancelAnimationFrame(raf);
         if (ro) ro.disconnect(); else removeEventListener('resize', remap);
         el.removeEventListener('pointermove', onMove); el.removeEventListener('pointerleave', onLeave);
         el.removeEventListener('focusin', onFocus); el.removeEventListener('focusout', onBlur);
         el.removeEventListener('click', onClick); el.removeEventListener('keydown', onKey);
-        el.innerHTML = ''; el.classList.remove('nv'); el.removeAttribute('style');
-        ['data-layout', 'data-thumb', 'data-full', 'data-dividers', 'data-divhide', 'data-lines', 'data-tshine', 'data-shine', 'data-mode'].forEach(function (a) { el.removeAttribute(a); });
+        bar.destroy(); drop.destroy(); el.innerHTML = ''; el.classList.remove('nv'); el.removeAttribute('style');
+        ['data-layout', 'data-thumb', 'data-full', 'data-dividers', 'data-divhide', 'data-lines', 'data-tshine', 'data-shine', 'data-look'].forEach(function (a) { el.removeAttribute(a); });
       }
     };
   }

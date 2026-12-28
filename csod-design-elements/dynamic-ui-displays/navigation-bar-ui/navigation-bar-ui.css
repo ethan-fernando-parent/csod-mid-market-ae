@@ -1,15 +1,11 @@
 /* navigation-bar-ui: styles for csod.mountNavBar (navigation-bar-ui.js).
-   Layers, bottom to top: shadow, glass (SDF refraction), sheen, rim, active thumb, content, hover lens. */
+   Layers, bottom to top: the shared glass (csod-liquid-glass.css), sheen, active thumb, content, hover lens. Type is the cards' label step. */
 .nv{--nv-ease:cubic-bezier(.22,1,.36,1);display:inline-block;isolation:isolate;box-sizing:border-box;border-radius:var(--nv-r,999px);
-  font:var(--nv-fw,500) var(--nv-fs,14px)/1.2 "Salesforce Sans",Arial,Helvetica,sans-serif;color:var(--nv-ink,#141414);-webkit-tap-highlight-color:transparent}
+  font:var(--nv-fw,500) var(--nv-fs,14px)/1.2 var(--csod-font);letter-spacing:var(--nv-ls,-.1px);-webkit-font-smoothing:antialiased;color:var(--nv-ink,#141414);-webkit-tap-highlight-color:transparent}
 .nv *,.nv *::before,.nv *::after{box-sizing:border-box}
-.nv-defs{position:absolute;width:0;height:0;overflow:hidden}
 .nv-layer{position:absolute;inset:0;border-radius:inherit;pointer-events:none}
-.nv-shadow{z-index:-1}
-.nv-glass{background:var(--nv-tint)}
 .nv-sheen{opacity:var(--nv-sheen-o,.3);transition:opacity .35s;
   background:radial-gradient(var(--nv-sheen-r,220px) circle at var(--nv-mx,22%) var(--nv-my,0%),rgba(255,255,255,.85),rgba(255,255,255,0) 60%)}
-.nv-rim{overflow:visible;z-index:3}
 
 /* content */
 .nv-content{position:relative;z-index:2;display:flex;align-items:center;gap:var(--nv-gap);padding:var(--nv-pad)}
@@ -23,7 +19,7 @@
 .nv-ico svg,.nv-chev svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nv-label,.nv-ico{transform:translate(var(--nv-lx,0px),var(--nv-ly,0px));transition:transform var(--nv-lag-t,.5s) var(--nv-ease)}
 .nv-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.nv-brand{display:inline-flex;align-items:center;gap:10px;padding:0 8px 0 calc(var(--nv-px) * .55);font-weight:700;white-space:nowrap}
+.nv-brand{display:inline-flex;align-items:center;gap:10px;padding:0 8px 0 calc(var(--nv-px) * .55);font-weight:600;white-space:nowrap}
 .nv-mark{width:1.55em;height:1.55em;flex:none}
 .nv[data-layout=pill] .nv-brand{padding-right:calc(var(--nv-gap) + 8px);margin-right:2px;border-right:1px solid var(--nv-line)}
 .nv[data-layout=pill] .nv-brand .nv-mark{width:1.45em;height:1.45em}
@@ -48,7 +44,7 @@
 /* directory tree */
 .nv[data-layout=directory-tree]{display:block;width:var(--nv-tree-w,264px)}
 .nv[data-layout=directory-tree] .nv-content{flex-direction:column;align-items:stretch;gap:0}
-.nv-root{display:flex;width:100%;font-weight:700;text-align:left}
+.nv-root{display:flex;width:100%;font-weight:600;text-align:left}
 .nv-root .nv-mark{width:1.35em;height:1.35em}
 .nv-chev{display:inline-grid;width:.95em;height:.95em;flex:none;opacity:.6;transition:transform .35s var(--nv-ease)}
 .nv-root .nv-chev{margin-right:-.2em}
@@ -62,7 +58,7 @@
 .nv-kids:first-child{padding-top:var(--nv-gap)}
 .nv-node{position:relative}
 .nv-kids .nv-item{display:flex;width:100%;text-align:left}
-.nv-kids .nv-kids .nv-item{font-size:.93em}
+.nv-kids .nv-kids .nv-item{font-size:1em}
 .nv[data-lines] .nv-kids>.nv-node::before{content:'';position:absolute;left:calc(-1 * var(--nv-indent));top:calc(var(--nv-py) + .6em);
   width:calc(var(--nv-indent) - 4px);border-top:1.5px solid var(--nv-line)}
 .nv[data-lines] .nv-kids>.nv-node::after{content:'';position:absolute;left:calc(-1 * var(--nv-indent));top:calc(-1 * var(--nv-gap));bottom:0;
@@ -81,10 +77,13 @@
 .nv[data-thumb=underline] .nv-thumb::after{content:'';position:absolute;left:24%;right:24%;bottom:3px;height:2.5px;border-radius:2px;background:var(--nv-accent)}
 .nv[data-layout=directory-tree][data-thumb=underline] .nv-thumb::after{left:3px;right:auto;top:24%;bottom:24%;width:3px;height:auto}
 
+/* dark glass */
+.nv[data-look=dark][data-thumb=glass] .nv-thumb{background:rgb(255 255 255/.18);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.28)}
+.nv[data-look=dark] .nv-sheen{opacity:calc(var(--nv-sheen-o,.3)*.35)}
+
 /* motion-lag hover lens */
 .nv-lens{position:absolute;left:0;top:0;z-index:4;pointer-events:none;opacity:0;overflow:visible;border-radius:var(--nv-ir,999px);
-  background:var(--nv-lens-tint);transition:opacity .3s var(--nv-ease);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.35),inset 0 0 0 .5px rgba(255,255,255,.7),0 6px 16px rgba(26,32,44,.14)}
+  transition:opacity .3s var(--nv-ease)}
 .nv-lens.is-on{opacity:1}
 .nv-lens-shine{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
 .nv-lens-shine::before{content:'';position:absolute;top:-60%;bottom:-60%;left:-100%;width:var(--nv-shine-w,45%);opacity:var(--nv-shine-o,.85);
@@ -141,9 +140,6 @@
   background-image:linear-gradient(100deg,var(--nv-c) 38%,var(--nv-tshine-c) 50%,var(--nv-c) 62%);background-size:300% 100%;background-repeat:no-repeat;
   background-position:0 0;animation:nv-tsweep var(--nv-shine-d,.9s) ease var(--nv-shine-n,1) both}
 @keyframes nv-tsweep{from{background-position:100% 0}to{background-position:0 0}}
-
-/* Safari / Firefox: blur fallback (no SVG refraction) */
-.nv[data-mode=css] .nv-glass{background:var(--nv-tint)}
 
 @media (prefers-reduced-motion:reduce){
   .nv-lens-shine.go::before,.nv[data-tshine] .is-hover .nv-label{animation:none}

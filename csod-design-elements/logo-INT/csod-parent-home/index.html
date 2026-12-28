@@ -8,7 +8,8 @@
 <link rel="stylesheet" href="../../design/brand-tokens.css">
 <link rel="stylesheet" href="../../design/typography.css">
 <link rel="stylesheet" href="../../dynamic-background/csod-logo-ninja/logomark-field.css">
-<link rel="stylesheet" href="../../dynamic-ui-displays/liquid-glass-ui/reference/liquid-glass.css">
+<link rel="stylesheet" href="../../display-cards-stack/container-library/liquid-controls.css">
+<link rel="stylesheet" href="../../dynamic-ui-displays/csod-liquid-glass-ui/csod-liquid-glass.css">
 <link rel="stylesheet" href="logo-preloader.css">
 <style>
 body{overflow:auto}
@@ -44,14 +45,17 @@ body{overflow:auto}
 <button id="skip" type="button">Skip intro</button>
 
 <div id="bgf" aria-hidden="true"></div>
-<div class="demo"><div class="glass card"><span class="kick">CSOD design elements · Home-screen animations</span><h1>Logo preloader</h1>
+<div class="demo"><div class="cg-panel card"><span class="kick">CSOD design elements · Home-screen animations</span><h1>Logo preloader</h1>
 <p>The mark pops in, the wordmark slides out from behind it and back, then an orange circle wipes the screen to reveal the page (about 4.8 s). Click or press Escape, Enter or Space to skip. <a href="../../">All elements</a></p>
 <button class="replay" type="button" onclick="location.reload()">Replay</button></div></div>
 
 <script src="../../dynamic-background/csod-logo-ninja/logomark-field.js"></script>
 <script src="logo-preloader.js"></script>
+<script src="../../display-cards-stack/container-library/liquid-controls.js"></script>
+<script src="../../dynamic-ui-displays/csod-liquid-glass-ui/csod-liquid-glass.js"></script>
 <script>
 csod.mountLogomarkField(document.getElementById('bgf'));
+csod.glass.panels();
 csod.playLogoPreloader({onReveal:function(){document.body.dataset.revealed='1'}});
 </script>
 </body>

@@ -2,9 +2,7 @@
    spins the orb through one full 3D rotation while it stretches into a capsule and the
    wordmark slides out from behind the mark; then an orange wipe reveals the home page.
 
-   Glass recipe follows the v8 Liquid Glass material (dynamic-ui-displays/liquid-glass-ui/reference):
-   frosted white gradient, backdrop blur + saturate, inset top highlight, pointer specular
-   (::before reading --mx/--my) and the white-to-orange gradient rim (::after).
+   The faces are the standard glass: load csod-liquid-glass-ui (its .css and .js) before this file.
    Needs design/brand-tokens.css for var(--o), var(--k), var(--p), var(--w), var(--sp). */
 
 #cte{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--p);overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -37,16 +35,12 @@
 
 /* glass faces: front and back, so the logo reads correctly at every angle */
 #cte .cte-face{position:absolute;inset:0;border-radius:inherit;overflow:hidden;isolation:isolate;-webkit-backface-visibility:hidden;backface-visibility:hidden;
-  background:linear-gradient(150deg,rgba(255,255,255,.80) 0%,rgba(255,255,255,.46) 45%,rgba(255,255,255,.28) 100%);
-  -webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
-  box-shadow:inset 0 1.5px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.5),inset 0 0 24px rgba(255,255,255,.45),inset 0 -14px 26px -16px rgba(250,70,22,.38)}
+  /* the standard shadow, repeated here because the face clips its own content */
+  box-shadow:0 8px 28px rgb(0 0 0/.14),0 1px 3px rgb(0 0 0/.12)}
 #cte .cte-front{transform:translateZ(5px)}
 #cte .cte-back{transform:rotateY(180deg) translateZ(5px)}
-#cte .cte-face::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;opacity:.75;
-  background:radial-gradient(260px circle at var(--mx,30%) var(--my,0%),rgba(255,255,255,.9),rgba(255,255,255,0) 60%),linear-gradient(180deg,rgba(255,255,255,.7) 0%,rgba(255,255,255,.18) 38%,rgba(255,255,255,0) 52%)}
-#cte .cte-face::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
-  background:linear-gradient(135deg,#fff 0%,rgba(255,255,255,.35) 22%,rgba(255,255,255,0) 45%,rgba(255,255,255,0) 70%,rgba(255,255,255,.55) 88%,rgba(250,70,22,.45) 100%);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+/* the glass is fitted to a still orb: while the orb stretches, the bend and the fitted rim rest and a plain edge stands in */
+#cte.is-spinning:not(.is-open) .cte-glass{--ag-filter:initial;--ag-rim:none!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.8)}
 
 /* light band that sweeps across the glass as it turns */
 #cte .cte-sheen{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:soft-light;opacity:0;

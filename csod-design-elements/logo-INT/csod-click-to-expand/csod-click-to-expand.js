@@ -5,6 +5,7 @@
    and cornerstone-logomark.svg, so shape, weight and colour (#FA4616 / #141414) are exact.
    The wordmark clip (x = 148) and the -865 slide offset match csod-parent-home.
 
+   Load csod-liquid-glass-ui first: the glass comes from there.
    Usage: csod.playClickToExpand({onReveal, onDone}) builds the overlay itself.
    Skip: the Skip button, or Escape. Enter/Space on the focused orb starts it.
    prefers-reduced-motion: the click reveals the page straight away.
@@ -33,7 +34,7 @@
       '<path class="cte-mark" fill="#FA4616" d="' + MARK + '"/></svg>';
   }
   function face(cls, clipId) {
-    return '<span class="cte-face ' + cls + '"><span class="cte-sheen"></span><span class="cte-logo">' + logoSVG(clipId) + '</span></span>';
+    return '<span class="cte-face ' + cls + '"><span class="cte-glass"></span><span class="cte-sheen"></span><span class="cte-logo">' + logoSVG(clipId) + '</span></span>';
   }
 
   var EDGES = 7, OFF = -865, MARK_CX = 72.8, K = 1.2; /* K: the mark is 20% larger while alone in the orb */
@@ -69,7 +70,8 @@
     var q = function (s) { return root.querySelector(s); };
     var qa = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
     var orb = q('.cte-orb'), tilt = q('.cte-tilt'), lift = q('.cte-lift'), shadow = q('.cte-shadow');
-    var faces = qa('.cte-face'), logos = qa('.cte-logo'), letters = qa('.cte-letters'), sheens = qa('.cte-sheen'), edgeEls = qa('.cte-edge');
+    var glass = qa('.cte-glass').map(function (n) { return g.csod.glass.attach(n, { look: 'light' }); });
+    var logos = qa('.cte-logo'), letters = qa('.cte-letters'), sheens = qa('.cte-sheen'), edgeEls = qa('.cte-edge');
 
     var state = 'idle', done = false, revealed = false, anims = [], raf = 0, M = {};
 
@@ -106,11 +108,6 @@
       if (state !== 'idle') return;
       var rx = (e.clientY / innerHeight - .5) * -16, ry = (e.clientX / innerWidth - .5) * 22;
       tilt.style.transform = 'rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
-      faces.forEach(function (f) {
-        var b = f.getBoundingClientRect();
-        f.style.setProperty('--mx', (e.clientX - b.left) + 'px');
-        f.style.setProperty('--my', (e.clientY - b.top) + 'px');
-      });
     };
     var onResize = function () { if (state === 'idle') measure(); };
 
@@ -118,6 +115,7 @@
       if (done) return; done = true;
       cancelAnimationFrame(raf);
       anims.forEach(function (a) { try { a.cancel(); } catch (e) {} });
+      glass.forEach(function (n) { n.destroy(); });
       [root, wipe, skip].forEach(function (el) { el.remove(); });
       document.removeEventListener('keydown', onKey, true);
       removeEventListener('pointermove', onMove);
@@ -152,7 +150,7 @@
       tilt.style.transform = 'rotateX(0deg) rotateY(0deg)';
       await spin();
       if (done) return;
-      orb.style.transform = 'none'; lift.style.transform = 'none';
+      orb.style.transform = 'none'; lift.style.transform = 'none'; root.classList.add('is-open'); 
       await A(orb, [{ transform: 'scale(1)' }, { transform: 'scale(1.04)' }, { transform: 'scale(1)' }], { duration: 380, easing: 'ease-in-out' });
       await wait(700);
       if (done) return;

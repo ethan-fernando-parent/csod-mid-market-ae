@@ -1,10 +1,10 @@
 # csod-design-elements
 
-The design elements from the **v8 panel document** (`../csod-panel-document/cornerstone-bramble-role-play.html`), separated into reusable pieces, plus **liquid-glass-ui v2**, an upgraded Liquid Glass component library for React.
+The design elements from the **v8 panel document** (`../csod-panel-document/cornerstone-bramble-role-play.html`), separated into reusable pieces, all in one standard liquid glass.
 
 **Gallery:** https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/
 
-The source document is unchanged. Every stylesheet here was extracted from it rule by rule, in source order, by `tools/extract_elements.py`. The document was built in revision passes where later rules override earlier ones, so nothing was rewritten by hand.
+The source document is unchanged. The stylesheets whose header says so were extracted from it rule by rule, in source order, by `tools/extract_elements.py`. The document was built in revision passes where later rules override earlier ones, so nothing was rewritten by hand.
 
 ## Folders
 
@@ -16,7 +16,7 @@ The source document is unchanged. Every stylesheet here was extracted from it ru
 | [`logo-INT/`](logo-INT/) | Logo preloaders: `csod-parent-home` (mark, wordmark, orange wipe) and `csod-click-to-expand` (liquid-glass orb that spins open into the full logo) |
 | [`display-cards-stack/`](display-cards-stack/) | `container-library`, the approved proposal containers: `stat-container-cards` (22 chart cards; preview: https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/display-cards-stack/container-library/stat-container-cards/), `text-container-card` (10 written cards; preview: https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/display-cards-stack/container-library/text-container-card/) and `number-container-card` (1 number card; preview: https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/display-cards-stack/container-library/number-container-card/), each with schemas that tell an agent when to use it |
 | [`interactive-elements/`](interactive-elements/) | Elements a customer can operate, in the display-cards glass: `roi-calculator` (preview: https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/interactive-elements/roi-calculator/), `cost-of-inaction` (preview: https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/interactive-elements/cost-of-inaction/), `mutual-success-plan` (preview: https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/interactive-elements/mutual-success-plan/) and `scope-builder` (preview: https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/interactive-elements/scope-builder/) |
-| [`dynamic-ui-displays/liquid-glass-ui/`](dynamic-ui-displays/liquid-glass-ui/) | The v2 React library and its Shape Matrix Studio playground, with `reference/` (the v8 glass, unchanged, used by the demo pages, with the `segmented-control` two of them load) |
+| [`dynamic-ui-displays/csod-liquid-glass-ui/`](dynamic-ui-displays/csod-liquid-glass-ui/) | The one liquid glass specification: the display-cards engine with one set of values (light, dark, clean), the hover lens and the navigation type. Every glass surface outside the cards uses it. Preview: https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/dynamic-ui-displays/csod-liquid-glass-ui/ |
 | [`dynamic-ui-displays/navigation-bar-ui/`](dynamic-ui-displays/navigation-bar-ui/) | Liquid-glass navigation bars for the proposal chapters in three formats: `pill-bar-ui`, `rounded-rectangle-bar-ui` and `directory-tree-ui`, with a motion-lag glass lens, shine and an intelligence hover on ROI, Value and Solution |
 | [`dynamic-ui-displays/navigation-bar-ui/csod-product-ui/`](dynamic-ui-displays/navigation-bar-ui/csod-product-ui/) | The Cornerstone logo pill in liquid glass that opens a panel of Learn+, Elevate+ and Intelligence+, with a page blur, an intelligence hover that trails the pointer and a dynamic background |
 | [`dynamic-ui-displays/navigation-bar-ui/csod-roadmap-ui/`](dynamic-ui-displays/navigation-bar-ui/csod-roadmap-ui/) | The top-left Roadmap button in liquid glass (pill or rounded rectangle) with an outline calendar; on click the label consolidates into three bouncing Cornerstone logomarks over a shimmer. Preview: https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/dynamic-ui-displays/navigation-bar-ui/csod-roadmap-ui/ |
@@ -30,7 +30,7 @@ Each element folder has a live `index.html` demo, so every element above has a G
 git clone https://github.com/ethan-fernando-parent/csod-mid-market-ae.git   # or: git pull
 ```
 
-Plain HTML pages: link `design/brand-tokens.css`, then the element's `.css` and (if it has one) its `.js`, and copy the markup from its `index.html`. The JS files are classic scripts that add functions to `window.csod`, so they work from `file://` too. React: see [`dynamic-ui-displays/liquid-glass-ui`](dynamic-ui-displays/liquid-glass-ui/).
+Plain HTML pages: link `design/brand-tokens.css`, then the element's `.css` and (if it has one) its `.js`, and copy the markup from its `index.html`. The JS files are classic scripts that add functions to `window.csod`, so they work from `file://` too. Anything in glass also needs the four files listed in [`csod-liquid-glass-ui`](dynamic-ui-displays/csod-liquid-glass-ui/).
 
 ## Regenerating after a new document version
 
