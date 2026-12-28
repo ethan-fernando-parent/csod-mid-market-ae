@@ -1,0 +1,40 @@
+/* mutual-success-plan: a split thesis, a calendar waffle and two teams on one centre line. Load after interactive-elements.css */
+/* every phase sits in the same place, so the glass never changes size */
+.rm-stack{display:grid}.rm-stack>.rm-pan{grid-area:1/1;visibility:hidden;will-change:transform,opacity}.rm-stack>.rm-pan.on{visibility:visible}
+.ie-mutual-success-plan .cl .cl-in:has(>.rm-plan){gap:calc(var(--u)*4)}
+/* split thesis, as on split-thesis-card: the plan on the left, its current deliverable in the top right corner */
+.cl .cl-tx .rm-split .cl-h,.cl .cl-tx .rm-call .big{font-size:min(var(--fs),4.2cqi);line-height:1.18;letter-spacing:-.025em;text-wrap:balance;margin:0}.cl .cl-tx .rm-split .cl-h{--fs:calc(var(--cl-headingSize)*1)}
+.cl .cl-tx .rm-split .cl-head{display:grid;gap:calc(var(--u)*1);align-content:start}.cl .cl-tx .rm-split .cl-head>*{margin:0}
+.cl .cl-tx .rm-call .big{--fs:var(--ie-heroSize);font-weight:var(--ie-calloutWeight);color:var(--ie-calloutColor,var(--cl-ink));margin-top:calc(var(--u)*1)}/* where the phase ends, in small body text under the deliverable */
+.cl .cl-tx .rm-call .dt{margin-top:calc(var(--u)*1);font-size:var(--cl-kickerSize);line-height:calc(var(--u)*3);color:var(--cl-muted)}
+.cl .cl-tx .rm-call .ph,.cl .cl-tx .rm-split .cl-kick{font-size:var(--cl-kickerSize);line-height:calc(var(--u)*3);color:var(--cl-accentText)}
+/* both centre lines take the colour of the current phase */
+.ie-mutual-success-plan .cl .cl-tx :is(.rm-split,.ie-foot)::before{border-left:calc(var(--ie-separatorWidth)*1px) solid var(--now,var(--cl-accent));margin-left:calc(var(--ie-separatorWidth)*-.5px);opacity:var(--ie-separatorOpacity);border-radius:2px;transition:border-color .5s}
+/* the waffle: weekdays down, weeks across. --a is a square's column and --b its row, and a phone swaps them */
+.rm-plan{--day:calc(var(--ie-dayHeight)*1px);--lab:calc(var(--u)*5.5);display:grid;gap:calc(var(--u)*1.5)}
+.rm-days{display:grid;grid-template-columns:var(--lab) repeat(var(--n),minmax(0,1fr));gap:calc(var(--ie-dayGap)*1px)}.rm-days{grid-template-rows:calc(var(--u)*3.5) repeat(5,minmax(var(--day),1fr))}
+.cl .cl-tx .rm-days :is(b,em){font-style:normal;font-weight:400;font-size:var(--cl-kickerSize);color:var(--cl-muted)}.cl .cl-tx .rm-days b{grid-area:calc(var(--r) + 1)/1;align-self:center}.cl .cl-tx .rm-days em{grid-area:1/calc(var(--w) + 1)/auto/span 2;line-height:calc(var(--u)*3)}
+.cl .cl-tx .rm-days i{grid-area:calc(var(--r) + 1)/calc(var(--w) + 1);position:relative;display:flex;align-items:center;justify-content:center;gap:.4em;min-width:0;overflow:hidden;border-radius:calc(var(--ie-dayRadius)*1px);font-style:normal;font-size:calc(var(--ie-dayText)*1px);font-variant-numeric:tabular-nums;cursor:pointer;color:var(--cl-muted);background:color-mix(in srgb,var(--c) calc(var(--ie-dayAhead)*100%),rgb(var(--w0,255 255 255)/.35));transition:background-color .45s var(--d,0ms),color .45s var(--d,0ms)}
+.cl .cl-tx .rm-days i::after{content:"";position:absolute;inset:0;background:var(--c);opacity:var(--h,0);pointer-events:none}.rm-days i>*{position:relative;z-index:1}.rm-days u{text-decoration:none;font-weight:500}
+.cl .cl-tx .rm-days i.done{color:var(--cl-ink);background:color-mix(in srgb,var(--c) calc(var(--ie-dayDone)*100%),rgb(var(--w0,255 255 255)/.35))}
+.cl .cl-tx .rm-days i.on{color:#0b1220;background:color-mix(in srgb,var(--c) calc(var(--ie-dayNow)*100%),rgb(var(--w0,255 255 255)/.35))}.rm-days i.on::after{background:#fff!important;opacity:calc(var(--h,0)*.7)!important}
+.cl .cl-tx .rm-days i.free{cursor:default;background:color-mix(in srgb,var(--cl-ink) 4%,transparent);color:color-mix(in srgb,var(--cl-muted) 75%,transparent)}
+.cl .cl-tx .rm-days i.sign{color:#fff;background:var(--ie-signColor,var(--cl-ink))}.cl[data-theme=dark] .cl-tx .rm-days i.sign{color:#0b1220;background:var(--ie-signColor,#fff)}.cl[data-theme=dark] .rm-days{--w0:20 28 48}
+/* the phase toggle, on the left edge */
+.rm-pick{display:grid;justify-items:start}.cl .rm-nav{max-width:100%}.cl .rm-nav .nv-list>li{flex:0 0 auto}
+/* two teams */
+.cl .cl-tx .ie-foot>div{gap:calc(var(--u)*1.5)}.cl .cl-tx ul.rm-pan{display:grid;align-content:start;gap:calc(var(--u)*1)}.cl .cl-tx .rm-pan li{display:flex;justify-content:space-between;align-items:baseline;gap:4px calc(var(--u)*3);min-height:calc(var(--u)*3.5)}.cl .cl-tx .rm-pan .ex{color:var(--cl-muted);text-align:right}
+/* full screen: the glass fills the window, with the waffle in the middle */
+.ie-host:has(.cl[data-display=full]){width:auto;max-width:none;margin:calc(var(--ie-screenMargin)*1px)}
+.ie-host:has(.cl[data-display=full])>.cl-shell{min-height:calc(100svh - var(--ie-screenMargin)*2px);display:flex;flex-direction:column}.ie-host:has(.cl[data-display=full])>.cl-shell>:has(.cl){flex:1 1 auto}.cl[data-display=full]>.cl-in{flex:1 1 auto;justify-content:space-between}
+/* on a tall window the days grow, up to a limit, instead of leaving gaps */
+@container (min-width:681px){.cl[data-display=full] .rm-plan{flex:1 1 auto;max-height:calc(var(--day)*7.5 + var(--u)*4);grid-template-rows:minmax(0,1fr)}}.ie-host.measure>.cl-shell{min-height:0!important}
+@container (max-width:900px){.rm-days u{display:none}.cl .cl-tx .rm-pan li{display:grid;gap:0}.cl .cl-tx .rm-pan .ex{text-align:left}}
+@container (max-width:680px){
+  /* a week becomes a row, so dates stay readable */
+  .rm-plan{--day:30px}.rm-days{grid-template:calc(var(--u)*3) repeat(var(--n),var(--day))/calc(var(--u)*9.5) repeat(5,minmax(0,1fr))}
+  .cl .cl-tx .rm-days i{grid-area:calc(var(--w) + 1)/calc(var(--r) + 1);gap:.25em}.cl .cl-tx .rm-days b{grid-area:1/calc(var(--r) + 1);justify-self:center}.cl .cl-tx .rm-days em{grid-area:calc(var(--w) + 1)/1;align-self:center}
+  .cl .rm-nav{width:100%}.cl .rm-nav .nv-list>li{flex:1 1 auto;min-width:min-content}.cl .rm-nav .nv-item{font-size:12px;height:auto;min-height:40px;padding-inline:2px}.cl .rm-nav .nv-item,.cl .rm-nav .nv-item *{white-space:normal;text-align:center;line-height:1.25}
+  .cl .cl-tx .rm-split .cl-h,.cl .cl-tx .rm-call .big{font-size:min(var(--fs),7.4cqi)}
+}
+@media (prefers-reduced-motion:reduce){.cl .cl-tx .rm-days i{transition:none}}

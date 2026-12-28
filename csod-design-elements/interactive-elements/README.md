@@ -6,10 +6,12 @@ Elements a customer can operate inside a proposal, in the same liquid glass as [
 |---|---|---|
 | [`roi-calculator/`](roi-calculator/) | Eight assumptions, three presets, a 1 to 3 year horizon, and whether admin time counts | Return on Investment, Net Return and Paid Back, with a graph and the working in a table |
 | [`cost-of-inaction/`](cost-of-inaction/) | The months without a decision, which savings count, and five graphs | Savings given up by deciding later, and what is missed by then |
+| [`mutual-success-plan/`](mutual-success-plan/) | Four phases, from a navigation bar or the calendar itself | What each phase delivers, when it ends, and who does what on both sides |
 
 **Previews** (add `?full` to hide the design panel):
 - https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/interactive-elements/roi-calculator/
 - https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/interactive-elements/cost-of-inaction/
+- https://ethan-fernando-parent.github.io/csod-mid-market-ae/csod-design-elements/interactive-elements/mutual-success-plan/
 
 ## roi-calculator
 
@@ -23,6 +25,14 @@ Elements a customer can operate inside a proposal, in the same liquid glass as [
 - **Month bar:** `data.months` sets its length (12) and `data.value` the starting month. Hovering leaves a light tint that builds with each pass and fades: `pipeHover`, `pipeBuild`, `pipeFade` and `pipeHoverColor`.
 - **Size:** `design.display: 'full'` fills the window and scales the whole design in proportion. The default, `'card'`, takes the width of its container.
 - **Events:** items in `data.events` later than the last month are left out.
+
+## mutual-success-plan
+
+- **Dates:** worked back from a compelling event. `data.event` less `data.lead` weeks is the signature date, and the phases fill the weeks before it. A date on a weekend or in `data.holidays` moves to the working day before.
+- **Phases:** each item in `data.phases` has its weeks (`from`, `to`), `name`, `stage`, `deliverable`, and `customer` and `supplier` lists of `[role, expectation]`. An optional `color` replaces the default accent.
+- **Calendar:** one square for each working day, coloured by phase. The close date is the solid square, labelled by `data.signDay`.
+- **Selecting:** `data.selectOn` is `'hover'` (the default, and a click works too) or `'click'`. `data.selected` opens first.
+- **Sample content:** the audit date, the 14 weeks to go live, the stage names and the expectations are assumptions to confirm with the customer.
 
 ## Use one
 
